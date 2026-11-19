@@ -1,0 +1,98 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mds:BoardType a owl:Class ;
+    rdfs:label "BoardType" ;
+    rdfs:subClassOf obo:BFO_0000019 ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition "Shape describing the interdigitated comb board" ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Interdig .
+
+mds:Cleanliness a owl:Class ;
+    rdfs:label "Cleanliness" ;
+    rdfs:subClassOf obo:BFO_0000019 ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition "Value describing the cleanliness of the interdigitated comb" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:Interdig .
+
+mds:FingerAmount a owl:Class ;
+    rdfs:label "FingerAmount" ;
+    rdfs:subClassOf mds:Number ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition "Value describing the number of fingers an interdigitated comb posseses" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:Interdig .
+
+mds:Gap a owl:Class ;
+    rdfs:label "Gap" ;
+    rdfs:subClassOf mds:Measurement ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition "Value describing the space between each finger of an interdigitated comb" ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Interdig .
+
+mds:InterdigitatedComb a owl:Class ;
+    rdfs:label "InterdigitatedComb" ;
+    rdfs:subClassOf mds:Sample ;
+    skos:altLabel " " ;
+    skos:definition "Specimen subclass for an individual interdigitated comb" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:Interdig .
+
+mds:InterdigitatedCombIdentifier a owl:Class ;
+    rdfs:label "InterdigitatedCombIdentifier" ;
+    rdfs:subClassOf mds:SampleID ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition "Identifier for each pattern of a board containing interdigitated combs" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:Interdig .
+
+mds:Masking a owl:Class ;
+    rdfs:label "Masking" ;
+    rdfs:subClassOf cco:ont00000908 ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition "Value describing the masking of an interdigitated comb" ;
+    mds:hasStudyStage "MaterialsProcessing" ;
+    mds:inDomain mdsdom:Interdig .
+
+mds:Plating a owl:Class ;
+    rdfs:label "Plating" ;
+    rdfs:subClassOf cco:ont00000908 ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition "Value describing the plating of an interdigitated comb" ;
+    mds:hasStudyStage "MaterialsProcessing" ;
+    mds:inDomain mdsdom:Interdig .
+
+mds:SubstrateMaterial a owl:Class ;
+    rdfs:label "SubstrateMaterial" ;
+    rdfs:subClassOf cco:ont00000853 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition "Value describing the material that the substrate on which the interdigitated combs lie on is composed of" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:Interdig .
+
+mds:TraceMaterial a owl:Class ;
+    rdfs:label "TraceMaterial" ;
+    rdfs:subClassOf cco:ont00000853 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition "Value describing the material that the finger traces are composed of" ;
+    mds:hasStudyStage "Formulation",
+        "Sample" ;
+    mds:inDomain mdsdom:Interdig .
+

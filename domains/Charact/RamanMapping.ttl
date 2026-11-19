@@ -1,0 +1,46 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mds:DegreeOfCrystallinity a owl:Class ;
+    rdfs:label "Degreeofcrystallinity"@en ;
+    rdfs:subClassOf obo:PROCO_0000069 ;
+    skos:altLabel mds:Crystallinity,
+        mds:CrystallinityPercentage ;
+    skos:definition "Crystallinity refers to the degree of structural order in a solid. "@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DSC,
+        mdsdom:RamanMapping .
+
+mds:GratingLine a owl:Class ;
+    rdfs:label "Gratingline"@en ;
+    rdfs:subClassOf cco:ont00000230 ;
+    skos:definition "A grating line is a diffraction grating that controls the dispersion of light. "@en ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:RamanMapping .
+
+mds:RamanIntensityAtBand1295 a owl:Class ;
+    rdfs:label "RamanIntensityAtBand1295" ;
+    rdfs:subClassOf obo:MS1000042 ;
+    skos:definition "The Raman signal strength measured around the 1295 cm-1 vibration band"@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:RamanMapping .
+
+mds:RamanIntensityAtBand1416 a owl:Class ;
+    rdfs:label "RamanIntensityAtBand1416" ;
+    rdfs:subClassOf obo:MS1000042 ;
+    skos:definition "The Raman signal strength measured around the 1416 cm-1 vibration band" ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:RamanMapping .
+
+mds:RamanSpectraLaserWavelength a owl:Class ;
+    rdfs:label "Ramanspectralaserwavelength"@en ;
+    rdfs:subClassOf mds:Wavelength ;
+    skos:definition "The laser wavelength used to collect Raman spectra across different positions on a sample. "@en ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:RamanMapping .
+

@@ -1,0 +1,293 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mds:Linestring a owl:Class ;
+    rdfs:label "Linestring" ;
+    rdfs:subClassOf obo:BFO_0000142,
+        mds:GeometryType ;
+    skos:definition "A one-dimensional shape containing a sequence of points strung together." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+mds:Point a owl:Class ;
+    rdfs:label "Point" ;
+    rdfs:subClassOf obo:BFO_0000147,
+        mds:GeometryType ;
+    skos:definition "A zero-dimensional shape that occupies a single location in coordinate space." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+mds:Polygon a owl:Class ;
+    rdfs:label "Polygon" ;
+    rdfs:subClassOf obo:BFO_0000146,
+        mds:GeometryType ;
+    skos:definition "A two-dimensional surface stored as a sequence of points defining its exterior bounding ring and 0 or more interior rings." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+mds:StreamLength a owl:Class ;
+    rdfs:label "StreamLength" ;
+    rdfs:subClassOf mds:GeospatialProperty ;
+    skos:definition "The length of a stream in terms of meters and/or feet." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+mds:acquiredOn a owl:ObjectProperty ;
+    rdfs:label "acquiredOn" ;
+    rdfs:domain mds:GeospatialRaster ;
+    rdfs:range mds:AcquisitionDate ;
+    skos:definition "Indicates the datetime that the data was acquired " ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Raster,
+        mdsdom:Vector .
+
+mds:containsGeospatiaProperty a owl:ObjectProperty ;
+    rdfs:label "containsGeospatiaProperty" ;
+    rdfs:domain mds:GeospatialVector ;
+    rdfs:range mds:GeospatialProperty ;
+    skos:definition "Denotes the geospatial property contained in the geospatial vector data." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+mds:hasGeometryType a owl:ObjectProperty ;
+    rdfs:label "hasGeometryType" ;
+    rdfs:domain mds:GeospatialVector ;
+    rdfs:range mds:GeometryType ;
+    skos:definition "Specifies the type of geometry represented by the geospatial vector." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+mds:hasGeospatialBoundingBox a owl:ObjectProperty ;
+    rdfs:label "hasGeospatialBoundingBox" ;
+    rdfs:domain mds:Geohash,
+        mds:GeospatialRaster,
+        mds:GeospatialVector ;
+    rdfs:range mds:GeospatialRegionBoundingBox ;
+    skos:definition "Indicates the bounding box encapsulated by the geohash.",
+        "Indicates the bounding box encapsulated by the geospatial data." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:PlaceHolder,
+        mdsdom:Raster,
+        mdsdom:Vector .
+
+mds:hasLicense a owl:ObjectProperty ;
+    rdfs:label "hasLicense" ;
+    rdfs:domain mds:GeospatialVector ;
+    rdfs:range mds:License ;
+    skos:definition "Designates the license by which the data was collected." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+mds:hasOwner a owl:ObjectProperty ;
+    rdfs:label "hasOwner" ;
+    rdfs:domain mds:GeospatialRaster,
+        mds:GeospatialVector,
+        mds:Satellite ;
+    rdfs:range mds:Owner ;
+    skos:definition "Indicates the original owner of the data.",
+        "Indicates the owner of the satellite." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Raster,
+        mdsdom:Vector .
+
+mds:occupiesSpatialRegion a owl:ObjectProperty ;
+    rdfs:label "occupiesSpatialRegion" ;
+    rdfs:domain mds:GeospatialRaster,
+        mds:GeospatialVector,
+        mds:GeospatiotemporalData ;
+    rdfs:range mds:Geohash ;
+    skos:definition "Indicates the geohash spatial region occupied by the data scope." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:PlaceHolder,
+        mdsdom:Raster,
+        mdsdom:Vector .
+
+mds:processedUsing a owl:ObjectProperty ;
+    rdfs:label "processedUsing" ;
+    rdfs:domain mds:GeospatialRaster,
+        mds:GeospatialVector ;
+    rdfs:range mds:ProcessingAlgorithm ;
+    skos:definition "Specifies how the data was processed." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Raster,
+        mdsdom:Vector .
+
+mds:usesSpatialReferenceSystem a owl:ObjectProperty ;
+    rdfs:label "usesSpatialReferenceSystem" ;
+    rdfs:domain mds:Geohash,
+        mds:GeospatialRaster,
+        mds:GeospatialVector ;
+    rdfs:range mds:SpatialReferenceSystem ;
+    skos:definition "Indicates the spatial reference system or coordinate reference system used by the data" ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:PlaceHolder,
+        mdsdom:Raster,
+        mdsdom:Vector .
+
+mds:AcquisitionDate a owl:Class ;
+    rdfs:label "AcquisitionDate" ;
+    rdfs:subClassOf cco:ont00000529 ;
+    skos:altLabel "CaptureDate",
+        "DataCollectionDate",
+        "ObservationDate" ;
+    skos:definition "Datetime when the vector data was collected." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+mds:ProcessingAlgorithm a owl:Class ;
+    rdfs:label "ProcessingAlgorithm" ;
+    rdfs:subClassOf cco:ont00001158 ;
+    skos:altLabel "AppliedAlgorithm",
+        "ProcessingMethod",
+        "ProcessingTechnique" ;
+    skos:definition "Processing algorithms applied to the raster",
+        "Processing algorithms applied to the vector" ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Raster,
+        mdsdom:Vector .
+
+mds:SpatialResolution a owl:Class ;
+    rdfs:label "SpatialResolution" ;
+    rdfs:subClassOf obo:BFO_0000019,
+        cco:ont00000217 ;
+    skos:altLabel " ",
+        "CellResolution" ;
+    skos:definition " ",
+        "The ability of an imaging system to distinguish and record small, distinct details or objects. It defines the level of spatial detail, often represented by the size of a pixel on the ground.",
+        "The dimension of the area covered on the ground and represented by a single cell in the image." ;
+    skos:exactMatch mds:SpatialResolution ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:PlaceHolder,
+        mdsdom:Raster,
+        mdsdom:Vector .
+
+mds:TemporalResolution a owl:Class ;
+    rdfs:label "TemporalResolution" ;
+    rdfs:subClassOf cco:ont00001357 ;
+    skos:altLabel "TimeInterval",
+        "TimeResolution" ;
+    skos:definition " ",
+        "The frequency of coverage of a geographic location by images or data.",
+        "The precision of a measurement, sensor, or system with respect to time, defining how frequently data is captured or how rapidly changes can be detected." ;
+    skos:exactMatch mds:TemporalResolution ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Raster,
+        mdsdom:Satellite,
+        mdsdom:Vector .
+
+cco:ont00001908 a owl:NamedIndividual,
+        owl:ObjectProperty ;
+    rdfs:label "usestimezoneidentifier"@en ;
+    rdfs:domain mds:GeospatialRaster,
+        mds:GeospatialVector,
+        cco:ont00000253 ;
+    rdfs:range mds:TimeZone,
+        cco:ont00000829 ;
+    skos:definition "Indicates the time zone used by the data.",
+        "x uses_time_zone_identifier y iff x is an instance of Information Bearing Entity and y is an instance of Time Zone Identifier, such that y designates the spatial region associated with the time zone mentioned in x."@en ;
+    skos:exactMatch cco:ont00001908 ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Raster,
+        mdsdom:Vector .
+
+obo:BFO_0000140 a owl:Class ;
+    rdfs:label "continuantfiatboundary"@en ;
+    skos:definition "(Elucidation) A continuant fiat boundary b is an immaterial entity that is of zero, one or two dimensions & such that there is no time t when b has a spatial region as continuant part & whose location is determined in relation to some material entity"@en ;
+    skos:exactMatch obo:BFO_0000140 ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+obo:BFO_0000142 a owl:Class ;
+    rdfs:label "fiatline"@en ;
+    skos:definition "(Elucidation) A fiat line is a one-dimensional continuant fiat boundary that is continuous"@en ;
+    skos:exactMatch obo:BFO_0000142 ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+obo:BFO_0000146 a owl:Class ;
+    rdfs:label "fiatsurface"@en ;
+    skos:definition "(Elucidation) A fiat surface is a two-dimensional continuant fiat boundary that is self-connected"@en ;
+    skos:exactMatch obo:BFO_0000146 ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+obo:BFO_0000147 a owl:Class ;
+    rdfs:label "fiatpoint"@en ;
+    skos:definition "(Elucidation) A fiat point is a zero-dimensional continuant fiat boundary that consists of a single point"@en ;
+    skos:exactMatch obo:BFO_0000147 ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+mds:Owner a owl:Class ;
+    rdfs:label "Owner" ;
+    rdfs:subClassOf cco:ont00001017 ;
+    skos:altLabel "DataCustodian",
+        "DataOwner",
+        "Provider",
+        "Publisher" ;
+    skos:definition " ",
+        "An Agent  that possesses the right of possession, use, and control over",
+        "The entity  responsible for or holding rights to the dataset." ;
+    skos:exactMatch mds:Owner ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+mds:TimeZone a owl:Class ;
+    rdfs:label "TimeZone" ;
+    rdfs:subClassOf obo:BFO_0000019,
+        cco:ont00000829 ;
+    skos:altLabel " ",
+        "LongitudinalDivision",
+        "TimeBelt",
+        "TimeRegion" ;
+    skos:definition " ",
+        "The timezone of the datetime associated with the data.",
+        "The timezone of the image datetime." ;
+    skos:exactMatch mds:TimeZone ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:PlaceHolder,
+        mdsdom:Raster,
+        mdsdom:Vector .
+
+mds:GeospatialProperty a owl:Class ;
+    rdfs:label "GeospatialProperty" ;
+    rdfs:subClassOf mds:SpatialCoverage,
+        cco:ont00001163 ;
+    skos:altLabel " ",
+        "DataVariable",
+        "GeospatialAttribute",
+        "MeasurementType" ;
+    skos:definition " ",
+        "The attribute or variable represented by the data values at a given location .",
+        "The attribute or variable represented by the raster image's pixel values at a given location ." ;
+    skos:exactMatch mds:GeospatialProperty ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:PlaceHolder,
+        mdsdom:Raster,
+        mdsdom:Vector .
+
+mds:GeometryType a owl:Class ;
+    rdfs:label "GeometryType" ;
+    rdfs:subClassOf obo:BFO_0000140 ;
+    skos:altLabel "Geom",
+        "Geometry",
+        "WKT" ;
+    skos:definition "Defines the type of geometric features in the data." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+
+mds:GeospatialVector a owl:Class ;
+    rdfs:label "GeospatialVector" ;
+    rdfs:subClassOf mds:GeospatiotemporalData ;
+    skos:altLabel "Shapefile",
+        "SpatialVector",
+        "VectorData" ;
+    skos:definition "A type of geospatiotemporal data that primarily involves geometric  information with some geospatial context." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Vector .
+

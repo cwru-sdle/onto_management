@@ -1,0 +1,422 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+mds:AcceleratingVoltage a owl:Class ;
+    rdfs:label "AcceleratingVoltage"@en ;
+    qudt:applicableUnit unit:KiloV ;
+    rdfs:subClassOf mds:ImagingParameter,
+        mds:ProcessingParameter ;
+    skos:altLabel "",
+        "Acceleration Voltage",
+        "Beam Voltage" ;
+    skos:definition "An imaging parameter describing the electrical potential difference used to accelerate electrons toward a sample."@en,
+        "An imaging parameter describing the electrical potential difference used to accelerate electrons toward a sample. The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en,
+        "The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en ;
+    mds:hasStudyStage "Process",
+        "Tool" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:MaterialsProcessing,
+        mdsdom:SEM .
+
+mds:AreaFraction a owl:Class ;
+    rdfs:label "AreaFraction"@en ;
+    rdfs:subClassOf mds:AnalysisResult ;
+    skos:altLabel "" ;
+    skos:definition "A quantitative measurement representing the ratio of the area occupied by a specified feature to the total area of a region of interest."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:AspectRatio a owl:Class ;
+    rdfs:label "AspectRatio"@en ;
+    rdfs:subClassOf mds:AnalysisResult ;
+    skos:altLabel "" ;
+    skos:definition "An analysis result representing the ratio between the major and minor dimensions of a feature."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:BackscatreredElectronDetector a owl:Class ;
+    rdfs:label "BackscatteredElectronDetector" ;
+    rdfs:altLabel "" ;
+    rdfs:subClassOf mds:SEMdetector ;
+    skos:definition "A SEM detector designed to collect backscattered electrons reflected from a sample." ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:BackscatteredElectronImage a owl:Class ;
+    rdfs:label "BackscatteredElectronImage" ;
+    rdfs:altLabel "" ;
+    rdfs:subClassOf mds:SEMimage ;
+    skos:definition "A SEM image generated using backscattered electron signals." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:BackscatteredElectronSignal a owl:Class ;
+    rdfs:label "BackscatteredElectronSignal" ;
+    rdfs:altLabel "" ;
+    rdfs:subClassOf mds:ElectronSignal ;
+    skos:definition "An electron signal produced by backscattered electrons reflected from a sample." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:BeamCurrent a owl:Class ;
+    rdfs:label "BeamCurrent"@en ;
+    qudt:applicableUnit unit:MilliA ;
+    rdfs:subClassOf mds:ImagingParameter,
+        mds:ProcessingParameter ;
+    skos:altLabel "",
+        "E-Beam Current",
+        "Electron Beam Current" ;
+    skos:definition "An imaging parameter describing the amount of electrical current carried by the electron beam."@en,
+        "The electric current of an electron beam used in electron beam-based processing operations."@en ;
+    mds:hasStudyStage "Process",
+        "Tool" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:MaterialsProcessing,
+        mdsdom:SEM .
+
+mds:CalibrationFactor a owl:Class ;
+    rdfs:label "CalibrationFactor"@en ;
+    rdfs:subClassOf mds:ImagingParameter ;
+    skos:altLabel "" ;
+    skos:definition "A imaging parameter that defines the relationship between image measurements and corresponding physical dimensions in a specimen."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:ContrastAdjustment a owl:Class ;
+    rdfs:label "ContrastAdjustment"@en ;
+    rdfs:subClassOf mds:ImageProcessing ;
+    skos:altLabel "" ;
+    skos:definition "An image processing step that modifies intensity differences within an image to improve visibility of features."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:DwellTime a owl:Class ;
+    rdfs:label "DwellTime"@en ;
+    qudt:applicableUnit unit:SEC ;
+    rdfs:subClassOf mds:ImagingParameter,
+        mds:ProcessingParameter ;
+    skos:altLabel "",
+        "Hold Time",
+        "Soaking Time" ;
+    skos:definition "An imaging parameter describing the length of time the electron beam remains at a single image location during scanning."@en,
+        "The duration for which a material is held at a specific temperature or condition during processing."@en ;
+    mds:hasStudyStage "Process",
+        "Tool" ;
+    mds:inDomain mdsdom:MaterialsProcessing,
+        mdsdom:SEM .
+
+mds:FeatureExtraction a owl:Class ;
+    rdfs:label "FeatureExtraction"@en ;
+    rdfs:subClassOf mds:ImageProcessing ;
+    skos:altLabel "" ;
+    skos:definition "An image analysis process that identifies and measures characteristics of image features."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:Grain a owl:Class ;
+    rdfs:label "grain"@en ;
+    rdfs:subClassOf mds:Imagefeature ;
+    skos:altLabel "" ;
+    skos:definition "A crystalline region within a material that is distinguishable from neighboring regions based on crystallographic orientation or microstructural characteristics."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:GrainBoundary a owl:Class ;
+    rdfs:label "GrainBoundary"@en ;
+    rdfs:subClassOf mds:Imagefeature ;
+    skos:altLabel "" ;
+    skos:definition "The interface separating adjacent grains in a material."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:ImageStitching a owl:Class ;
+    rdfs:label "ImageStitching"@en ;
+    rdfs:subClassOf mds:ImageProcessing ;
+    skos:altLabel "Image Alignment" ;
+    skos:definition ""@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:SEM .
+
+mds:Magnification a owl:Class ;
+    rdfs:label "Magnification",
+        "Magnification"@en ;
+    rdfs:subClassOf obo:BFO_0000001,
+        mds:ImagingParameter ;
+    skos:altLabel "",
+        " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " ",
+        "An imaging parameter describing the apparent enlargement of an imaged region relative to its actual size."@en ;
+    mds:hasStudyStage "Recipe",
+        "Tool" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:Pyrometry,
+        mdsdom:SEM .
+
+mds:NoiseReduction a owl:Class ;
+    rdfs:label "NoiseReduction"@en ;
+    rdfs:subClassOf mds:ImageProcessing ;
+    skos:altLabel "" ;
+    skos:definition "An image processing step that reduces unwanted variation in image data."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:ParticleCount a owl:Class ;
+    rdfs:label "ParticleCount"@en ;
+    rdfs:subClassOf mds:AnalysisResult ;
+    skos:altLabel "" ;
+    skos:definition "A measurement describing the number of particles identified within an image or region"@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:ParticleSize a owl:Class ;
+    rdfs:label "ParticleSize",
+        "ParticleSize"@en ;
+    rdfs:subClassOf mds:AnalysisResult,
+        mds:Size ;
+    skos:altLabel "",
+        "Particle Size" ;
+    skos:definition "The measured or specified size of the primary particles",
+        "An analysis result representing the characteristic dimension of a particle determined from image analysis or measurement."@en ;
+    mds:hasStudyStage "Formulation",
+        "MaterialsProcessing",
+        "Result",
+        "Sample" ;
+    mds:inDomain mdsdom:Formulation,
+        mdsdom:Reactions,
+        mdsdom:SEM .
+
+mds:PixelSize a owl:Class ;
+    rdfs:label "PixelSize",
+        "PixelSize"@en ;
+    rdfs:subClassOf mds:ImagingParameter,
+        cco:ont00000738 ;
+    skos:altLabel "",
+        " " ;
+    skos:definition "Pixel sizeof the detector.",
+        "An imaging parameter describing the physical distance represented by a single pixel in an image."@en ;
+    mds:hasStudyStage "Result",
+        "Tool" ;
+    mds:inDomain mdsdom:PlaceHolder,
+        mdsdom:SEM .
+
+mds:Pore a owl:Class ;
+    rdfs:label "Pore"@en ;
+    rdfs:subClassOf mds:Imagefeature ;
+    skos:altLabel "" ;
+    skos:definition "An image feature representing a void or unoccupied region within a material or structure that is distinguishable from the surrounding material."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:ProcessedSEMimage a owl:Class ;
+    rdfs:label "ProcessedSEMimage"@en ;
+    rdfs:subClassOf mds:SEMimage ;
+    skos:altLabel "" ;
+    skos:definition "An SEM image that has been modified through one or more image processing or analysis steps."@en ;
+    mds:hasStudyStage "DataProcessing",
+        "Result" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:RawSEMimage a owl:Class ;
+    rdfs:label "RawSEMImage"@en ;
+    rdfs:subClassOf mds:SEMimage ;
+    skos:altLabel "" ;
+    skos:definition "An SEM image produced directly by a scanning electron microscope prior to processing."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:Resolution a owl:Class ;
+    rdfs:label "Resolution" ;
+    rdfs:subClassOf obo:BFO_0000019,
+        mds:ImagingParameter,
+        mds:Recipe,
+        cco:ont00000958 ;
+    skos:altLabel "",
+        " " ;
+    skos:broader mds:Recipe,
+        cco:ont00000581 ;
+    skos:definition "The ability of the spectrometer to distinguish between closely spaced spectral features i.e smallest difference in wavenumbers.",
+        "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en,
+        "An information content entity specifying the spatial resolution of an analysis dataset."@en ;
+    mds:hasStudyStage "DataProcessing",
+        "Result",
+        "Tool" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:FTIR,
+        mdsdom:General,
+        mdsdom:Profilometry,
+        mdsdom:Pyrometry,
+        mdsdom:SEM,
+        mdsdom:UQ .
+
+mds:SampleSurface a owl:Class ;
+    rdfs:label "SampleSurface" ;
+    rdfs:altLabel "" ;
+    rdfs:subClassOf mds:Surface ;
+    skos:definition "The surface region of a sample being examined." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:ScanSpeed a owl:Class ;
+    rdfs:label "ScanSpeed",
+        "ScanSpeed"@en ;
+    qudt:applicableUnit unit:MilliM-PER-SEC ;
+    rdfs:subClassOf obo:BFO_0000001,
+        mds:ImagingParameter,
+        mds:ProcessingParameter ;
+    skos:altLabel "",
+        " ",
+        "Beam Velocity",
+        "Travel Speed" ;
+    skos:broader mds:Recipe ;
+    skos:definition "The speed range in which the probe moves across a sample",
+        "An imaging parameter describing the rate at which the electron beam scans across a sample surface during image acquisition."@en,
+        "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
+    mds:hasStudyStage "Process",
+        "Recipe",
+        "Tool" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:MaterialsProcessing,
+        mdsdom:Profilometry,
+        mdsdom:SEM,
+        mdsdom:UV-Vis .
+
+mds:ScanningElectronMicroscope a owl:Class ;
+    rdfs:label "ScanningElectronMicroscope" ;
+    rdfs:subClassOf cco:ont00000413 ;
+    skos:altLabel "SEM" ;
+    skos:definition "A scanning electron microscope that uses a focused electron beam to generate images and analytical signals from a sample surface." ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:SecondaryElectronDetector a owl:Class ;
+    rdfs:label "SecondaryElectronDetector" ;
+    rdfs:altLabel "" ;
+    rdfs:subClassOf mds:SEMdetector ;
+    skos:definition "A SEM detector designed to collect secondary electrons emitted from a sample surface." ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:SecondaryElectronImage a owl:Class ;
+    rdfs:label "SecondaryElectronImage" ;
+    rdfs:altLabel "" ;
+    rdfs:subClassOf mds:SEMimage ;
+    skos:definition "A SEM image generated using secondary electron signals." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:SecondaryElectronSignal a owl:Class ;
+    rdfs:label "SecondaryElectronSignal" ;
+    rdfs:altLabel "" ;
+    rdfs:subClassOf mds:ElectronSignal ;
+    skos:definition "An electron signal produced by secondary electrons emitted from a sample surface." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:Segmentation a owl:Class ;
+    rdfs:label "Segmentation"@en ;
+    rdfs:subClassOf mds:ImageProcessing ;
+    skos:altLabel "" ;
+    skos:definition "An image analysis process that divides an image into meaningful regions or objects."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:Thresholding a owl:Class ;
+    rdfs:label "Thresholding"@en ;
+    rdfs:subClassOf mds:ImageProcessing ;
+    skos:altLabel "" ;
+    skos:definition "An image processing operation that partitions image data into distinct regions by applying one or more threshold criteria to pixel values."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:WorkingDistance a owl:Class ;
+    rdfs:label "WorkingDistance"@en ;
+    rdfs:subClassOf mds:ImagingParameter ;
+    skos:altLabel "" ;
+    skos:definition "An imaging parameter describing the distance between the objective lens and the sample surface during image acquisition."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:SEM .
+
+mds:Signal a owl:Class ;
+    rdfs:label "Signal" ;
+    rdfs:altLabel "" ;
+    rdfs:subClassOf cco:ont00000253 ;
+    skos:definition "An information bearing entity generated during a process that conveys information about an entity, process, or state." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:Surface a owl:Class ;
+    rdfs:label "Surface" ;
+    rdfs:altLabel "" ;
+    rdfs:subClassOf obo:BFO_0000009 ;
+    skos:definition "A spatial boundary of a material entity." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:ElectronSignal a owl:Class ;
+    rdfs:label "ElectronSignal" ;
+    rdfs:altLabel "" ;
+    rdfs:subClassOf mds:Signal ;
+    skos:definition "An information-bearing entity representing electrons detected after interaction between an electron beam and a sample." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:SEMdetector a owl:Class ;
+    rdfs:label "ScanningElectronMicroscopeDetector" ;
+    rdfs:subClassOf mds:Detector ;
+    skos:altLabel "SEM Detector" ;
+    skos:definition "A detector used in a scanning electron microscope to collect signals produced by interactions between an electron beam and a sample." ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:SEMimageanalysis a owl:Class ;
+    rdfs:label "SEMimageanalysis"@en ;
+    rdfs:subClassOf mds:Analysis ;
+    skos:altLabel "" ;
+    skos:definition "A data analysis process that extracts information from scanning electron microscope images."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:Imagefeature a owl:Class ;
+    rdfs:label "ImageFeature"@en ;
+    rdfs:subClassOf mds:SEMimage,
+        cco:ont00000958 ;
+    skos:altLabel "Microstructure" ;
+    skos:definition "A distinguishable material feature represented in image data that can be identified or measured through image analysis."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:SEMimage a owl:Class ;
+    rdfs:label "SEMImage" ;
+    rdfs:subClassOf cco:ont00000702 ;
+    skos:altLabel "ScanningElectronMicroscopeimage" ;
+    skos:definition "An image generated from signals collected during a scanning electron microscopy measurement." ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:ImageProcessing a owl:Class ;
+    rdfs:label "ImageProcessing"@en ;
+    rdfs:subClassOf mds:SEMimageanalysis ;
+    skos:altLabel "" ;
+    skos:definition "A process that takes an image as input and produces a modified image or derived information as output through computational operations."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:SEM .
+
+mds:ImagingParameter a owl:Class ;
+    rdfs:label "ImagingParameter"@en ;
+    rdfs:subClassOf mds:SEMimageanalysis ;
+    skos:altLabel "" ;
+    skos:definition "A parameter that specifies a condition or setting used to produce an image."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:SEM .
+

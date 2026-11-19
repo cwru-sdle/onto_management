@@ -1,0 +1,489 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+obo:CHMO_0000113 a owl:Class ;
+    rdfs:label "atomicforcemicroscopy" ;
+    rdfs:subClassOf obo:CHMO_0000112 ;
+    skos:altLabel "AFM",
+        "SFM",
+        "atomic force imaging",
+        "scanning force microscopy" ;
+    skos:definition "Microscopy which uses a sharp spike (known as a 'tip') mounted on the end of a cantilever to scan the surface of the specimen. An image of the surface is obtained by mechanically moving the probe in a raster scan of the specimen, line by line, and recording the force experienced by the tip as a function of position. A feedback loop is used to maintain a fixed relationship between the tip and surface during scanning.[CHMO]" ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:AFM .
+
+obo:CHMO_0000951 a owl:Class ;
+    rdfs:label "atomicforcemicroscopytip" ;
+    rdfs:subClassOf obo:OBI_0000968 ;
+    skos:definition "A sharp spike which is mounted on the end of a cantilever and used to scan the surface of a specimen in atomic force microscopy.[CHMO]" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:AFM .
+
+obo:CHMO_0000952 a owl:Class ;
+    rdfs:label "atomicforcemicroscopycantilever" ;
+    rdfs:subClassOf obo:OBI_0000968 ;
+    skos:altLabel "AFM cantilever",
+        "AFM lever" ;
+    skos:definition "A cantilever used in atomic force microscopy to transmit force from the tip to a recording device.[CHMO]" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:AFM .
+
+obo:CHMO_0000954 a owl:Class ;
+    rdfs:label "atomicforcemicroscope" ;
+    rdfs:subClassOf obo:CHMO_0000953 ;
+    skos:definition "A microscope which uses a sharp spike (known as a 'tip') mounted on the end of a cantilever to scan the surface of the specimen. An image of the surface is obtained by mechanically moving the probe in a raster scan of the specimen, line by line, and recording the force experienced by the tip as a function of position. A feedback loop is used to maintain a fixed relationship between the tip and surface during scanning.[CHMO]" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:AFM .
+
+obo:CHMO_0002171 a owl:Class ;
+    rdfs:label "phaseatomicforcemicrograph" ;
+    rdfs:subClassOf obo:CHMO_0002170 ;
+    skos:altLabel "phase AFM image",
+        "phase atomic force microscope (AFM) image",
+        "phase atomic force microscopy image" ;
+    skos:definition "An image obtained by using a sharp spike (known as a 'tip') mounted on the end of a cantilever to scan the surface of the specimen, line by line, and recording the drop in amplitude of the oscillating cantilever as a function of position.[CHMO]" ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:AFM .
+
+obo:CHMO_0002173 a owl:Class ;
+    rdfs:label "amplitudeatomicforcemicrograph" ;
+    rdfs:subClassOf obo:CHMO_0002170 ;
+    skos:altLabel "amplitude AFM image",
+        "amplitude atomic force microscope image",
+        "amplitude atomic force microscopy images" ;
+    skos:definition "An image obtained by using a sharp spike (known as a 'tip') mounted on the end of a cantilever to scan the surface of the specimen, line by line, and recording the deflection of the tip as a function of position.[CHMO]" ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:AFM .
+
+obo:CHMO_0002685 a owl:Class ;
+    rdfs:label "atomicforcemicroscopyheightprofile" ;
+    rdfs:subClassOf obo:CHMO_0000800 ;
+    skos:altLabel "AFM height profile" ;
+    skos:definition "A plot of vertical displacement vs. distance obtained by using a sharp spike (known as a 'tip') mounted on the end of a cantilever to scan the surface of the specimen, line by line, and recording the force experienced by the tip as a function of position.[CHMO]" ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:AFMInstrumentModel a owl:Class ;
+    rdfs:label "AFMInstrumentModel" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition "Model of the AFM instrument" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:CantileverForceConstant a owl:Class ;
+    rdfs:label "CantileverForceConstant" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition "the force constant of the cantilever; depends on the material" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:CantileverMaterial a owl:Class ;
+    rdfs:label "CantileverMaterial" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition "The material of the instrument's cantilever",
+        "the material of the AFM cantilever" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:CantileverResonanceFrequency a owl:Class ;
+    rdfs:label "CantileverResonanceFrequency" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition "the resonance frequency of the cantilever; depends on the material" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:DimensionsImage a owl:Class ;
+    rdfs:label "DimensionsImage" ;
+    rdfs:subClassOf mds:AnalyticalResult ;
+    skos:altLabel " " ;
+    skos:definition "Type of solvent for thin-film preparation." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:DriveAmplitude a owl:Class ;
+    rdfs:label "DriveAmplitude" ;
+    rdfs:subClassOf obo:BFO_0000144 ;
+    skos:altLabel " " ;
+    skos:definition " " ;
+    mds:hasStudyStage "Recipe",
+        "Tool" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:Experimenter a owl:Class ;
+    rdfs:label "Experimenter",
+        "Experimenter"@en ;
+    rdfs:subClassOf cco:ont00001262 ;
+    skos:altLabel "Experimenter",
+        "Operator",
+        "Scientist" ;
+    skos:definition "An experimenter is a person who performs or conducts a study. This also includes manufacturing or processing samples and measuring their properties. In a chemical reaction context, an experimenter is a person that conducts the chemical reaction process and its corresponding processes such as workup and setup."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Reactions .
+
+mds:FieldOfView a owl:Class ;
+    rdfs:label "FieldOfView" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:definition "The field of view of a profilometry scan",
+        "the field of view of an AFM scan" ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:FilmDimension a owl:Class ;
+    rdfs:label "FilmDimension" ;
+    rdfs:subClassOf cco:ont00001304 ;
+    skos:altLabel " " ;
+    skos:definition " " ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:FilmDimensions a owl:Class ;
+    rdfs:label "FilmDimensions" ;
+    rdfs:subClassOf mds:Recipe ;
+    skos:altLabel " " ;
+    skos:definition " " ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:FilmPreparation a owl:Class ;
+    rdfs:label "FilmPreparation" ;
+    rdfs:subClassOf mds:Recipe,
+        cco:ont00000908 ;
+    skos:altLabel " " ;
+    skos:definition " " ;
+    mds:hasStudyStage "MaterialsProcessing",
+        "Recipe" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:GainParameter a owl:Class ;
+    rdfs:label "GainParameter" ;
+    rdfs:subClassOf mds:AnalyticalResult ;
+    skos:altLabel " " ;
+    skos:definition "Amplitude image from AFM instrument." ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:HotStage a owl:Class ;
+    rdfs:label "HotStage" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition "hot stage for temperature dependent AFM experiments" ;
+    mds:hasStudyStage "MaterialsProcessing",
+        "Tool" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:HotStageDiameter a owl:Class ;
+    rdfs:label "HotStageDiameter" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition " " ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:HotStageTemperature a owl:Class ;
+    rdfs:label "HotStageTemperature" ;
+    rdfs:subClassOf cco:ont00000441 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition "temperature range of a hotstage in an AFM instrument" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:IntegralGain a owl:Class ;
+    rdfs:label "IntegralGain" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition "Phase image from AFM instrument." ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:PiezoelectricSensor a owl:Class ;
+    rdfs:label "PiezoelectricSensor" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition " " ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:PiezoelectricSensorLocation a owl:Class ;
+    rdfs:label "PiezoelectricSensorLocation" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition "Dimension of the fluoroelastomer film",
+        "Dimension of the fluoroelastomer film." ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:PreFiltration a owl:Class ;
+    rdfs:label "PreFiltration" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:Resolution a owl:Class ;
+    rdfs:label "Resolution" ;
+    rdfs:subClassOf obo:BFO_0000019,
+        mds:ImagingParameter,
+        mds:Recipe,
+        cco:ont00000958 ;
+    skos:altLabel "",
+        " " ;
+    skos:broader mds:Recipe,
+        cco:ont00000581 ;
+    skos:definition "The ability of the spectrometer to distinguish between closely spaced spectral features i.e smallest difference in wavenumbers.",
+        "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en,
+        "An information content entity specifying the spatial resolution of an analysis dataset."@en ;
+    mds:hasStudyStage "DataProcessing",
+        "Result",
+        "Tool" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:FTIR,
+        mdsdom:General,
+        mdsdom:Profilometry,
+        mdsdom:Pyrometry,
+        mdsdom:SEM,
+        mdsdom:UQ .
+
+mds:ResonanceFrequency a owl:Class ;
+    rdfs:label "ResonanceFrequency" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition "Solvent concentration." ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:SampleSize a owl:Class ;
+    rdfs:label "SampleSize" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition "Size of samples that are within working range of a profilometer",
+        "Size of samples that are within working range of an AFM instrument" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:ScanAngle a owl:Class ;
+    rdfs:label "ScanAngle" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition "Angle at which the scanning occurs." ;
+    mds:hasStudyStage "MaterialsProcessing" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:ScanLines a owl:Class ;
+    rdfs:label "ScanLines" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "MaterialsProcessing" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:ScanParameters a owl:Class ;
+    rdfs:label "ScanParameters" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition "Size of the AFM scan along one side of the square.",
+        "Size of the profilometer scan along one side of the square." ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:ScanSpeed a owl:Class ;
+    rdfs:label "ScanSpeed",
+        "ScanSpeed"@en ;
+    qudt:applicableUnit unit:MilliM-PER-SEC ;
+    rdfs:subClassOf obo:BFO_0000001,
+        mds:ImagingParameter,
+        mds:ProcessingParameter ;
+    skos:altLabel "",
+        " ",
+        "Beam Velocity",
+        "Travel Speed" ;
+    skos:broader mds:Recipe ;
+    skos:definition "The speed range in which the probe moves across a sample",
+        "An imaging parameter describing the rate at which the electron beam scans across a sample surface during image acquisition."@en,
+        "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
+    mds:hasStudyStage "Process",
+        "Recipe",
+        "Tool" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:MaterialsProcessing,
+        mdsdom:Profilometry,
+        mdsdom:SEM,
+        mdsdom:UV-Vis .
+
+mds:SolventType a owl:Class ;
+    rdfs:label "SolventType" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Formulation",
+        "Synthesis" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:SpincoaterInstrument a owl:Class ;
+    rdfs:label "SpincoaterInstrument" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition " " ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:SpincoatingParameters a owl:Class ;
+    rdfs:label "SpincoatingParameters" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "MaterialsProcessing" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:Substrate a owl:Class ;
+    rdfs:label "Substrate" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:SubstrateDimensions a owl:Class ;
+    rdfs:label "SubstrateDimensions" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:SubstrateType a owl:Class ;
+    rdfs:label "SubstrateType" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:AFM .
+
+mds:TipMaterial a owl:Class ;
+    rdfs:label "TipMaterial" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition "The material of the AFM tip",
+        "The material of the instrument tip" ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:TipRadius a owl:Class ;
+    rdfs:label "TipRadius" ;
+    rdfs:subClassOf cco:ont00000581 ;
+    skos:altLabel " " ;
+    skos:definition "The radius of the AFM tip",
+        "The radius of the instrument tip" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:XRange a owl:Class ;
+    rdfs:label "XRange" ;
+    rdfs:subClassOf obo:BFO_0000019 ;
+    skos:altLabel " " ;
+    skos:definition "Range in the X direction of probe",
+        "Range of motion along the X-axis" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:YRange a owl:Class ;
+    rdfs:label "YRange" ;
+    rdfs:subClassOf obo:BFO_0000019 ;
+    skos:altLabel " " ;
+    skos:definition "Range in the Y direction of the probe",
+        "Range of motion along the Y-axis" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:ZRange a owl:Class ;
+    rdfs:label "ZRange" ;
+    rdfs:subClassOf obo:BFO_0000019 ;
+    skos:altLabel " " ;
+    skos:definition "Range in the Z direction of the probe" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:ZSensor a owl:Class ;
+    rdfs:label "ZSensor" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition " " ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:ZSensorNoise a owl:Class ;
+    rdfs:label "ZSensorNoise" ;
+    rdfs:subClassOf obo:BFO_0000019,
+        mds:Recipe ;
+    skos:altLabel " " ;
+    skos:definition "Noise level of the Z sensor" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+
+mds:ScanRate a owl:Class ;
+    rdfs:label "ScanRate" ;
+    rdfs:subClassOf obo:BFO_0000001,
+        cco:ProcessProfile ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition "Controls the rate at which the cantilever scans the sample area.",
+        "Rate at which an instrument or sensor samples or sweeps across a range of values ." ;
+    skos:exactMatch mds:ScanRate ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:Profilometry .
+

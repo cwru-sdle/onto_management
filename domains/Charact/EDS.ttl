@@ -1,0 +1,425 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+mds:AcceleratingVoltage a owl:Class ;
+    rdfs:label "AcceleratingVoltage"@en ;
+    qudt:applicableUnit unit:KiloV ;
+    rdfs:subClassOf mds:ImagingParameter,
+        mds:ProcessingParameter ;
+    skos:altLabel "",
+        "Acceleration Voltage",
+        "Beam Voltage" ;
+    skos:definition "An imaging parameter describing the electrical potential difference used to accelerate electrons toward a sample."@en,
+        "An imaging parameter describing the electrical potential difference used to accelerate electrons toward a sample. The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en,
+        "The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en ;
+    mds:hasStudyStage "Process",
+        "Tool" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:MaterialsProcessing,
+        mdsdom:SEM .
+
+mds:AcquisitionTime a owl:Class ;
+    rdfs:label "AcquisitionTime"@en ;
+    rdfs:subClassOf mds:ImagingParameter ;
+    skos:altLabel "" ;
+    skos:definition "The total duration over which EDS data are collected."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:AtomicPercent a owl:Class ;
+    rdfs:label "AtomicPercent"@en ;
+    rdfs:subClassOf mds:ElementalComposition ;
+    skos:altLabel "" ;
+    skos:definition "The proportion of an element expressed as a percentage of the total number of atoms in a specimen."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:AverageBrightness a owl:Class ;
+    rdfs:label "AverageBrightness"@en ;
+    rdfs:subClassOf mds:BrightnessValue ;
+    skos:altLabel "" ;
+    skos:definition "The mean pixel intensity calculated over a specified region of an image or elemental map."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:BackgroundSignal a owl:Class ;
+    rdfs:label "BackgroundSignal"@en ;
+    rdfs:subClassOf mds:XRaySignal ;
+    skos:altLabel "" ;
+    skos:definition "The continuum X-ray signal present beneath characteristic peaks in an EDS spectrum."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:BeamCurrent a owl:Class ;
+    rdfs:label "BeamCurrent"@en ;
+    qudt:applicableUnit unit:MilliA ;
+    rdfs:subClassOf mds:ImagingParameter,
+        mds:ProcessingParameter ;
+    skos:altLabel "",
+        "E-Beam Current",
+        "Electron Beam Current" ;
+    skos:definition "An imaging parameter describing the amount of electrical current carried by the electron beam."@en,
+        "The electric current of an electron beam used in electron beam-based processing operations."@en ;
+    mds:hasStudyStage "Process",
+        "Tool" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:MaterialsProcessing,
+        mdsdom:SEM .
+
+mds:CompositeElementalMap a owl:Class ;
+    rdfs:label "CompositeElementalMap"@en ;
+    rdfs:subClassOf mds:ElementalMap ;
+    skos:altLabel "" ;
+    skos:definition "An elemental map formed by combining the distributions of multiple elements into a single image."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:DeadTime a owl:Class ;
+    rdfs:label "DeadTime"@en ;
+    rdfs:subClassOf mds:ImagingParameter ;
+    skos:altLabel "" ;
+    skos:definition "The period during which an EDS detector is unable to record additional X-ray events following a detection event."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:DetectorSolidAngle a owl:Class ;
+    rdfs:label "DetectorSolidAngle"@en ;
+    rdfs:subClassOf mds:ImagingParameter ;
+    skos:altLabel "" ;
+    skos:definition "The solid angle subtended by the detector relative to the specimen, representing the detector's collection geometry."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:EDSmeasurement a owl:Class ;
+    rdfs:label "EDSmeasurement" ;
+    rdfs:subClassOf mds:Measurement ;
+    skos:altLabel "Energy Dispersive Xray Spectroscopy Measurement" ;
+    skos:definition "A materials characterization process that uses energy dispersive spectroscopy to determine the elemental composition of a material." ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:ElementalDistribution a owl:Class ;
+    rdfs:label "ElementalDistribution"@en ;
+    rdfs:subClassOf mds:ElementalComposition,
+        cco:ont00000958 ;
+    skos:altLabel "" ;
+    skos:definition "Information describing the spatial distribution of a chemical element or elements within a specimen."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:EnergyChannel a owl:Class ;
+    rdfs:label "EnergyChannel"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "" ;
+    skos:definition "A discrete interval of X-ray energy used to record spectral intensity in an EDS spectrum."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:EnergyDispersiveXRaySpectroscopy a owl:Class ;
+    rdfs:label "EnergyDispersiveXraySpectroscopy" ;
+    rdfs:subClassOf mds:Detector ;
+    skos:altLabel "EDS" ;
+    skos:definition "An analytical technique that determines the elemental composition of a material by measuring the energies of emitted X-rays." ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:FrequencyDistribution a owl:Class ;
+    rdfs:label "FrequencyDistribution"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "" ;
+    skos:definition "A representation of the frequency with which values occur within a dataset."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:ImageStitching a owl:Class ;
+    rdfs:label "ImageStitching"@en ;
+    rdfs:subClassOf mds:ImageProcessing ;
+    skos:altLabel "Image Alignment" ;
+    skos:definition ""@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:SEM .
+
+mds:LineScan a owl:Class ;
+    rdfs:label "LineScan"@en ;
+    rdfs:subClassOf mds:EDSresult ;
+    skos:altLabel "" ;
+    skos:definition "An EDS result representing elemental composition measured along a defined line across a specimen."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:LiveTime a owl:Class ;
+    rdfs:label "LiveTime"@en ;
+    rdfs:subClassOf mds:ImagingParameter ;
+    skos:altLabel "" ;
+    skos:definition "The time during which an EDS detector is actively acquiring X-ray events."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:Magnification a owl:Class ;
+    rdfs:label "Magnification",
+        "Magnification"@en ;
+    rdfs:subClassOf obo:BFO_0000001,
+        mds:ImagingParameter ;
+    skos:altLabel "",
+        " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " ",
+        "An imaging parameter describing the apparent enlargement of an imaged region relative to its actual size."@en ;
+    mds:hasStudyStage "Recipe",
+        "Tool" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:Pyrometry,
+        mdsdom:SEM .
+
+mds:NetPeakIntensity a owl:Class ;
+    rdfs:label "NetPeakIntensity"@en ;
+    rdfs:subClassOf mds:PeakIntensity ;
+    skos:altLabel "" ;
+    skos:definition "The intensity of an X-ray peak after subtraction of the background signal."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:PeakArea a owl:Class ;
+    rdfs:label "PeakArea" ;
+    rdfs:subClassOf mds:PeakXRay,
+        cco:ont00000958,
+        cco:ont00001065 ;
+    skos:altLabel "" ;
+    skos:definition "Area under a peak of a spectrum over specified wavelength/wavenumbers",
+        "The integrated area beneath an X-ray peak used to estimate elemental abundance."@en ;
+    mds:hasStudyStage "DataProcessing",
+        "Result" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:FTIR .
+
+mds:PeakDeconvolution a owl:Class ;
+    rdfs:label "PeakDeconvolution"@en ;
+    rdfs:subClassOf mds:ImagingProcessing ;
+    skos:altLabel "" ;
+    skos:definition "A data processing operation that separates overlapping spectral peaks into their individual components."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:PeakIdentification a owl:Class ;
+    rdfs:label "PeakIdentification"@en ;
+    rdfs:subClassOf mds:ImagingProcessing ;
+    skos:altLabel "" ;
+    skos:definition "A data processing operation that determines the elemental origin of peaks within an EDS spectrum."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:PeakPosition a owl:Class ;
+    rdfs:label "PeakPosition"@en ;
+    rdfs:subClassOf mds:XRaySignal,
+        cco:ont00000958 ;
+    skos:altLabel "" ;
+    skos:definition "The energy location of an X-ray peak within an EDS spectrum."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:PhiRhoZCorrection a owl:Class ;
+    rdfs:label "Phi-Rho-Z-Correction"@en ;
+    rdfs:subClassOf mds:EDSQuantificationMethod ;
+    skos:altLabel "" ;
+    skos:definition "A quantification method that models electron interaction depth and X-ray generation within a specimen to improve elemental quantification."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:PixelSpectrum a owl:Class ;
+    rdfs:label "PixelSpectrum"@en ;
+    rdfs:subClassOf mds:EDSspectrum ;
+    skos:altLabel "" ;
+    skos:definition "An EDS spectrum acquired from a single pixel within an elemental map or spectral image."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:PointAnalysis a owl:Class ;
+    rdfs:label "PointAnalysis"@en ;
+    rdfs:subClassOf mds:EDSresult ;
+    skos:altLabel "" ;
+    skos:definition "An EDS result representing elemental composition measured at a specific location on a specimen."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:RegionofInterest a owl:Class ;
+    rdfs:label "RegionofInterest"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "" ;
+    skos:definition "A selected portion of an image, spectrum, or dataset designated for analysis."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:SiliconDriftDetector a owl:Class ;
+    rdfs:label "SiliconDriftDetector" ;
+    rdfs:subClassOf mds:EDSDetector ;
+    skos:altLabel "" ;
+    skos:definition "An EDS detector that uses a silicon drift detector to measure X-rays." ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:TakeOffAngle a owl:Class ;
+    rdfs:label "Take-OffAngle"@en ;
+    rdfs:subClassOf mds:ImagingParameter ;
+    skos:altLabel "" ;
+    skos:definition "The angle between the specimen surface and the path of X-rays traveling to the detector."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:WeightPercent a owl:Class ;
+    rdfs:label "WeightPercent"@en ;
+    rdfs:subClassOf mds:ElementalComposition,
+        cco:ont00000633 ;
+    skos:altLabel "" ;
+    skos:definition "Proportion of constituent's mass to the total mass."@en,
+        "The proportion of an element expressed as a percentage of the total specimen mass."@en ;
+    mds:hasStudyStage "Result",
+        "Sample" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:Formulation .
+
+mds:WorkingDistance a owl:Class ;
+    rdfs:label "WorkingDistance"@en ;
+    rdfs:subClassOf mds:ImagingParameter ;
+    skos:altLabel "" ;
+    skos:definition "An imaging parameter describing the distance between the objective lens and the sample surface during image acquisition."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:SEM .
+
+mds:XRayCounts a owl:Class ;
+    rdfs:label "X-RayCounts"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "" ;
+    skos:definition "The number of X-ray detection events recorded within a specified energy channel or energy range."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:ZAFcorrection a owl:Class ;
+    rdfs:label "ZAFCorrection"@en ;
+    rdfs:subClassOf mds:EDSQuantificationMethod ;
+    skos:altLabel "" ;
+    skos:definition "A quantification method that corrects EDS measurements for atomic number, absorption, and fluorescence effects."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:BrightnessValue a owl:Class ;
+    rdfs:label "BrightnessValues"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "" ;
+    skos:definition "Numerical values representing the intensity of individual pixels within an image or elemental map."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:CharacteristicXRaySignal a owl:Class ;
+    rdfs:label "CharacteristicX-RaySignal" ;
+    rdfs:subClassOf mds:XRaysignal ;
+    skos:altLabel "" ;
+    skos:definition "An X-ray signal that conveys information about the elemental composition of a material/sample." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:EDSDetector a owl:Class ;
+    rdfs:label "EDSDetector" ;
+    rdfs:subClassOf mds:Detector ;
+    skos:altLabel "Energy Dispersive Xray Spectroscopy Detector" ;
+    skos:definition "A detector designed to measure X-rays emitted from a material during energy dispersive spectroscopy." ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:EDSspectrum a owl:Class ;
+    rdfs:label "EDSSpectrum" ;
+    rdfs:subClassOf mds:spectrum ;
+    skos:altLabel "" ;
+    skos:definition "A spectrum that represents the distribution of detected X-rays as a function of energy during an energy dispersive spectroscopy measurement." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:ElementalMap a owl:Class ;
+    rdfs:label "ElementalMap"@en ;
+    rdfs:subClassOf mds:EDSresult,
+        mds:ElementalComposition ;
+    skos:altLabel "" ;
+    skos:definition "An EDS result representing the spatial distribution of one or more chemical elements across a specimen."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:ImageProcessing a owl:Class ;
+    rdfs:label "ImageProcessing"@en ;
+    rdfs:subClassOf mds:SEMimageanalysis ;
+    skos:altLabel "" ;
+    skos:definition "A process that takes an image as input and produces a modified image or derived information as output through computational operations."@en ;
+    mds:hasStudyStage "DataProcessing" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:SEM .
+
+mds:PeakIntensity a owl:Class ;
+    rdfs:label "PeakIntensity",
+        ""@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "",
+        "MaxIntensity",
+        "MaximumIntensity" ;
+    skos:definition "Maximum peak intensity of a spectral peak at a given wavelength/wavenumber",
+        "The measured intensity of an X-ray peak within an EDS spectrum"@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:FTIR .
+
+mds:PeakXRay a owl:Class ;
+    rdfs:label "PeakX-Ray"@en ;
+    rdfs:subClassOf mds:CharacteristicXRaySignal ;
+    skos:altLabel "" ;
+    skos:definition "A spectral peak corresponding to one or more characteristic X-ray emissions from an element."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:spectrum a owl:Class ;
+    rdfs:label "Spectrum" ;
+    rdfs:subClassOf cco:ont00000784 ;
+    skos:altLabel "" ;
+    skos:definition "An information bearing entity that represents the distribution of a measured quantity as a function of another variable." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:XPS .
+
+mds:EDSQuantificationMethod a owl:Class ;
+    rdfs:label "EDSQuantificationMethod"@en ;
+    rdfs:subClassOf mds:Analysis ;
+    skos:altLabel "" ;
+    skos:definition "An analysis method used to determine elemental composition from EDS measurements."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:XRaySignal a owl:Class ;
+    rdfs:label "X-raySignal" ;
+    rdfs:subClassOf mds:Electronsignal ;
+    skos:altLabel "" ;
+    skos:definition "A signal consisting of X-rays emitted from a material." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:EDSresult a owl:Class ;
+    rdfs:label "EDSResult"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "" ;
+    skos:definition "An information content entity produced by an energy-dispersive X-ray spectroscopy measurement or subsequent analysis."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS .
+
+mds:ElementalComposition a owl:Class ;
+    rdfs:label "ElementalComposition" ;
+    rdfs:subClassOf mds:MaterialComposition ;
+    skos:altLabel "" ;
+    skos:definition "A material composition that specifies the elemental constituents and their relative amounts within a material." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:XPS .
+

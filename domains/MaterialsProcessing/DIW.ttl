@@ -1,0 +1,47 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix lpbfo: <https://www.emi.fraunhofer.de/ontologies/LPBFO#> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+mds:PartID a owl:Class ;
+    rdfs:label "PartID" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom mds:Part ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom mds:Part ],
+        cco:ont00000292 ;
+    skos:altLabel " " ;
+    skos:definition "A Designative Information Content Entity that uniquely identifies a part produced by an additive manufacturing process." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:LPBF .
+
+mds:PrintDurationMeasurement a owl:Class ;
+    rdfs:label "PrintDurationMeasurement" ;
+    qudt:applicableUnit unit:SEC ;
+    rdfs:subClassOf cco:ont00001163 ;
+    skos:altLabel "Print Time" ;
+    skos:definition "A Measurement Information Content Entity that describes the temporal duration of a direct ink write process." ;
+    mds:hasStudyStage "Process" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:MaterialsProcessing .
+
+mds:Part a owl:Class ;
+    rdfs:label "Part"@en ;
+    rdfs:comment "This term is reused from https://gitlab.cc-asp.fraunhofer.de/EMI_datamanagement/LPBFO/-/blob/master/LPBFO_merged.ttl."@en ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:definition "Additive manufactured part where a part is a connected material that forms a functional element that can represent an entire product or a section of an intended product."@en ;
+    skos:exactMatch lpbfo:LPBFO_00500 ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:LPBF .
+

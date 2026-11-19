@@ -1,0 +1,286 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mds:Ontology a owl:Ontology ;
+    rdfs:label "MDS-Onto" ;
+    dcterms:creator "SDLE Research Center" ;
+    dcterms:description "MDS-Onto is a domain (low) level ontology that describes terms in Materials Data Science." ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    dcterms:title "MDS-Onto" ;
+    owl:versionInfo "0.3.1.70" .
+
+mds:hasStudyStage a owl:AnnotationProperty ;
+    rdfs:label "hasStudyStage" .
+
+mds:inDomain a owl:AnnotationProperty ;
+    rdfs:label "inDomain" .
+
+mdsdom:AFM a owl:Class ;
+    rdfs:label "AtomicForceMicroscopy(AFM)"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:altLabel "AFM" ;
+    skos:definition "…"@en .
+
+mdsdom:Accelerated a owl:Class ;
+    rdfs:label "Accelerated"@en ;
+    rdfs:subClassOf mdsdom:Exposure ;
+    skos:definition "…"@en .
+
+mdsdom:CoarseGrained a owl:Class ;
+    rdfs:label "CoarseGrained"@en ;
+    rdfs:subClassOf mdsdom:Computation ;
+    skos:definition "…"@en .
+
+mdsdom:Concept a owl:Class ;
+    rdfs:label "Concept"@en ;
+    skos:definition "…"@en .
+
+mdsdom:DIW a owl:Class ;
+    rdfs:label "DIW"@en ;
+    rdfs:subClassOf mdsdom:MaterialsProcessing ;
+    skos:definition "…"@en .
+
+mdsdom:DMA a owl:Class ;
+    rdfs:label "DynamicMechanicalAnalysis(DMA)"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:definition "…"@en .
+
+mdsdom:DSC a owl:Class ;
+    rdfs:label "DifferentialScanningCalorimetry(DSC)"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:definition "…"@en .
+
+mdsdom:EDS a owl:Class ;
+    rdfs:label "EnergyDispersiveX-raySpectroscopy(EDS)"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:definition "…"@en .
+
+mdsdom:ESC a owl:Class ;
+    rdfs:label "ElectronicStructureCalculations"@en ;
+    rdfs:subClassOf mdsdom:Computation ;
+    skos:altLabel "ESC" ;
+    skos:definition "…"@en .
+
+mdsdom:Electrical a owl:Class ;
+    rdfs:label "Electrical"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:definition "…"@en .
+
+mdsdom:EnerMat a owl:Class ;
+    rdfs:label "EnergeticMaterials"@en ;
+    rdfs:subClassOf mdsdom:Chem ;
+    skos:altLabel "Ener Mat" ;
+    skos:definition "…"@en .
+
+mdsdom:FTIR a owl:Class ;
+    rdfs:label "FourierTransformInfraredspectroscopy(FTIR)"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:altLabel "FTIR" ;
+    skos:definition "…"@en .
+
+mdsdom:Formulation a owl:Class ;
+    rdfs:label "Formulation"@en ;
+    rdfs:subClassOf mdsdom:Chem ;
+    skos:definition "…"@en .
+
+mdsdom:Fractography a owl:Class ;
+    rdfs:label "Fractography"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:definition "…"@en .
+
+mdsdom:FunctionalGroups a owl:Class ;
+    rdfs:label "FunctionalGroups"@en ;
+    rdfs:subClassOf mdsdom:Chem ;
+    skos:definition "…"@en .
+
+mdsdom:GeoOutageOnto a owl:Class ;
+    rdfs:label "GeoOutageOnto"@en ;
+    rdfs:subClassOf mdsdom:Geo ;
+    skos:altLabel "GOO",
+        "Geo Outage Onto" ;
+    skos:definition "…"@en .
+
+mdsdom:Interdig a owl:Class ;
+    rdfs:label "Interdigitated"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:altLabel "Interdig" ;
+    skos:definition "…"@en .
+
+mdsdom:LPBF a owl:Class ;
+    rdfs:label "LPBF"@en ;
+    rdfs:subClassOf mdsdom:MaterialsProcessing ;
+    skos:altLabel "LPBF" ;
+    skos:definition "…"@en .
+
+mdsdom:Manufacturing a owl:Class ;
+    rdfs:label "Manufacturing"@en ;
+    skos:definition "…"@en .
+
+mdsdom:Microscopy a owl:Class ;
+    rdfs:label "Microscopy"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:definition "…"@en .
+
+mdsdom:Optical a owl:Class ;
+    rdfs:label "Optical"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:definition "…"@en .
+
+mdsdom:PV-Cell a owl:Class ;
+    rdfs:label "PV-Cell"@en ;
+    rdfs:subClassOf mdsdom:BuiltEnv ;
+    skos:altLabel "PV Cell" ;
+    skos:definition "…"@en .
+
+mdsdom:PV-Module a owl:Class ;
+    rdfs:label "PV-Module"@en ;
+    rdfs:subClassOf mdsdom:BuiltEnv ;
+    skos:altLabel "PV Site" ;
+    skos:definition "…"@en .
+
+mdsdom:PV-Site a owl:Class ;
+    rdfs:label "PV-Site"@en ;
+    rdfs:subClassOf mdsdom:BuiltEnv ;
+    skos:altLabel "PV Site" ;
+    skos:definition "…"@en .
+
+mdsdom:PlaceHolder a owl:Class ;
+    rdfs:label "PlaceHolderdomain"@en ;
+    rdfs:subClassOf mdsdom:General ;
+    skos:definition "…"@en .
+
+mdsdom:Profilometry a owl:Class ;
+    rdfs:label "Profilometry"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:definition "…"@en .
+
+mdsdom:Pyrometry a owl:Class ;
+    rdfs:label "Pyrometry"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:definition "…"@en .
+
+mdsdom:RamanMapping a owl:Class ;
+    rdfs:label "RamanSpectroscopy"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:definition "…"@en .
+
+mdsdom:Raster a owl:Class ;
+    rdfs:label "Raster"@en ;
+    rdfs:subClassOf mdsdom:Geo ;
+    skos:definition "…"@en .
+
+mdsdom:Reactions a owl:Class ;
+    rdfs:label "Reactions"@en ;
+    rdfs:subClassOf mdsdom:Chem ;
+    skos:definition "…"@en .
+
+mdsdom:SEM a owl:Class ;
+    rdfs:label "ScanningElectronMicroscopy(SEM)"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:definition "…"@en .
+
+mdsdom:Satellite a owl:Class ;
+    rdfs:label "Satellite"@en ;
+    rdfs:subClassOf mdsdom:Geo ;
+    skos:definition "…"@en .
+
+mdsdom:UQ a owl:Class ;
+    rdfs:label "UncertaintyQuantification"@en ;
+    rdfs:subClassOf mdsdom:Analysis ;
+    skos:definition "…"@en .
+
+mdsdom:UV-Vis a owl:Class ;
+    rdfs:label "UltravioletVisibleSpectroscopy(UV-Vis)"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:altLabel "UV-Vis" ;
+    skos:definition "…"@en .
+
+mdsdom:Vector a owl:Class ;
+    rdfs:label "Vector"@en ;
+    rdfs:subClassOf mdsdom:Geo ;
+    skos:definition "…"@en .
+
+mdsdom:XPS a owl:Class ;
+    rdfs:label "X-rayPhotoelectronSpectroscopy(XPS)"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:definition "…"@en .
+
+mdsdom:XRD a owl:Class ;
+    rdfs:label "X-rayDiffraction(XRD)"@en ;
+    rdfs:subClassOf mdsdom:Charact ;
+    skos:altLabel "XRD" ;
+    skos:definition "…"@en .
+
+mdsdom:netsem a owl:Class ;
+    rdfs:label "netsem"@en ;
+    rdfs:subClassOf mdsdom:Modeling ;
+    skos:definition "…"@en .
+
+cco:ont00001754 a owl:AnnotationProperty ;
+    rdfs:label "definitionsource"@en ;
+    skos:definition "A citation of where all or some of the information used to create the term's Definition was acquired from."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
+
+cco:ont00001760 a owl:AnnotationProperty ;
+    rdfs:label "iscuratedinontology"@en ;
+    skos:definition "An annotation property that links a class, property, or named individual to the URI of the ontology where it is located."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
+
+skos:altLabel a owl:AnnotationProperty ;
+    rdfs:label "altLabel" ;
+    skos:exactMatch skos:altLabel .
+
+skos:definition a owl:AnnotationProperty ;
+    rdfs:label "definition" ;
+    skos:exactMatch skos:definition .
+
+mdsdom:Analysis a owl:Class ;
+    rdfs:label "Analysis"@en ;
+    skos:definition "…"@en .
+
+mdsdom:Exposure a owl:Class ;
+    rdfs:label "Exposure"@en ;
+    skos:definition "…"@en .
+
+mdsdom:General a owl:Class ;
+    rdfs:label "General"@en ;
+    skos:definition "…"@en .
+
+mdsdom:Modeling a owl:Class ;
+    rdfs:label "Modeling"@en ;
+    skos:definition "…"@en .
+
+mdsdom:Computation a owl:Class ;
+    rdfs:label "Computation"@en ;
+    skos:definition "…"@en .
+
+mdsdom:MaterialsProcessing a owl:Class ;
+    rdfs:label "MaterialsProcessing"@en ;
+    skos:definition "…"@en .
+
+mdsdom:BuiltEnv a owl:Class ;
+    rdfs:label "BuiltEnvironment"@en ;
+    skos:altLabel "BuiltEnv" ;
+    skos:definition "…"@en .
+
+mdsdom:Chem a owl:Class ;
+    rdfs:label "Chemistry"@en ;
+    skos:altLabel "Chem" ;
+    skos:definition "…"@en .
+
+mdsdom:Geo a owl:Class ;
+    rdfs:label "Geospatial"@en ;
+    skos:altLabel "Geo" ;
+    skos:definition "…"@en .
+
+mdsdom:Charact a owl:Class ;
+    rdfs:label "Characterization"@en ;
+    skos:altLabel "Charact" ;
+    skos:definition "…"@en .
+

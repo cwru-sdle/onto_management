@@ -1,0 +1,387 @@
+@prefix afe: <http://purl.allotrope.org/ontologies/equipment#> .
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mds:Absorbance a owl:Class ;
+    rdfs:label "Absorbance"@en ;
+    rdfs:subClassOf mds:AnalyticalResult,
+        cco:ont00000628 ;
+    skos:altLabel "" ;
+    skos:definition "Absorbance (A), also known as optical density (OD), is the measure of how much light is taken in by a substance as light passes through it."@en ;
+    mds:hasStudyStage "Characterization" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:Formulation,
+        mdsdom:UV-Vis ;
+    cco:ont00001754 "https://www.moleculardevices.com/technology/absorbance"@en .
+
+mds:BackgroundScan a owl:Class ;
+    rdfs:label "BackgroundScan" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel " " ;
+    skos:definition "A background scan is an information content entity about the condition of the environment without any sample measurement so any environment factor can be subtracted out of the sample measurement."@en ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis .
+
+mds:Beamsplitter a owl:Class ;
+    rdfs:label "Beamsplitter" ;
+    rdfs:subClassOf cco:ont00000581 ;
+    skos:altLabel " " ;
+    skos:definition "Multiple beamsplitter options are present such as KBr, XT-KBr, and Quartz" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis .
+
+mds:ExposureConditions a owl:Class ;
+    rdfs:label "ExposureConditions" ;
+    rdfs:subClassOf mds:Recipe,
+        cco:ont00000965 ;
+    skos:altLabel " " ;
+    skos:definition "The specific environmental factors and durations to which samples are subjected to before characterization." ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis .
+
+mds:LightSource a owl:Class ;
+    rdfs:label "LightSource" ;
+    rdfs:subClassOf cco:ont00000581 ;
+    skos:altLabel " " ;
+    skos:definition "A physical component that emits visible or UV light by converting from some other form of energy" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:UV-Vis .
+
+mds:MaterialName a owl:Class ;
+    rdfs:label "MaterialName" ;
+    rdfs:subClassOf mds:Sample ;
+    skos:altLabel " " ;
+    skos:definition "The name of the sample" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:Formulation,
+        mdsdom:MaterialsProcessing,
+        mdsdom:Reactions,
+        mdsdom:UV-Vis .
+
+mds:MaterialType a owl:Class ;
+    rdfs:label "MaterialType" ;
+    rdfs:subClassOf mds:Sample ;
+    skos:altLabel " " ;
+    skos:definition "The type of material used as sample" ;
+    mds:hasStudyStage "Formulation" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis .
+
+mds:Microplate a owl:Class ;
+    rdfs:label "Microplate" ;
+    rdfs:subClassOf mds:Accessory ;
+    skos:altLabel " " ;
+    skos:definition "A plate with wells used to hold samples" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:UV-Vis .
+
+mds:NumberofMicroplates a owl:Class ;
+    rdfs:label "NumberofMicroplates" ;
+    rdfs:subClassOf mds:Measurement ;
+    skos:altLabel " " ;
+    skos:definition "Number of microplates used in the readings" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:UV-Vis .
+
+mds:NumberofScan a owl:Class ;
+    rdfs:label "NumberofScan" ;
+    rdfs:subClassOf mds:AnalyticalResult,
+        mds:Recipe ;
+    skos:altLabel "Number of Scans" ;
+    skos:definition "Number of scans for each run" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis .
+
+mds:PlateShaking a owl:Class ;
+    rdfs:label "PlateShaking" ;
+    rdfs:subClassOf mds:Accessory ;
+    skos:altLabel " " ;
+    skos:definition "Type of plate shaking, ex: linear" ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:UV-Vis .
+
+mds:ReadingMode a owl:Class ;
+    rdfs:label "ReadingMode" ;
+    rdfs:subClassOf cco:ont00000965 ;
+    skos:altLabel "Reading Mode" ;
+    skos:definition "The specific method or setting used by the spectrometer to acquire spectral data from the sample." ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis .
+
+mds:SampleScan a owl:Class ;
+    rdfs:label "SampleScan" ;
+    rdfs:subClassOf mds:AnalyticalResult,
+        mds:Recipe ;
+    skos:altLabel " " ;
+    skos:definition "The process of collecting spectral data from a sample by measuring the absorption at varoius wavelenghths." ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis .
+
+mds:ScanSpeed a owl:Class ;
+    rdfs:label "ScanSpeed",
+        "ScanSpeed"@en ;
+    qudt:applicableUnit unit:MilliM-PER-SEC ;
+    rdfs:subClassOf obo:BFO_0000001,
+        mds:ImagingParameter,
+        mds:ProcessingParameter ;
+    skos:altLabel "",
+        " ",
+        "Beam Velocity",
+        "Travel Speed" ;
+    skos:broader mds:Recipe ;
+    skos:definition "The speed range in which the probe moves across a sample",
+        "An imaging parameter describing the rate at which the electron beam scans across a sample surface during image acquisition."@en,
+        "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
+    mds:hasStudyStage "Process",
+        "Recipe",
+        "Tool" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:MaterialsProcessing,
+        mdsdom:Profilometry,
+        mdsdom:SEM,
+        mdsdom:UV-Vis .
+
+mds:SlitWidth a owl:Class ;
+    rdfs:label "SlitWidth" ;
+    rdfs:subClassOf mds:Metadata ;
+    skos:altLabel " " ;
+    skos:definition "Width of the entrance and exit slits of a monochromator" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:UV-Vis .
+
+mds:SpectralBandwidth a owl:Class ;
+    rdfs:label "SpectralBandwidth" ;
+    rdfs:subClassOf mds:Metadata ;
+    skos:altLabel " " ;
+    skos:definition "Width of light leaving a monochromator at half its maximum intensity" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:UV-Vis .
+
+mds:SpectralRange a owl:Class ;
+    rdfs:label "SpectralRange" ;
+    rdfs:subClassOf mds:Recipe,
+        cco:ont00000965 ;
+    skos:altLabel " " ;
+    skos:definition "Spectral Range",
+        "The range of wavelengths the instrument measured" ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis .
+
+mds:ToolModel a owl:Class ;
+    rdfs:label "ToolModel"^^xsd:string ;
+    rdfs:subClassOf cco:ont00001045 ;
+    skos:altLabel " " ;
+    skos:definition "A tool model is an artifact model that prescribes a common set of functions and qualities to inhere in a set of tool instances."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis .
+
+mds:Transmittance a owl:Class ;
+    rdfs:label "Transmittance" ;
+    rdfs:subClassOf mds:AnalyticalResult,
+        cco:ont00000784 ;
+    skos:altLabel " " ;
+    skos:definition "The fraction of radiant energy that having entered a layer of absorbing matter reaches its farther boundary [Merriam-Webster]" ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis ;
+    cco:ont00001754 "https://www.merriam-webster.com/dictionary/transmittance"@en .
+
+mds:UvVisAgilent a owl:Class ;
+    rdfs:label "UvVisAgilent" ;
+    rdfs:subClassOf mds:Instrument ;
+    skos:altLabel " " ;
+    skos:definition "Agilent Uv-Vis Spectrophotometer" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:UV-Vis .
+
+mds:UvVisInstrument a owl:Class ;
+    rdfs:label "UvVisInstrument" ;
+    rdfs:subClassOf mds:Instrument ;
+    skos:altLabel "Ultraviolet Visible Instrument",
+        "Uv-Vis Instrument" ;
+    skos:definition "An instrument that measures the absorbance and transmittance of ultraviolet and visible light through a material" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:UV-Vis .
+
+mds:UvVisSpectraMax a owl:Class ;
+    rdfs:label "UvVisSpectraMax" ;
+    rdfs:subClassOf mds:Instrument ;
+    skos:altLabel " " ;
+    skos:definition "SpectraMax Uv-Vis Spectrophotometer" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:UV-Vis .
+
+mds:UvVisSpectroscopy a owl:Class ;
+    rdfs:label "UvVisSpectroscopy" ;
+    rdfs:subClassOf mds:ActOfCharacterizing ;
+    skos:altLabel "Uv-Vis",
+        "Uv-Vis Spectroscopy",
+        "UvVis Spectroscopy" ;
+    skos:definition "The act of characterizing absorbance and transmittance of ultraviolet and visible light through a material" ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:UV-Vis .
+
+cco:ont00000136 a owl:Class ;
+    rdfs:label "OpticalInstrument"@en ;
+    rdfs:comment "Optical Instruments are typically constructed for the purpose of being used to aid in vision or the analysis of light" ;
+    rdfs:subClassOf cco:ont00000995 ;
+    skos:definition "A Material Artifact that is designed to process light waves"@en ;
+    skos:scopeNote "Light waves can be processed in a variety of ways including via reflection, refraction, diffraction, deflection, focusing, collimation, dispersion, and interference."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:UV-Vis ;
+    cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Optical_instrument&oldid=1061981216"^^xsd:anyURI ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/ArtifactOntology"^^xsd:anyURI .
+
+cco:ont00001056 a owl:Class ;
+    rdfs:label "VisibleLightFrequency"@en ;
+    rdfs:comment "Visible light overlaps with near infrared and near ultraviolet" ;
+    rdfs:subClassOf cco:ont00000754 ;
+    skos:definition "An Electromagnetic Radiation Frequency of some Electromagnetic Wave that is between 400 and 800 terahertz"@en ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:UV-Vis ;
+    cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Light&oldid=1062630851"^^xsd:anyURI ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
+
+cco:ont00001332 a owl:Class ;
+    rdfs:label "UltravioletLightFrequency"@en ;
+    rdfs:subClassOf cco:ont00000610 ;
+    skos:definition "An Electromagnetic Radiation Frequency of some Electromagnetic Wave that is between 750 terahertz and 30 petahertz"@en ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:UV-Vis ;
+    cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Ultraviolet&oldid=1062593453"^^xsd:anyURI ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
+
+afe:AFE_0000052 a owl:Class ;
+    rdfs:label "cuvette" ;
+    rdfs:comment "This term is reused from Allotrope Foundation Equipment Ontology."@en ;
+    rdfs:subClassOf mds:Accessory ;
+    skos:definition "A cuvette is a small tube of circular or square cross section, sealed at least at one end, made of plastic, glass, or fused quartz (for UV light) and designed to hold liquid samples for spectroscopic experiments" ;
+    skos:exactMatch afe:AFE_0000052 ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:UV-Vis .
+
+afe:AFE_0000409 a owl:Class ;
+    rdfs:label "monochromator" ;
+    rdfs:comment "This term is reused from Allotrope Foundation Equipment Ontology"@en ;
+    rdfs:subClassOf mds:Accessory ;
+    skos:definition "A piece of apparatus that transmits a narrow band of wavelengths of light or other radiation (e.g. X-rays) chosen from a wider range of wavelengths availablear the inpupt" ;
+    skos:exactMatch afe:AFE_0000409 ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:UV-Vis .
+
+afe:AFE_0001772 a owl:Class ;
+    rdfs:label "DeuteriumLamp",
+        "deuteriumlamp",
+        "deuteriumlamp"@en ;
+    rdfs:comment "This term is reused from Allotrope Foundation Equipment Ontology"@en ;
+    rdfs:subClassOf cco:ont00000581 ;
+    skos:definition "A deuterium lamp is a low-pressure gas-discharge light source that emits light with a continuous spectrum mainly in the ultraviolet region" ;
+    skos:exactMatch afe:AFE_0001772 ;
+    mds:inDomain mdsdom:Reactions,
+        mdsdom:UV-Vis .
+
+mds:Detector a owl:Class ;
+    rdfs:label "Detector" ;
+    rdfs:subClassOf cco:ont00000581,
+        cco:ont00000995 ;
+    skos:altLabel " " ;
+    skos:definition "A sensitive component that converts electromagnetic radiation from the sample into an electrical signal for spectral analysis.",
+        "Physical Entity  designed to sense, measure, or record a physical property or signal, often as a component of a larger Instrument.",
+        "Sofwtare used in the instrument" ;
+    skos:exactMatch mds:Detector ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis .
+
+mds:Measurement a owl:Class ;
+    rdfs:label "Measurement" ;
+    rdfs:subClassOf mds:AnalyticalResult ;
+    skos:altLabel " " ;
+    skos:definition "A measurement is an analytical result from a study about a sample and some of its properties." ;
+    mds:hasStudyStage "Analysis",
+        "Result" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis .
+
+mds:SpectralResolution a owl:Class ;
+    rdfs:label "SpectralResolution" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Instrument Sensitivity" ;
+    skos:definition "The ability for a measuring instrument to differentiate different wavelengths or measurements of spectra" ;
+    skos:exactMatch mds:SpectralResolution ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Raster,
+        mdsdom:UV-Vis .
+
+mds:WavelengthRange a owl:Class ;
+    rdfs:label "WavelengthRange" ;
+    rdfs:subClassOf obo:BFO_0000019,
+        mds:Opacity,
+        mds:Recipe,
+        cco:ont00000313,
+        cco:ont00000965 ;
+    skos:altLabel " ",
+        "SpectralRange",
+        "WavebandRange" ;
+    skos:broader mds:Recipe ;
+    skos:definition "The span of electromagnetic wavelengths that the instrument can measure.",
+        "The span of infrared wavelengths that the instrument can measure.",
+        "The spectral range captured by the band,",
+        "The wavelength range the particular beamline can cover." ;
+    skos:exactMatch mds:WavelengthRange ;
+    mds:hasStudyStage " General",
+        "Recipe" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:Pyrometry,
+        mdsdom:Raster,
+        mdsdom:UV-Vis .
+
+cco:ont00000313 a owl:Class ;
+    rdfs:label "Wavelength"@en ;
+    qudt:applicableUnit unit:NanoM ;
+    rdfs:comment "Assuming a non-dispersive media, the Wavelength will be the inverse of the Frequency."@en ;
+    rdfs:subClassOf mds:ProcessingParameter,
+        cco:ont00000752 ;
+    skos:altLabel "Laser Wavelength",
+        "Radiation Wavelength" ;
+    skos:definition "A Wave Process Profile that is the distance the Wave Process traverses during one Wave Cycle. The wavelength of electromagnetic radiation (laser, UV, or other light source) used in a processing operation."@en ;
+    skos:exactMatch cco:ont00000313 ;
+    mds:hasStudyStage " General",
+        "Process",
+        "Recipe" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:MaterialsProcessing,
+        mdsdom:PlaceHolder,
+        mdsdom:Profilometry,
+        mdsdom:UV-Vis,
+        mdsdom:XRD ;
+    mds:unit qudt:ANGSTROM ;
+    mds:value xsd:float ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
+
+mds:Accessory a owl:Class ;
+    rdfs:label "Accessory" ;
+    rdfs:subClassOf cco:ont00000581 ;
+    skos:altLabel " " ;
+    skos:definition "An accessory is an additional component or device such as crystal, gas cell, or sample holder, that enhances or modifies the functionality of the instrument." ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:UV-Vis .
+

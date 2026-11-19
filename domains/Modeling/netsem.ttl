@@ -1,0 +1,546 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mds:AkaikeInformationCriterion a owl:Class ;
+    rdfs:label "AkaikeInformationCriterion" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "AIC" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:BayesianInformationCriterion a owl:Class ;
+    rdfs:label "BayesianInformationCriterion" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "BIC" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:BestModel a owl:Class ;
+    rdfs:label "BestModel" ;
+    rdfs:subClassOf mds:StatisticalModel ;
+    skos:altLabel "best_model" ;
+    skos:definition "Best model pathway between variables" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:ConfidenceIntervalOfOriginalResponseLowerBound83_4 a owl:Class ;
+    rdfs:label "ConfidenceIntervalofOriginalResponseLowerBound83.4%" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "ci_orig_resp_low_83.4" ;
+    skos:definition "Lower bound of the 83.4% confidence interval for the original response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:ConfidenceIntervalOfOriginalResponseLowerBound95 a owl:Class ;
+    rdfs:label "ConfidenceIntervalofOriginalResponseLowerBound95%" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "ci_orig_resp_low_95" ;
+    skos:definition "Lower bound of the 95% confidence interval for the original response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:ConfidenceIntervalOfOriginalResponseMean83_4 a owl:Class ;
+    rdfs:label "ConfidenceIntervalofOriginalResponseMean83.4%" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "ci_orig_resp_mean_83.4" ;
+    skos:definition "Mean (point estimate) associated with the 83.4% confidence interval for the original response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:ConfidenceIntervalOfOriginalResponseMean95 a owl:Class ;
+    rdfs:label "ConfidenceIntervalofOriginalResponseMean95%" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "ci_orig_resp_mean_95" ;
+    skos:definition "Mean (point estimate) associated with the 95% confidence interval for the original response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:ConfidenceIntervalOfOriginalResponseUpperBound83_4 a owl:Class ;
+    rdfs:label "ConfidenceIntervalofOriginalResponseUpperBound83.4%" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "ci_orig_resp_up_83.4" ;
+    skos:definition "Upper bound of the 83.4% confidence interval for the original response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:ConfidenceIntervalOfOriginalResponseUpperBound95 a owl:Class ;
+    rdfs:label "ConfidenceIntervalofOriginalResponseUpperBound95%" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "ci_orig_resp_up_95" ;
+    skos:definition "Upper bound of the 95% confidence interval for the original response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:ConfidenceIntervalOfPredictedResponseLowerBound83_4 a owl:Class ;
+    rdfs:label "ConfidenceIntervalofPredictedResponseLowerBound83.4%" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "ci_pred_resp_low_83.4" ;
+    skos:definition "Lower bound of the 83.4% confidence interval for the predicted response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:ConfidenceIntervalOfPredictedResponseLowerBound95 a owl:Class ;
+    rdfs:label "ConfidenceIntervalofPredictedResponseLowerBound95%" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "ci_pred_resp_low_95" ;
+    skos:definition "Lower bound of the 95% confidence interval for the predicted response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:ConfidenceIntervalOfPredictedResponseMean83_4 a owl:Class ;
+    rdfs:label "ConfidenceIntervalofPredictedResponseMean83.4%" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "ci_pred_resp_mean_83.4" ;
+    skos:definition "Mean (point estimate) associated with the 83.4% confidence interval for the predicted response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:ConfidenceIntervalOfPredictedResponseMean95 a owl:Class ;
+    rdfs:label "ConfidenceIntervalofPredictedResponseMean95%" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "ci_pred_resp_mean_95" ;
+    skos:definition "Mean (point estimate) associated with the 95% confidence interval for the predicted response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:ConfidenceIntervalOfPredictedResponseUpperBound83_4 a owl:Class ;
+    rdfs:label "ConfidenceIntervalofPredictedResponseUpperBound83.4%" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "ci_pred_resp_up_83.4" ;
+    skos:definition "Upper bound of the 83.4% confidence interval for the predicted response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:ConfidenceIntervalOfPredictedResponseUpperBound95 a owl:Class ;
+    rdfs:label "ConfidenceIntervalofPredictedResponseUpperBound95%" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "ci_pred_resp_up_95" ;
+    skos:definition "Upper bound of the 95% confidence interval for the predicted response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:CoxSnellPseudoRSquared a owl:Class ;
+    rdfs:label "CoxSnellPseudoRSquared" ;
+    rdfs:subClassOf mds:RSquared ;
+    skos:altLabel "pseudoR2.cox_snell" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:DegradationMode a owl:Class ;
+    rdfs:label "DegradationMode" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "degradation_mode" ;
+    skos:definition "Mechanism that causes a photovoltaic (PV) module to lose performance or fail over time, resulting in a reduction of its power output." ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:DegreeofFreedom a owl:Class ;
+    rdfs:label "DegreeofFreedom" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "df" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:Deviance a owl:Class ;
+    rdfs:label "Deviance" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "deviance" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:Exponential a owl:Class ;
+    rdfs:label "Exponential"@en ;
+    rdfs:subClassOf mds:StatisticalModel ;
+    skos:altLabel "" ;
+    skos:definition " " ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:ExposureStepTime a owl:Class ;
+    rdfs:label "ExposureStepTime" ;
+    qudt:applicableUnit unit:HR ;
+    rdfs:subClassOf obo:BFO_0000035,
+        mds:ExposureTime ;
+    skos:altLabel " ",
+        "ExposureStepTime" ;
+    skos:definition "Exposure step time in hours.",
+        "Number of hours have been exposed to an accelerated exposure chamber" ;
+    mds:hasStudyStage " Modeling",
+        "Recipe" ;
+    mds:inDomain mdsdom:Accelerated,
+        mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:FStatistic a owl:Class ;
+    rdfs:label "FStatistic" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "statistic" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:FinalExposureStep a owl:Class ;
+    rdfs:label "FinalExposureStep" ;
+    rdfs:subClassOf mds:ExposureStep ;
+    skos:altLabel "final_es" ;
+    skos:definition "Final exposure step (endpoint) for which model outputs are reported in NetSEM outputs." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:Accelerated,
+        mdsdom:netsem .
+
+mds:FinalIndependentVariable a owl:Class ;
+    rdfs:label "FinalIndependentVariable" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "final_independent_var" ;
+    skos:definition "Final independent variable value used in model evaluation." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:FinalOriginalResponse a owl:Class ;
+    rdfs:label "FinalOriginalResponse" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "final_orig_resp" ;
+    skos:definition "Final value of the original response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:FinalPredictedResponse a owl:Class ;
+    rdfs:label "FinalPredictedResponse" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "final_pred_resp" ;
+    skos:definition "Final value of the predicted response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:GlobalAdjustedRSquared a owl:Class ;
+    rdfs:label "GlobalAdjustedRSquared" ;
+    rdfs:subClassOf mds:RSquared ;
+    skos:altLabel "GAdj-R2",
+        "adj.r.squared" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:GlobalCoefficientString a owl:Class ;
+    rdfs:label "GlobalCoefficientString" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Gcoeff" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:GlobalModelBString a owl:Class ;
+    rdfs:label "GlobalModelBString" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "GModelB" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:GlobalModelString a owl:Class ;
+    rdfs:label "GlobalModelString" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "GModel" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:IndividualModelString a owl:Class ;
+    rdfs:label "IndividualModelString" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "IModel" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:InitialIndependentVariable a owl:Class ;
+    rdfs:label "InitialIndependentVariable" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "initial_independent_var" ;
+    skos:definition "Initial independent variable value used in model evaluation." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:InitialOriginalResponse a owl:Class ;
+    rdfs:label "InitialOriginalResponse" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "initial_orig_resp" ;
+    skos:definition "Initial value of the original response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:InitialPredictedResponse a owl:Class ;
+    rdfs:label "InitialPredictedResponse" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "initial_pred_resp" ;
+    skos:definition "Initial value of the predicted response variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:InverseSquareRoot a owl:Class ;
+    rdfs:label "InverseSquareRoot"@en ;
+    rdfs:subClassOf mds:StatisticalModel ;
+    skos:altLabel "" ;
+    skos:definition " " ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:LinearChangePoint a owl:Class ;
+    rdfs:label "LinearChangePoint"@en ;
+    rdfs:subClassOf mds:StatisticalModel ;
+    skos:altLabel "" ;
+    skos:definition " " ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:LogLikelihood a owl:Class ;
+    rdfs:label "LogLikelihood" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "logLik" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:Logarithmic a owl:Class ;
+    rdfs:label "Logarithmic"@en ;
+    rdfs:subClassOf mds:StatisticalModel ;
+    skos:altLabel "" ;
+    skos:definition " " ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:McFaddenPseudoRSquared a owl:Class ;
+    rdfs:label "McFaddenPseudoRSquared" ;
+    rdfs:subClassOf mds:RSquared ;
+    skos:altLabel "pseudoR2.mcfadden" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:MechanisticVariable a owl:Class ;
+    rdfs:label "MechanisticVariable" ;
+    rdfs:subClassOf cco:ont00001163 ;
+    skos:altLabel " " ;
+    skos:definition "Intermediate varialbe that links Stressor to the Response. It represents measurable change that explains how the stressor causes the response" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:ModelEquation a owl:Class ;
+    rdfs:label "ModelEquation" ;
+    rdfs:subClassOf mds:Equation ;
+    skos:altLabel "model_eq" ;
+    skos:definition "A model equation is a mathematical expression of the best model."@en ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:ModelID a owl:Class ;
+    rdfs:label "ModelID"^^xsd:string ;
+    rdfs:subClassOf cco:ont00000649 ;
+    skos:altLabel " " ;
+    skos:definition ""@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:UQ,
+        mdsdom:netsem .
+
+mds:ModelName a owl:Class ;
+    rdfs:label "ModelName"^^xsd:string ;
+    rdfs:subClassOf cco:ont00000003 ;
+    skos:altLabel "best_model_name" ;
+    skos:definition ""@en ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:UQ,
+        mdsdom:netsem .
+
+mds:NagelkerkePseudoRSquared a owl:Class ;
+    rdfs:label "NagelkerkePseudoRSquared" ;
+    rdfs:subClassOf mds:RSquared ;
+    skos:altLabel "pseudoR2.nagelkerke" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:NetSEMResultID a owl:Class ;
+    rdfs:label "NetSEMResultID" ;
+    rdfs:subClassOf mds:Identifier ;
+    skos:altLabel " " ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:NonLinearizableExponential a owl:Class ;
+    rdfs:label "NonLinearizableExponential"@en ;
+    rdfs:subClassOf mds:StatisticalModel ;
+    skos:altLabel "" ;
+    skos:definition " " ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:NumberOfObservations a owl:Class ;
+    rdfs:label "NumbebrOfObservations" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "nobs" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:OriginalResponseDrop a owl:Class ;
+    rdfs:label "OriginalResponseDrop" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "orig_resp_drop" ;
+    skos:definition "Change (drop) in the original response variable over the modeled interval." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:PValue a owl:Class ;
+    rdfs:label "PValue" ;
+    rdfs:subClassOf mds:AnalyticalResult ;
+    skos:altLabel "p-value" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:PathModelString a owl:Class ;
+    rdfs:label "PathModelString" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel " " ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:PredictedResponseDrop a owl:Class ;
+    rdfs:label "PredictedResponseDrop" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "pred_resp_drop" ;
+    skos:definition "Change (drop) in the predicted response variable over the modeled interval." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:Principle a owl:Class ;
+    rdfs:label "Principle" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel " " ;
+    skos:definition "Principle governing the netsem analysis: 1 Markovian and 2 multiple regression" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:ResidualDegreeofFreedom a owl:Class ;
+    rdfs:label "ResidualDegreeofFreedom" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "df.residual" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:ResponseVariable a owl:Class ;
+    rdfs:label "ResponseVariable" ;
+    rdfs:subClassOf cco:ont00001163 ;
+    skos:altLabel "Endogenous",
+        "Resp",
+        "endogenous" ;
+    skos:definition "A response variable is a measurement information content entity in a data model. The response variable represents any measurable property of a system or study object influenced by and as a result of a stressor variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:ResponseVariableName a owl:Class ;
+    rdfs:label "ResponseVariableName" ;
+    rdfs:subClassOf cco:ont00000003 ;
+    skos:altLabel "resp_name" ;
+    skos:definition "Name of the response variable used in the model." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:Sigma a owl:Class ;
+    rdfs:label "Sigma" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "sigma" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:SimpleLinear a owl:Class ;
+    rdfs:label "SimpleLinear"@en ;
+    rdfs:subClassOf mds:StatisticalModel ;
+    skos:altLabel "" ;
+    skos:definition " " ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:SimpleQuadratic a owl:Class ;
+    rdfs:label "SimpleQuadratic"@en ;
+    rdfs:subClassOf mds:StatisticalModel ;
+    skos:altLabel "" ;
+    skos:definition " " ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:SquareRoot a owl:Class ;
+    rdfs:label "SquareRoot"@en ;
+    rdfs:subClassOf mds:StatisticalModel ;
+    skos:altLabel "" ;
+    skos:definition " " ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:StressorVariable a owl:Class ;
+    rdfs:label "StressorVariable" ;
+    rdfs:subClassOf cco:ont00001163 ;
+    skos:altLabel "Var",
+        "Variable" ;
+    skos:definition "A stressor variable is a measurement information content entity in a data model. The stressor variable represents any factor or parameter that influences a measurable property of a system or a study object under study." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:TotalExposureTimeUnits a owl:Class ;
+    rdfs:label "TotalExposureTimeUnits" ;
+    rdfs:subClassOf cco:ont00000003 ;
+    skos:altLabel "total_exposure_time_units" ;
+    skos:definition "Units for total exposure time." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:VariableName a owl:Class ;
+    rdfs:label "VariableName" ;
+    rdfs:subClassOf cco:ont00000003 ;
+    skos:altLabel "var_name" ;
+    skos:definition "Name of the predictor/stressor variable used in the model." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:netsem .
+
+mds:Model a owl:Class ;
+    rdfs:label "Quadratic"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Scientific Modeling" ;
+    skos:definition " Representation of an idea, an object or even a process or a system that is used to describe and explain phenomena(wikipedia)" ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:PV-Site,
+        mdsdom:UQ,
+        mdsdom:netsem .
+
+mds:StatisticalModel a owl:Class ;
+    rdfs:label "StatisticalModel"@en ;
+    rdfs:subClassOf mds:Model ;
+    skos:altLabel "" ;
+    skos:definition " Mathematical model that embodies a set of statistical assumptions concerning the generation of sample data (and similar data from a larger population(Wikipedia)" ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:netsem .
+

@@ -1,0 +1,137 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mds:Agency a owl:Class ;
+    rdfs:label "Agency" ;
+    rdfs:subClassOf cco:ont00001017 ;
+    skos:altLabel "Agency" ;
+    skos:definition "The lead agency for the satellite mission." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Satellite .
+
+mds:EndOfLifeDate a owl:Class ;
+    rdfs:label "EndOfLifeDate" ;
+    rdfs:subClassOf cco:ont00000529 ;
+    skos:altLabel "EOLDate" ;
+    skos:definition "The past, planned or projected end of life  date for the mission." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Satellite .
+
+mds:InstrumentStatus a owl:Class ;
+    rdfs:label "InstrumentStatus" ;
+    rdfs:subClassOf cco:ont00000203 ;
+    skos:altLabel "SensorStatus" ;
+    skos:definition "The current status of the sensor or instrument." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Satellite .
+
+mds:InstrumentType a owl:Class ;
+    rdfs:label "InstrumentType" ;
+    rdfs:subClassOf obo:BFO_0000019 ;
+    skos:altLabel "SensorType" ;
+    skos:definition "The type of the sensor used to capture the data." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Satellite .
+
+mds:LaunchDate a owl:Class ;
+    rdfs:label "LaunchDate" ;
+    rdfs:subClassOf cco:ont00000529 ;
+    skos:altLabel "LaunchDay",
+        "SatelliteLaunchDate" ;
+    skos:definition "A single channel or range of the electromagnetic spectrum recorded by the sensor." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Satellite .
+
+mds:LaunchSite a owl:Class ;
+    rdfs:label "LaunchSite" ;
+    rdfs:subClassOf cco:ont00000487 ;
+    skos:altLabel "LaunchLocation",
+        "PointOfLaunch" ;
+    skos:definition "The site from which the satellite was launched." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Satellite .
+
+mds:Mission a owl:Class ;
+    rdfs:label "Mission" ;
+    rdfs:subClassOf cco:ont00000476 ;
+    skos:altLabel "Program",
+        "SatelliteProgram",
+        "SatelliteProject" ;
+    skos:definition "A specific objective or set of objectives that a satellite  is designed to achieve." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Satellite .
+
+mds:MissionStatus a owl:Class ;
+    rdfs:label "MissionStatus" ;
+    rdfs:subClassOf cco:ont00000203 ;
+    skos:altLabel "OperationalStatus",
+        "Status" ;
+    skos:definition "The current operational state of the satellite or the mission." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Satellite .
+
+mds:OrbitType a owl:Class ;
+    rdfs:label "OrbitType" ;
+    rdfs:subClassOf cco:ont00000068 ;
+    skos:altLabel "OrbitClass" ;
+    skos:definition "The classification of the satellite's path around the planet." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Satellite .
+
+mds:Satellite a owl:Class ;
+    rdfs:label "Satellite" ;
+    rdfs:subClassOf cco:ont00000352 ;
+    skos:altLabel "EarthObservationObject",
+        "EarthObservationSatellite",
+        "SatelliteID" ;
+    skos:definition "A spacecraft that serves as a platform for the remote sensing instruments to acquire the image data." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Satellite .
+
+mds:SatelliteAltitude a owl:Class ;
+    rdfs:label "SatelliteAltitude" ;
+    rdfs:subClassOf cco:ont00000787 ;
+    skos:altLabel "OperatingAltitude",
+        "ScanningAltitude" ;
+    skos:definition "The altitude at which a satellite is designated to perform its objectives at." ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Satellite .
+
+mds:Sensor a owl:Class ;
+    rdfs:label "Sensor" ;
+    rdfs:subClassOf cco:ont00000581,
+        cco:ont00000771 ;
+    skos:altLabel " ",
+        "EarthObservationInstrument",
+        "Instrument",
+        "RemoteSensingObject",
+        "RemoteSensor",
+        "SensorID" ;
+    skos:definition " ",
+        "The instrument on the satellite that collects the data." ;
+    skos:exactMatch mds:Sensor ;
+    mds:hasStudyStage " General",
+        "Tool" ;
+    mds:inDomain mdsdom:PV-Site,
+        mdsdom:Pyrometry,
+        mdsdom:Satellite .
+
+mds:TemporalResolution a owl:Class ;
+    rdfs:label "TemporalResolution" ;
+    rdfs:subClassOf cco:ont00001357 ;
+    skos:altLabel "TimeInterval",
+        "TimeResolution" ;
+    skos:definition " ",
+        "The frequency of coverage of a geographic location by images or data.",
+        "The precision of a measurement, sensor, or system with respect to time, defining how frequently data is captured or how rapidly changes can be detected." ;
+    skos:exactMatch mds:TemporalResolution ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Raster,
+        mdsdom:Satellite,
+        mdsdom:Vector .
+

@@ -1,0 +1,636 @@
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mds:Acetal a owl:Class ;
+    rdfs:label "Acetal"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing a central carbon atom bonded by single bonds to two separate ether-type oxygen atoms (-OR) and two other groups (which can be carbon chains or hydrogen atoms). Represented by the SMARTS pattern: [#6]O[CX4]O[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Acrylamide a owl:Class ;
+    rdfs:label "Acrylamide"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "Acrylamide contains two main functional groups: an alkene (a carbon-carbon double bond) and a primary amide (a carbonyl group attached to a nitrogen atom). Represented by the SMARTS pattern: [#6]=[#6]C(=O)[NX3]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Acylsulfonamide a owl:Class ;
+    rdfs:label "Acylsulfonamide"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup,
+        mds:SulfurBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group characterized by a sulfonamide group linked directly to an acyl group, forming the core chemical structure R−CO−NH−SO₂−R′. Represented by the SMARTS pattern: [CX3](=O)[NX3]S(=O)(=O)" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:AliphaticAlcohol a owl:Class ;
+    rdfs:label "AliphaticAlcohol"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "An organic compound containing a hydroxyl group (-OH) attached to a saturated or unsaturated aliphatic carbon atom. Represented by the SMARTS pattern: [OX2H][C;!a]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:AliphaticAmine a owl:Class ;
+    rdfs:label "AliphaticAmine"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "An organic functional group where a nitrogen atom is bonded strictly to non-aromatic carbon chains or an organic functional group where a nitrogen atom is bonded exclusively to non-aromatic carbon chains or hydrogen atoms. Represented by the SMARTS pattern: [NX3][C;!a]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Alkene a owl:Class ;
+    rdfs:label "Alkene"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where a carbon is double bonded to another carbon (C=C). Represented by the SMARTS pattern: [#6]=[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Alkyne a owl:Class ;
+    rdfs:label "Alkyne"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "An unsaturated hydrocarbon functional group defined by at least one carbon-carbon triple bond (C≡C). Represented by the SMARTS pattern: C#C" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Amide a owl:Class ;
+    rdfs:label "Amide"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where a carbonyl carbon (a carbon double-bonded to an oxygen atom, C=O) is directly attached to a nitrogen atom. Represented by the SMARTS pattern: [#6]C(=O)N" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Amidine a owl:Class ;
+    rdfs:label "Amidine"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "An organic functional group with the general structure RC(=NR)NR₂, acting as an imine derivative of an amide. Represented by the SMARTS pattern: [NX3]C=[NX2]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:AromaticAmine a owl:Class ;
+    rdfs:label "AromaticAmine"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "An organic functional group where a nitrogen atom from an amino group is bonded directly to a carbon atom in an aromatic ring. Represented by the SMARTS pattern: [NX3][c]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:AromaticCarbonyl a owl:Class ;
+    rdfs:label "AromaticCarbonyl"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where a carbon-oxygen double bond (C=O) is directly attached to an aromatic ring. Represented by the SMARTS pattern: [c][CX3](=O)" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:AromaticExocyclicDouble a owl:Class ;
+    rdfs:label "AromaticExocyclicDouble"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where a carbon-to-carbon (or carbon-to-heteroatom) double bond is directly attached to an aromatic ring, but the double bond itself sits outside the ring structure. Represented by the SMARTS pattern: [c]=[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:AromaticNitrogenCation a owl:Class ;
+    rdfs:label "AromaticNitrogenCation"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A positively charged functional group where a nitrogen atom is incorporated into a fully conjugated, planar ring. Represented by the SMARTS pattern: [n+]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:AromaticOxygen a owl:Class ;
+    rdfs:label "AromaticOxygen"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where an oxygen atom is directly bonded to an aromatic system, or where oxygen is a heteroatom integrated directly inside the aromatic ring itself. Represented by the SMARTS pattern: [o]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:AromaticSulfur a owl:Class ;
+    rdfs:label "AromaticSulfur"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:SulfurBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where a sulfur atom is directly attached to an aromatic (ring-shaped and conjugated) carbon ring. Represented by the SMARTS pattern: [s]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Azide a owl:Class ;
+    rdfs:label "Azide"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group and a linear chemical moiety composed of three nitrogen atoms with the general formula –N3 or –N = N+ = N–. Represented by the SMARTS pattern: [#6]N=[N+]=[N-]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Azo a owl:Class ;
+    rdfs:label "Azo"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group featuring two nitrogen atoms connected by a double bond (R–N=N–R'). Represented by the SMARTS pattern: [#6]N=N[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:AzoDiazo a owl:Class ;
+    rdfs:label "AzoDiazo"@en ;
+    rdfs:subClassOf mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "An azo group contains a nitrogen-to-nitrogen double bond (R-N=N-R'), while a diazo group features two linked nitrogen atoms attached to a single carbon atom at the end of a chain (R₂C=N⁺=N⁻). Represented by the SMARTS pattern: N=N" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Bromo a owl:Class ;
+    rdfs:label "Bromo"@en ;
+    rdfs:subClassOf mds:BromineBasedFunctionalGroup,
+        mds:CarbonBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where a bromine atom (-Br) is attached to a carbon atom in an organic molecule. Represented by the SMARTS pattern: [#6]Br" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:CanonicalSMILES a owl:Class ;
+    rdfs:label "CanonicalSMILES"@en ;
+    rdfs:subClassOf mds:SMILES ;
+    skos:altLabel "" ;
+    skos:definition "A unique, standardized version of a Simplified Molecular Input Line Entry System (SMILES) string." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Carbamate a owl:Class ;
+    rdfs:label "Carbamate"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group and a category of organic compounds featuring the core structure -O-C(=O)-NH- (or general formula R2NC(O)OR). Represented by the SMARTS pattern: [#6]OC(=O)[NX3]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:CarboxylicAcid a owl:Class ;
+    rdfs:label "CarboxylicAcid"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where a carbon atom is double-bonded to an oxygen atom and single-bonded to a hydroxyl group (-OH). Represented by the SMARTS pattern: [CX3](=O)[OX2H]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:ChlorateIon a owl:Class ;
+    rdfs:label "ChlorateIon"@en ;
+    rdfs:subClassOf mds:ChlorineBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A polyatomic, inorganic anion with the chemical formula ClO3–. Represented by the SMARTS pattern: [O-]Cl(=O)=O" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Chloro a owl:Class ;
+    rdfs:label "Chloro"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:ChlorineBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where a chlorine atom (-Cl) is attached to a carbon atom in an organic molecule. Represented by the SMARTS pattern: [#6]Cl" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:CovalentAzide a owl:Class ;
+    rdfs:label "CovalentAzide"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where three nitrogen atoms bind to an organic carbon chain or ring (RN3). Represented by the SMARTS pattern: [#6]N=[N+]=[N-]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Difluoramine a owl:Class ;
+    rdfs:label "Difluoramine"@en ;
+    rdfs:subClassOf mds:FluorineBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group and univalent chemical moiety with the formula –NF2, consisting of a nitrogen atom bonded to two fluorine atoms. Represented by the SMARTS pattern: N(F)F" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:DinitramideIon a owl:Class ;
+    rdfs:label "DinitramideIon"@en ;
+    rdfs:subClassOf mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group defined by a central nitrogen atom bonded to two nitro groups (–NO2). Represented by the SMARTS pattern: [N-]([N+](=O)[O-])[N+](=O)[O-]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Disulfide a owl:Class ;
+    rdfs:label "Disulfide"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:SulfurBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group with a covalent chemical linkage featuring a sulfur-sulfur single bond with the general structure R–S–S–R'. Represented by the SMARTS pattern: [#6]SS[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Enone a owl:Class ;
+    rdfs:label "Enone"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group consisting of a carbon-carbon double bond (alkene) conjugated with a carbonyl group of a ketone. Represented by the SMARTS pattern: [#6]=[#6][CX3](=O)" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Ester a owl:Class ;
+    rdfs:label "Ester"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where a carbonyl group (a carbon double-bonded to an oxygen atom, C=O) is single-bonded to an alkoxy group (-OR). Represented by the SMARTS pattern: [#6]OC(=O)[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Ether a owl:Class ;
+    rdfs:label "Ether"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where an oxygen atom is connected to two carbon-based groups (alkyl or aryl groups) with the general formula R–O–R'. Represented by the SMARTS pattern: [#6]O[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Fluoro a owl:Class ;
+    rdfs:label "Fluoro"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:FluorineBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where a fluorine atom is attached directly to a carbon atom in an organic molecule. Represented by the SMARTS pattern: [#6]F" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:FluroineBasedFunctionalGroup a owl:Class ;
+    rdfs:label "FluroineBasedFunctionalGroup"@en ;
+    rdfs:subClassOf mds:HalogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing at least one fluorine atom." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Fulminate a owl:Class ;
+    rdfs:label "Fulminate"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group a reactive chemical arrangement with the formula [–C ≡ N+ – O_] (or written as –CNO) that makes compounds extremely explosive. Represented by the SMARTS pattern: [C-]#[N+]O" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Guanidine a owl:Class ;
+    rdfs:label "Guanidine"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group consisting of a nitrogen-rich organic structure characterized by a central carbon atom doubly bonded to one nitrogen atom (an imine, =NH) and singly bonded to two other nitrogen atoms (amines, –NH2). Represented by the SMARTS pattern: [NX3]C(=[NX2])[NX3]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:HydroxamicAcid a owl:Class ;
+    rdfs:label "HydroxamicAcid"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing R-C(=O)-NH-OH, where a carbonyl group is attached to a hydroxylamine derivative. Represented by the SMARTS pattern: [CX3](=O)[NX3][OX2H]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Imine a owl:Class ;
+    rdfs:label "Imine"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing a carbon–nitrogen double bond (C=N). Represented by the SMARTS pattern: [#6]C=[NX2]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Iodo a owl:Class ;
+    rdfs:label "Iodo"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:IodineBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing a halogen substituent consisting of a single iodine atom attached to a carbon chain or ring. Represented by the SMARTS pattern: [#6]I" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:IonicAzide a owl:Class ;
+    rdfs:label "IonicAzide"@en ;
+    rdfs:subClassOf mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing the linear, polyatomic azide anion (N3–) ionically bonded to a positively charged metal cation. Represented by the SMARTS pattern: [N-]=[N+]=[N-]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Ketone a owl:Class ;
+    rdfs:label "Ketone"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group with a carbon atom double-bonded to an oxygen atom (C=O), where that central carbon is attached to two other carbon atoms. Represented by the SMARTS pattern: [#6][CX3](=O)[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Nitramine a owl:Class ;
+    rdfs:label "Nitramine"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group featuring a nitro group (–NO2) attached directly to a trivalent nitrogen atom of an amine. Represented by the SMARTS pattern: [N;!$([N+](=O)[O-])][N+](=O)[O-]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Nitramino a owl:Class ;
+    rdfs:label "Nitramino"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group consisting of a nitro group (–NO2) directly bonded to the nitrogen atom of an amine. Represented by the SMARTS pattern: [#6]=N[N+](=O)[O-]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Nitrate a owl:Class ;
+    rdfs:label "Nitrate"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing an organic ester of nitric acid with the chemical formula RONO2, where R represents an organic carbon chain or group. Represented by the SMARTS pattern: [#6]O[N+](=O)[O-]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:NitrateEster a owl:Class ;
+    rdfs:label "NitrateEster"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group with the chemical formula R – ONO2, formed by combining an alcohol with nitric acid. Represented by the SMARTS pattern: [#6]O[N+](=O)[O-]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:NitrateIon a owl:Class ;
+    rdfs:label "NitrateIon"@en ;
+    rdfs:subClassOf mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group with the chemical formula NO3– and a negative one formal charge. Represented by the SMARTS pattern: [O-][N+](=O)[O-]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Nitrile a owl:Class ;
+    rdfs:label "Nitrile"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing a carbon atom triple-bonded to a nitrogen atom, written as -C≡N. Represented by the SMARTS pattern: [#6]C#N" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Nitrimino a owl:Class ;
+    rdfs:label "Nitrimino"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group featuring a nitro group attached to an imine nitrogen." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Nitro a owl:Class ;
+    rdfs:label "Nitro"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing a strongly electron-withdrawing chemical group with the formula −NO₂, consisting of a nitrogen atom bonded to two oxygen atoms. Represented by the SMARTS pattern: [#6][N+](=O)[O-]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:PerchlorateIon a owl:Class ;
+    rdfs:label "PerchlorateIon"@en ;
+    rdfs:subClassOf mds:ChlorineBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group that consists of a single central chlorine atom in its highest oxidation state (+7) covalently bonded to four oxygen atoms in a highly symmetrical tetrahedral molecular geometry. Represented by the SMARTS pattern: [O-]Cl(=O)(=O)=O" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Peroxide a owl:Class ;
+    rdfs:label "Peroxide"@en ;
+    rdfs:subClassOf mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group with a divalent oxygen-oxygen single bond (R – O – O – R') where two oxygen atoms are directly connected to each other and attached to hydrogen or organic radicals. Represented by the SMARTS pattern: [OX2][OX2]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Phenol a owl:Class ;
+    rdfs:label "Phenol"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group consisting of a hydroxyl group (–OH) bonded directly to an aromatic benzene ring. Represented by the SMARTS pattern: [OX2H][c]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:PhosphonicAcid a owl:Class ;
+    rdfs:label "PhosphonicAcid"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup,
+        mds:PhosphorusBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group of an organophosphorus group with the general formula −PO(OH)2, featuring a central phosphorus atom bonded to an organic carbon group, a double-bonded oxygen (P=O), and two hydroxyl groups (−OH). Represented by the SMARTS pattern: [#6]P(=O)(O)O" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:PrimaryAmine a owl:Class ;
+    rdfs:label "PrimaryAmine"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where a nitrogen atom is bonded to one carbon-containing group (alkyl or aryl) and two hydrogen atoms, represented by the general chemical formula R–NH2. Represented by the SMARTS pattern: [NX3;H2][C;!a]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:SecondaryAmine a owl:Class ;
+    rdfs:label "SecondaryAmine"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "An organic functional group where a central nitrogen atom is bonded to two carbon-containing groups (alkyl or aryl substituents) and one hydrogen atom. Represented by the SMARTS pattern: [NX3H]([#6])[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Sulfonamide a owl:Class ;
+    rdfs:label "Sulfonamide"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup,
+        mds:SulfurBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "An organosulfur functional group with the general chemical structure R-S(=O)₂-NR₂, consisting of a sulfonyl group attached to an amine group. Represented by the SMARTS pattern: [NX3]S(=O)(=O)[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Sulfone a owl:Class ;
+    rdfs:label "Sulfone"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup,
+        mds:SulfurBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "Sulfone is an organic compound containing a sulfonyl functional group (R – S(=O)2 –R') attached to two carbon atoms. Represented by the SMARTS pattern: [#6]S(=O)(=O)[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:TertiaryAmine a owl:Class ;
+    rdfs:label "TertiaryAmine"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group where a central nitrogen atom bonds to three carbon-containing groups and zero hydrogen atoms. Represented by the SMARTS pattern: [NX3]([#6])([#6])[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Thioether a owl:Class ;
+    rdfs:label "Thioether"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:SulfurBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "An organosulfur functional group with the general chemical structure R−S−R', where a divalent sulfur atom is bonded to two carbon atoms. Represented by the SMARTS pattern: [#6]S[#6]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Thiol a owl:Class ;
+    rdfs:label "Thiol"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:SulfurBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group composed of a sulfur atom bonded to a hydrogen atom (–SH) attached to an organic carbon chain. Represented by the SMARTS pattern: [#6][SH]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:Urea a owl:Class ;
+    rdfs:label "Urea"@en ;
+    rdfs:subClassOf mds:CarbonBasedFunctionalGroup,
+        mds:NitrogenBasedFunctionalGroup,
+        mds:OxygenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group made of a carbonyl group double-bonded to an oxygen atom and single-bonded to two nitrogen atoms. Represented by the SMARTS pattern: [NX3]C(=O)[NX3]" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:BromineBasedFunctionalGroup a owl:Class ;
+    rdfs:label "BromineBasedFunctionalGroup"@en ;
+    rdfs:subClassOf mds:HalogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing at least one bromine atom." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:IodineBasedFunctionalGroup a owl:Class ;
+    rdfs:label "IodineBasedFunctionalGroup"@en ;
+    rdfs:subClassOf mds:HalogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing at least one iodine atom." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:PhosphorusBasedFunctionalGroup a owl:Class ;
+    rdfs:label "PhosphorusBasedFunctionalGroup"@en ;
+    rdfs:subClassOf mds:FunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing at least one phosphorus atom." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:FluorineBasedFunctionalGroup a owl:Class ;
+    rdfs:label "FluorineBasedFunctionalGroup"@en ;
+    rdfs:subClassOf mds:HalogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing at least one fluorine atom." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:ChlorineBasedFunctionalGroup a owl:Class ;
+    rdfs:label "ChlorineBasedFunctionalGroup"@en ;
+    rdfs:subClassOf mds:HalogenBasedFunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing at least one chlorine atom." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:HalogenBasedFunctionalGroup a owl:Class ;
+    rdfs:label "HalogenBasedFunctionalGroup"@en ;
+    rdfs:subClassOf mds:FunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing at least one halogen atom (F, Cl, Br, I)." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:SulfurBasedFunctionalGroup a owl:Class ;
+    rdfs:label "SulfurBasedFunctionalGroup"@en ;
+    rdfs:subClassOf mds:FunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing at least one sulfur atom." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:OxygenBasedFunctionalGroup a owl:Class ;
+    rdfs:label "OxygenBasedFunctionalGroup"@en ;
+    rdfs:subClassOf mds:FunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing at least one oxygen atom." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:NitrogenBasedFunctionalGroup a owl:Class ;
+    rdfs:label "NitrogenBasedFunctionalGroup"@en ;
+    rdfs:subClassOf mds:FunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing at least one nitrogen atom." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+
+mds:CarbonBasedFunctionalGroup a owl:Class ;
+    rdfs:label "CarbonBasedFunctionalGroup"@en ;
+    rdfs:subClassOf mds:FunctionalGroup ;
+    skos:altLabel "" ;
+    skos:definition "A functional group containing at least one carbon atom." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:FunctionalGroups .
+

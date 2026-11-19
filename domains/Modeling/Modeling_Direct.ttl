@@ -1,0 +1,24 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mds:Modeling a owl:Class ;
+    rdfs:label "Modeling" ;
+    rdfs:subClassOf obo:BFO_0000015 ;
+    skos:altLabel " " ;
+    skos:definition " Use of models as a basis for simulations to develop data utilized for managerial or technical decision making(wikipedia) " ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Modeling .
+
+mds:NeuralNetwork a owl:Class ;
+    rdfs:label "NeuralNetwork" ;
+    rdfs:subClassOf cco:ont00000995 ;
+    skos:altLabel " " ;
+    skos:definition "A collection of functions organized into layers that are adjusted through training to map an input vector to a predicted output vector."@en ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:Modeling .
+

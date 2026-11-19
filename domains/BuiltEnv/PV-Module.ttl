@@ -1,0 +1,418 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+mds:ArrayModel a owl:Class ;
+    rdfs:label "ArrayModel"@en ;
+    rdfs:subClassOf mds:Model ;
+    skos:altLabel "ArrayModel#" ;
+    skos:definition "Array series number."@en ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:PV-Module .
+
+mds:BackSideEncapsulant a owl:Class ;
+    rdfs:label "BackSideEncapsulant" ;
+    rdfs:subClassOf mds:PhotovoltaicEncapsulant ;
+    skos:altLabel "" ;
+    skos:definition "Back side encapsulation of photovoltaic module" ;
+    mds:hasStudyStage "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:BatchNumber a owl:Class ;
+    rdfs:label "BatchNumber" ;
+    rdfs:subClassOf cco:ont00000649 ;
+    skos:altLabel " " ;
+    skos:definition "A designative information content entity that uniquely identifies a batch within a specified organizational, or manufacturing context."@en ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:General,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:BifacialConfiguration a owl:Class ;
+    rdfs:label "BifacialConfiguration" ;
+    rdfs:subClassOf mds:CellConfiguration ;
+    skos:altLabel "" ;
+    skos:definition "Photovoltaic cells and modules designed to generate electricity from both their front and rear surfaces." ;
+    mds:hasStudyStage "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:CarrierLifetime a owl:Class ;
+    rdfs:label "MinorityCarrierLifetime"@en ;
+    rdfs:subClassOf cco:ArtifactDesign ;
+    skos:altLabel "Charge Carrier Lifetime"@en,
+        "Minority Charge Carrier Lifetime"@en ;
+    skos:definition "A temporal electronic quality that characterizes the average duration for which a minority charge carrier exists in a semiconductor before recombination."@en ;
+    mds:hasStudyStage "Analysis",
+        "Result",
+        "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:General,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:ElectricPower a owl:Class ;
+    rdfs:label "ElectricPower"@en ;
+    rdfs:subClassOf mds:ElectricalCharacterization ;
+    skos:altLabel "Current-Voltage",
+        "Electrical Power",
+        "IV" ;
+    skos:definition "A characterization method for solar cells that measures the rate at which electrical energy is transferred by an electric circuit, which is directly proportional to the potential difference across a circuit (V) and the current flowing through it (I)." ;
+    mds:hasStudyStage "Characterization",
+        "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:Electrical,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:EthyleneVinylAcetate a owl:Class ;
+    rdfs:label "EthyleneVinylAcetate"@en ;
+    rdfs:subClassOf mds:Polymer ;
+    skos:altLabel "EVA" ;
+    skos:definition "A flexible copolymer of ethylene and vinyl acetate." ;
+    mds:hasStudyStage "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:ExpandedPolyethylene a owl:Class ;
+    rdfs:label "ExpandedPolyethylene" ;
+    rdfs:subClassOf mds:Polymer ;
+    skos:altLabel "EPE" ;
+    skos:definition "A closed-cell foam made from polyethylene resin that has been expanded into a cellular structure" ;
+    mds:hasStudyStage "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:Frequency a owl:Class ;
+    rdfs:label "Frequency" ;
+    rdfs:subClassOf mds:AnalyticalResult ;
+    skos:altLabel " " ;
+    skos:definition "Number of points taken, or occurances of I-V points." ;
+    mds:hasStudyStage "Characterization",
+        "Result" ;
+    mds:inDomain mdsdom:Electrical,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:FrontSideEncapsulant a owl:Class ;
+    rdfs:label "FrontSideEncapsulant" ;
+    rdfs:subClassOf mds:PhotovoltaicEncapsulant ;
+    skos:altLabel "" ;
+    skos:definition "Front side encapsulation of photovoltaic module" ;
+    mds:hasStudyStage "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:Glass a owl:Class ;
+    rdfs:label "Glass" ;
+    rdfs:subClassOf obo:BFO_0000001,
+        mds:Material ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
+                        owl:allValuesFrom mds:AmorphousPhase ;
+                        owl:onProperty mds:hasPhase ] ) ],
+        [ a owl:Class ;
+            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
+                        owl:allValuesFrom mds:AmorphousPhase ;
+                        owl:onProperty mds:hasPhase ] ) ],
+        [ a owl:Class ;
+            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
+                        owl:allValuesFrom mds:AmorphousPhase ;
+                        owl:onProperty mds:hasPhase ] ) ],
+        [ a owl:Class ;
+            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
+                        owl:allValuesFrom mds:AmorphousPhase ;
+                        owl:onProperty mds:hasPhase ] ) ] ;
+    skos:altLabel "",
+        " " ;
+    skos:definition " ",
+        "An inorganic, amorphous solid that is typically transparent or translucent, hard, brittle, and chemically inert." ;
+    mds:hasStudyStage "Formulation",
+        "Sample" ;
+    mds:inDomain mdsdom:Formulation,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module,
+        mdsdom:PlaceHolder .
+
+mds:LoadVoltage a owl:Class ;
+    rdfs:label "LoadVoltage" ;
+    qudt:applicableUnit unit:MilliV ;
+    rdfs:subClassOf cco:ont00000581 ;
+    skos:altLabel "LoadV" ;
+    skos:definition "The standard testing condition load voltage of a sample being measured." ;
+    mds:hasStudyStage "Characterization",
+        "Recipe",
+        "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:Electrical,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:MaximumPowerPoint a owl:Class ;
+    rdfs:label "MaximumPowerPoint" ;
+    rdfs:subClassOf mds:AnalyticalResult ;
+    skos:altLabel "Pmax",
+        "Pmp" ;
+    skos:definition "The maximum power point measured by a current voltage process." ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Electrical,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:Minimodule a owl:Class ;
+    rdfs:label "Minimodule" ;
+    rdfs:subClassOf mds:PhotovoltaicModule ;
+    skos:altLabel "" ;
+    skos:definition "A small-scale photovoltaic module that is used for testing and research purposes." ;
+    mds:hasStudyStage "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:ModuleManufacturer a owl:Class ;
+    rdfs:label "ModuleBrand"@en ;
+    rdfs:subClassOf mds:Manufacturer ;
+    skos:altLabel "ModuleManufacturer" ;
+    skos:definition "Entity that manufactured the PV module."@en ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:PV-Module .
+
+mds:MonofacialConfiguration a owl:Class ;
+    rdfs:label "MonofacialConfiguration" ;
+    rdfs:subClassOf mds:CellConfiguration ;
+    skos:altLabel "" ;
+    skos:definition "Traditional photovoltaic cells and modules that generate electricity from only the front, sun-facing surface." ;
+    mds:hasStudyStage "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:OpenCircuitVoltage a owl:Class ;
+    rdfs:label "OpenCircuitVoltage",
+        "OpenCircuitVoltage"@en ;
+    rdfs:subClassOf mds:AnalyticalResult,
+        mds:ElectricalCharacterization,
+        mds:Voltage ;
+    skos:altLabel " Voc",
+        "Suns-Voc",
+        "VoltageOpenCircuit",
+        "voc" ;
+    skos:definition "A characterization method for solar cells that measures the open-circuit voltage (Voc) as a function of incident light intensity, expressed in suns.",
+        "A characterization method for solar cells that measures the open-circuit voltage (Voc) as a function of incident light intensity, expressed in suns. The open circuit voltage measured by a current voltage process. Voltage potential across the postive and negative terminal under irradiation when zero current flows in or out of the terminals.",
+        "The open circuit voltage measured by a current voltage process.",
+        "Voltage potential across the postive and negative terminal under irradiation when zero current flows in or out of the terminals." ;
+    mds:hasStudyStage "Characterization",
+        "Result",
+        "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:Electrical,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:OpticalAbsorption a owl:Class ;
+    rdfs:label "OpticalAbsorption"@en ;
+    rdfs:subClassOf cco:OpticalProperty ;
+    skos:altLabel "Light Absorption"@en,
+        "Radiant Energy Absorption"@en ;
+    skos:definition "An optical quality that characterizes the extent to which a material absorbs incident electromagnetic radiation."@en ;
+    mds:hasStudyStage "Analysis",
+        "Formulation",
+        "Result",
+        "Sample" ;
+    mds:inDomain mdsdom:Formulation,
+        mdsdom:General,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:PVInverter a owl:Class ;
+    rdfs:label "PVInverter"@en ;
+    rdfs:subClassOf mds:SystemComponent ;
+    skos:altLabel "Photovoltaics Inverter"@en ;
+    skos:definition "A type of power inverter which converts the variable direct current (DC) output of a photovoltaic solar panel into a utility frequency alternating current (AC) "@en ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:PV-Module,
+        mdsdom:PV-Site .
+
+mds:PVModule a owl:Class ;
+    rdfs:label "PVModule"@en ;
+    rdfs:subClassOf mds:SystemComponent ;
+    skos:altLabel "Solar Panel"@en ;
+    skos:closeMatch cco:ont00000843 ;
+    skos:definition "A photovoltaic module: a collection of solar cell circuits sealed in an environmentally protective laminate, the smallest field-replaceable generating unit of a PV array (e.g., SolarWorld SW 240 poly)."@en ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:PV-Module,
+        mdsdom:PV-Site .
+
+mds:PhotovoltaicModuleSet a owl:Class ;
+    rdfs:label "PhotovoltaicModuleSet" ;
+    rdfs:subClassOf cco:ont00000995 ;
+    skos:altLabel "" ;
+    skos:definition "A collection of photovoltaic modules that are grouped together for testing, research, or deployment purposes." ;
+    mds:hasStudyStage "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:PolyolefinElastomer a owl:Class ;
+    rdfs:label "PolyolefinElastomer" ;
+    rdfs:subClassOf mds:Polymer ;
+    skos:altLabel "POE" ;
+    skos:definition "A flexible thermoplastic elastomer. " ;
+    mds:hasStudyStage "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:RefractiveIndex a owl:Class ;
+    rdfs:label "RefractiveIndex"@en ;
+    rdfs:subClassOf cco:ont00000628 ;
+    skos:altLabel "" ;
+    skos:definition "A dimensionless optical quality that characterizes the ratio of the speed of light in a vacuum to the phase velocity of light in a material."@en ;
+    mds:hasStudyStage "Analysis",
+        "Characterization",
+        "Result",
+        "Sample" ;
+    mds:inDomain mdsdom:Formulation,
+        mdsdom:General,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:SheetResistance a owl:Class ;
+    rdfs:label "SheetResistance"@en ;
+    rdfs:subClassOf cco:ArtifactDesign ;
+    skos:altLabel "Electrical Sheet Resistance"@en,
+        "Resistance Per Square"@en ;
+    skos:definition "An electrical quality that characterizes the resistance of a thin sheet or film independently of the lateral dimensions of the measured square."@en ;
+    mds:hasStudyStage "Analysis",
+        "Result",
+        "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:General,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:Sweep a owl:Class ;
+    rdfs:label "Sweep"@en ;
+    rdfs:subClassOf mds:ArtifactDesign ;
+    skos:altLabel "" ;
+    skos:definition "A controlled variation of either a signal’s frequency, time, or physical path used to analyze system behavior or facilitate wiring installation." ;
+    mds:hasStudyStage "Characterization",
+        "Result",
+        "Sample" ;
+    mds:inDomain mdsdom:Electrical,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:WaterVaporTransmissionRate a owl:Class ;
+    rdfs:label "WaterVaporTransmissionRate"@en ;
+    rdfs:subClassOf cco:ArtifactDesign ;
+    skos:altLabel "Moisture Vapor Transmission Rate"@en,
+        "WVTR"@en,
+        "Water Vapour Transmission Rate"@en ;
+    skos:definition "A transport quality that characterizes the quantity of water vapor transmitted through a material per unit area during a specified period of time."@en ;
+    mds:hasStudyStage "Analysis",
+        "Result",
+        "Sample" ;
+    mds:inDomain mdsdom:General,
+        mdsdom:PV-Module .
+
+mds:undergoesScreenPrintingProcess a owl:ObjectProperty ;
+    rdfs:label "undergoesscreenprintingprocess"@en ;
+    rdfs:domain cco:ont00000995 ;
+    rdfs:range mds:ScreenPrintingProcess ;
+    skos:definition "Relates a photovoltaic cell, photovoltaic component, or sample to a screen printing process in which it participates."@en ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:Encapsulant a owl:Class ;
+    rdfs:label "Encapsulant" ;
+    rdfs:subClassOf cco:ont00000995 ;
+    skos:altLabel "" ;
+    skos:definition "Adhesive material used to hold front sheet and back sheet together." ;
+    mds:hasStudyStage "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:Formulation,
+        mdsdom:General,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:ScreenPrintingProcess a owl:Class ;
+    rdfs:label "ScreenPrintingProcess"@en ;
+    rdfs:subClassOf cco:ArtifactDesign ;
+    skos:altLabel "Photovoltaic Screen Printing"@en,
+        "Screen Printing"@en ;
+    skos:definition "A materials-processing operation in which a patterned screen is used to deposit a paste, ink, or other printable material onto a photovoltaic cell or related component."@en ;
+    mds:hasStudyStage "MaterialsProcessing",
+        "Synthesis" ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:CellConfiguration a owl:Class ;
+    rdfs:label "CellConfiguration" ;
+    rdfs:subClassOf cco:ont00000995 ;
+    skos:altLabel "" ;
+    skos:definition "" ;
+    mds:hasStudyStage "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:ElectricalCharacterization a owl:Class ;
+    rdfs:label "ElectricalCharacterization"@en ;
+    rdfs:subClassOf cco:ArtifactDesign ;
+    skos:altLabel "" ;
+    skos:definition "The process of definining the types of experiments a sample undergoes to generate data related to its physical, electrical, or chemical behavior." ;
+    mds:hasStudyStage "Characterization",
+        "Synthesis" ;
+    mds:inDomain mdsdom:Electrical,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:PhotovoltaicEncapsulant a owl:Class ;
+    rdfs:label "PhotovoltaicEncapsulant" ;
+    rdfs:subClassOf mds:Encapsulant ;
+    skos:altLabel "" ;
+    skos:definition "Adhesive material used to hold front sheet and back sheet together in a photovoltaic module" ;
+    mds:hasStudyStage "Sample",
+        "Synthesis" ;
+    mds:inDomain mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:PolymericMaterial a owl:Class ;
+    rdfs:label "PolymericMaterial" ;
+    rdfs:subClassOf mds:Material ;
+    skos:altLabel " " ;
+    skos:definition "A material that consists of very large molecules, or macromolecules, that are constituted by many repeating subunits derived from one or more species of monomers." ;
+    skos:exactMatch mds:PolymericMaterial ;
+    mds:hasStudyStage "Formulation",
+        "Sample" ;
+    mds:inDomain mdsdom:Formulation,
+        mdsdom:General,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+
+mds:Polymer a owl:Class ;
+    rdfs:label "Polymer" ;
+    rdfs:subClassOf mds:PolymericMaterial ;
+    skos:altLabel "" ;
+    skos:definition "Macromolecules composed of chains of monomers" ;
+    mds:hasStudyStage "Formulation",
+        "Sample" ;
+    mds:inDomain mdsdom:Formulation,
+        mdsdom:General,
+        mdsdom:PV-Cell,
+        mdsdom:PV-Module .
+

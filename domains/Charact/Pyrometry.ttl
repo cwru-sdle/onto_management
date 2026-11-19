@@ -1,0 +1,336 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix lpbfo: <https://www.emi.fraunhofer.de/ontologies/LPBFO#> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mds:CaptureRateMax a owl:Class ;
+    rdfs:label "CaptureRateMax" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:CaptureRateMin a owl:Class ;
+    rdfs:label "CaptureRateMin" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:CellCutType a owl:Class ;
+    rdfs:label "CellCutType" ;
+    rdfs:subClassOf mds:CellProperty ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition " " ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:CellTechnologyType a owl:Class ;
+    rdfs:label "CellTechnologyType" ;
+    rdfs:subClassOf mds:CellProperty ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition "Cell technology (PERC, TOPCon, Al-BSF, CdTe, CIGS, etc)" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:DetectionWavelength a owl:Class ;
+    rdfs:label "DetectionWavelength" ;
+    rdfs:subClassOf cco:ont00000313 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:EnergyUsed a owl:Class ;
+    rdfs:label "EnergyUsed" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:FileExtension a owl:Class ;
+    rdfs:label "FileExtension" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:AnalyticalResult ;
+    skos:definition " " ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:FilterType a owl:Class ;
+    rdfs:label "FilterType" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition " " ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:FocalDistance a owl:Class ;
+    rdfs:label "FocalDistance" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition " " ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:FrameRate a owl:Class ;
+    rdfs:label "FrameRate" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:Geometry a owl:Class ;
+    rdfs:label "Geometry" ;
+    rdfs:subClassOf obo:BFO_0000019,
+        obo:BFO_0000024 ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition "The abstract mathematical definiton of the sapaila aspect of Geospatial Feature" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:HatchDistance a owl:Class ;
+    rdfs:label "HatchDistance",
+        "HatchDistance"@en ;
+    rdfs:comment "This term is reused from https://gitlab.cc-asp.fraunhofer.de/EMI_datamanagement/LPBFO"@en,
+        "This term is reused from https://gitlab.cc-asp.fraunhofer.de/EMI_datamanagement/LPBFO/-/blob/master/LPBFO_merged.ttl."@en ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition "Distance between the scan vectors during the additive manufacturing process."@en ;
+    skos:exactMatch lpbfo:LPBFO_00504 ;
+    mds:hasStudyStage "MaterialsProcessing" ;
+    mds:inDomain mdsdom:LPBF,
+        mdsdom:Pyrometry .
+
+mds:Magnification a owl:Class ;
+    rdfs:label "Magnification",
+        "Magnification"@en ;
+    rdfs:subClassOf obo:BFO_0000001,
+        mds:ImagingParameter ;
+    skos:altLabel "",
+        " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " ",
+        "An imaging parameter describing the apparent enlargement of an imaged region relative to its actual size."@en ;
+    mds:hasStudyStage "Recipe",
+        "Tool" ;
+    mds:inDomain mdsdom:EDS,
+        mdsdom:Pyrometry,
+        mdsdom:SEM .
+
+mds:MetadataFormat a owl:Class ;
+    rdfs:label "MetadataFormat" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:AnalyticalResult ;
+    skos:definition " " ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:PlateNumber a owl:Class ;
+    rdfs:label "PlateNumber" ;
+    rdfs:subClassOf mds:ToolID ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition "A subcomponent of an occurent" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:Position a owl:Class ;
+    rdfs:label "Position" ;
+    rdfs:subClassOf cco:ont00000119 ;
+    skos:altLabel " " ;
+    skos:broader mds:AnalyticalResult ;
+    skos:definition "Position of ---" ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:PyrometerInstrument a owl:Class ;
+    rdfs:label "PyrometerInstrument" ;
+    rdfs:subClassOf cco:ont00000581 ;
+    skos:altLabel " " ;
+    skos:definition " " ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:PyrometerReading a owl:Class ;
+    rdfs:label "PyrometerReading" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:definition " " ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:PyrometryMonitor a owl:Class ;
+    rdfs:label "PyrometryMonitor" ;
+    rdfs:subClassOf cco:ont00000581 ;
+    skos:altLabel " " ;
+    skos:definition "In situ monitor of print" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:Resolution a owl:Class ;
+    rdfs:label "Resolution" ;
+    rdfs:subClassOf obo:BFO_0000019,
+        mds:ImagingParameter,
+        mds:Recipe,
+        cco:ont00000958 ;
+    skos:altLabel "",
+        " " ;
+    skos:broader mds:Recipe,
+        cco:ont00000581 ;
+    skos:definition "The ability of the spectrometer to distinguish between closely spaced spectral features i.e smallest difference in wavenumbers.",
+        "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en,
+        "An information content entity specifying the spatial resolution of an analysis dataset."@en ;
+    mds:hasStudyStage "DataProcessing",
+        "Result",
+        "Tool" ;
+    mds:inDomain mdsdom:AFM,
+        mdsdom:FTIR,
+        mdsdom:General,
+        mdsdom:Profilometry,
+        mdsdom:Pyrometry,
+        mdsdom:SEM,
+        mdsdom:UQ .
+
+mds:RunEndDate a owl:Class ;
+    rdfs:label "RunEndDate" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:RunStartDate a owl:Class ;
+    rdfs:label "RunStartDate" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:Scale a owl:Class ;
+    rdfs:label "Scale" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:Size a owl:Class ;
+    rdfs:label "Size" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:SpotSize a owl:Class ;
+    rdfs:label "SpotSize" ;
+    rdfs:subClassOf cco:ont00001202 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:Turn a owl:Class ;
+    rdfs:label "Turn" ;
+    rdfs:subClassOf cco:ont00000368 ;
+    skos:altLabel " " ;
+    skos:broader mds:Recipe ;
+    skos:definition " " ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:VideoID a owl:Class ;
+    rdfs:label "VideoID" ;
+    rdfs:subClassOf mds:ResultID ;
+    skos:altLabel " " ;
+    skos:definition " " ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+mds:ZCoordinate a owl:Class ;
+    rdfs:label "ZCoordinate" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:altLabel " " ;
+    skos:broader mds:AnalyticalResult ;
+    skos:definition " " ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:Pyrometry .
+
+cco:ont00000503 a owl:Class ;
+    rdfs:label "Power"@en ;
+    rdfs:subClassOf obo:BFO_0000144 ;
+    skos:definition "A Process Profile that is characterized by the rate of Work, or Energy consumed, done in a given time period."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Pyrometry ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
+
+mds:Sensor a owl:Class ;
+    rdfs:label "Sensor" ;
+    rdfs:subClassOf cco:ont00000581,
+        cco:ont00000771 ;
+    skos:altLabel " ",
+        "EarthObservationInstrument",
+        "Instrument",
+        "RemoteSensingObject",
+        "RemoteSensor",
+        "SensorID" ;
+    skos:definition " ",
+        "The instrument on the satellite that collects the data." ;
+    skos:exactMatch mds:Sensor ;
+    mds:hasStudyStage " General",
+        "Tool" ;
+    mds:inDomain mdsdom:PV-Site,
+        mdsdom:Pyrometry,
+        mdsdom:Satellite .
+
+mds:WavelengthRange a owl:Class ;
+    rdfs:label "WavelengthRange" ;
+    rdfs:subClassOf obo:BFO_0000019,
+        mds:Opacity,
+        mds:Recipe,
+        cco:ont00000313,
+        cco:ont00000965 ;
+    skos:altLabel " ",
+        "SpectralRange",
+        "WavebandRange" ;
+    skos:broader mds:Recipe ;
+    skos:definition "The span of electromagnetic wavelengths that the instrument can measure.",
+        "The span of infrared wavelengths that the instrument can measure.",
+        "The spectral range captured by the band,",
+        "The wavelength range the particular beamline can cover." ;
+    skos:exactMatch mds:WavelengthRange ;
+    mds:hasStudyStage " General",
+        "Recipe" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:Pyrometry,
+        mdsdom:Raster,
+        mdsdom:UV-Vis .
+

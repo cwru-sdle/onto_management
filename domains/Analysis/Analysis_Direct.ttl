@@ -1,0 +1,468 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+mds:AkaikeInformationCriterion a owl:Class ;
+    rdfs:label "AkaikeInformationCriterion" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "AIC" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:AnalysisDataset a owl:Class ;
+    rdfs:label "AnalysisDataset"@en ;
+    rdfs:subClassOf mds:Dataset ;
+    skos:altLabel "Analysis Data"@en,
+        "Analysis Dataset"@en,
+        "Resolution Dataset"@en ;
+    skos:definition "An information content entity containing data used as input to, or generated during, a computational analysis."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:AverageTrainingTime a owl:Class ;
+    rdfs:label "AverageTrainingTime"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "AverageTrainingTime, AvgTrainTime" ;
+    skos:definition "The average time required to train a computational model under specified computational conditions."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:BatchSize a owl:Class ;
+    rdfs:label "BatchSize"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Mini-batch Size" ;
+    skos:definition "The number of training samples processed in a single optimization step during model training."@en ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:BayesianInformationCriterion a owl:Class ;
+    rdfs:label "BayesianInformationCriterion" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "BIC" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:BestModel a owl:Class ;
+    rdfs:label "BestModel" ;
+    rdfs:subClassOf mds:StatisticalModel ;
+    skos:altLabel "best_model" ;
+    skos:definition "Best model pathway between variables" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:CoxSnellPseudoRSquared a owl:Class ;
+    rdfs:label "CoxSnellPseudoRSquared" ;
+    rdfs:subClassOf mds:RSquared ;
+    skos:altLabel "pseudoR2.cox_snell" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:DegradationMode a owl:Class ;
+    rdfs:label "DegradationMode" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "degradation_mode" ;
+    skos:definition "Mechanism that causes a photovoltaic (PV) module to lose performance or fail over time, resulting in a reduction of its power output." ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:DegreeofFreedom a owl:Class ;
+    rdfs:label "DegreeofFreedom" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "df" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:Deviance a owl:Class ;
+    rdfs:label "Deviance" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "deviance" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:EmbeddingDimension a owl:Class ;
+    rdfs:label "EmbeddingDimension"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Latent Dimension" ;
+    skos:definition "The dimensionality of the learned feature embedding produced by a feature learning process."@en ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:ExposureStepTime a owl:Class ;
+    rdfs:label "ExposureStepTime" ;
+    qudt:applicableUnit unit:HR ;
+    rdfs:subClassOf obo:BFO_0000035,
+        mds:ExposureTime ;
+    skos:altLabel " ",
+        "ExposureStepTime" ;
+    skos:definition "Exposure step time in hours.",
+        "Number of hours have been exposed to an accelerated exposure chamber" ;
+    mds:hasStudyStage " Modeling",
+        "Recipe" ;
+    mds:inDomain mdsdom:Accelerated,
+        mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:FStatistic a owl:Class ;
+    rdfs:label "FStatistic" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "statistic" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:GaussianProcessRegression a owl:Class ;
+    rdfs:label "GaussianProcessRegression"@en ;
+    rdfs:subClassOf mds:RegressionMethod ;
+    skos:altLabel "GPR"@en ;
+    skos:definition "A probabilistic regression process that models relationships between input features and target variables using a Gaussian process to produce predictions together with associated predictive uncertainty."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:GlobalAdjustedRSquared a owl:Class ;
+    rdfs:label "GlobalAdjustedRSquared" ;
+    rdfs:subClassOf mds:RSquared ;
+    skos:altLabel "GAdj-R2",
+        "adj.r.squared" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:GlobalCoefficientString a owl:Class ;
+    rdfs:label "GlobalCoefficientString" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Gcoeff" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:GlobalModelBString a owl:Class ;
+    rdfs:label "GlobalModelBString" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "GModelB" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:GlobalModelString a owl:Class ;
+    rdfs:label "GlobalModelString" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "GModel" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:IndividualModelString a owl:Class ;
+    rdfs:label "IndividualModelString" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "IModel" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:KernelName a owl:Class ;
+    rdfs:label "KernelName"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Kernel Identifier"@en ;
+    skos:definition "The name of a kernel function used by a kernel-using analysis process."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:LearningRate a owl:Class ;
+    rdfs:label "LearningRate"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Step Size" ;
+    skos:definition "The optimization step size used during model training."@en ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:LogLikelihood a owl:Class ;
+    rdfs:label "LogLikelihood" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "logLik" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:LowerBound a owl:Class ;
+    rdfs:label "LowerBound"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Prediction Interval Lower Bound" ;
+    skos:definition "The lower bound of a prediction interval."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:McFaddenPseudoRSquared a owl:Class ;
+    rdfs:label "McFaddenPseudoRSquared" ;
+    rdfs:subClassOf mds:RSquared ;
+    skos:altLabel "pseudoR2.mcfadden" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:MeanAbsoluteError a owl:Class ;
+    rdfs:label "MeanAbsoluteError"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "MAE" ;
+    skos:definition "The mean of the absolute differences between observed and predicted values."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:MeanStandardizedLogLoss a owl:Class ;
+    rdfs:label "MeanStandardizedLogLoss"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "MSLL" ;
+    skos:definition "The mean standardized log loss that evaluates the quality of probabilistic predictions relative to a baseline model."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:MechanisticVariable a owl:Class ;
+    rdfs:label "MechanisticVariable" ;
+    rdfs:subClassOf cco:ont00001163 ;
+    skos:altLabel " " ;
+    skos:definition "Intermediate varialbe that links Stressor to the Response. It represents measurable change that explains how the stressor causes the response" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:ModelEquation a owl:Class ;
+    rdfs:label "ModelEquation" ;
+    rdfs:subClassOf mds:Equation ;
+    skos:altLabel "model_eq" ;
+    skos:definition "A model equation is a mathematical expression of the best model."@en ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:NagelkerkePseudoRSquared a owl:Class ;
+    rdfs:label "NagelkerkePseudoRSquared" ;
+    rdfs:subClassOf mds:RSquared ;
+    skos:altLabel "pseudoR2.nagelkerke" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:NegativeLogPredictiveDensity a owl:Class ;
+    rdfs:label "NegativeLogPredictiveDensity"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "NLPD" ;
+    skos:definition "The negative logarithm of the predictive density assigned to the observed values by a probabilistic model."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:NetSEMResultID a owl:Class ;
+    rdfs:label "NetSEMResultID" ;
+    rdfs:subClassOf mds:Identifier ;
+    skos:altLabel " " ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:NoiseVariance a owl:Class ;
+    rdfs:label "NoiseVariance"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Noise" ;
+    skos:definition "A parameter that represents the variance of random observation error in a predictive model."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:NumberOfEpochs a owl:Class ;
+    rdfs:label "NumberofEpochs"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Training Epochs" ;
+    skos:definition "The number of training epochs used during model training."@en ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:NumberOfObservations a owl:Class ;
+    rdfs:label "NumbebrOfObservations" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "nobs" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:NumberOfPrincipalComponents a owl:Class ;
+    rdfs:label "NumberofPrincipalComponents"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Retained Principal Components" ;
+    skos:definition "The number of principal components retained after principal component analysis."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:PValue a owl:Class ;
+    rdfs:label "PValue" ;
+    rdfs:subClassOf mds:AnalyticalResult ;
+    skos:altLabel "p-value" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:PathModelString a owl:Class ;
+    rdfs:label "PathModelString" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel " " ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:PredictionMean a owl:Class ;
+    rdfs:label "PredictionMean"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Predictive Mean" ;
+    skos:definition "The mean of the predictive distribution produced by a probabilistic model."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:PredictionVariance a owl:Class ;
+    rdfs:label "PredictionVariance"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Predictive Variance" ;
+    skos:definition "The variance of the predictive distribution produced by a probabilistic model."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:Principle a owl:Class ;
+    rdfs:label "Principle" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel " " ;
+    skos:definition "Principle governing the netsem analysis: 1 Markovian and 2 multiple regression" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:ResidualDegreeofFreedom a owl:Class ;
+    rdfs:label "ResidualDegreeofFreedom" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "df.residual" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:ResponseVariable a owl:Class ;
+    rdfs:label "ResponseVariable" ;
+    rdfs:subClassOf cco:ont00001163 ;
+    skos:altLabel "Endogenous",
+        "Resp",
+        "endogenous" ;
+    skos:definition "A response variable is a measurement information content entity in a data model. The response variable represents any measurable property of a system or study object influenced by and as a result of a stressor variable." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:RootMeanSquareError a owl:Class ;
+    rdfs:label "RootMeanSquareError"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "RMSE" ;
+    skos:definition "The square root of the mean of the squared differences between observed values and their corresponding model outputs."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:RootMeanSquarePredictionError a owl:Class ;
+    rdfs:label "RootMeanSquarePredictionError"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "RMSPE" ;
+    skos:definition "The square root of the mean of the squared differences between observed values and their corresponding predicted values, typically evaluated using data not used to fit the model."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:Sigma a owl:Class ;
+    rdfs:label "Sigma" ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "sigma" ;
+    mds:hasStudyStage " Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:StandardDeviation a owl:Class ;
+    rdfs:label "StandardDeviation"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "SD" ;
+    skos:definition "A statistical measure that shows how much data points vary or spread out from the average (mean) value of a dataset."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis .
+
+mds:StressorVariable a owl:Class ;
+    rdfs:label "StressorVariable" ;
+    rdfs:subClassOf cco:ont00001163 ;
+    skos:altLabel "Var",
+        "Variable" ;
+    skos:definition "A stressor variable is a measurement information content entity in a data model. The stressor variable represents any factor or parameter that influences a measurable property of a system or a study object under study." ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:netsem .
+
+mds:TrendCoefficient a owl:Class ;
+    rdfs:label "TrendCoefficient"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "TrendCoefficient" ;
+    skos:definition "A coefficient that parameterizes the deterministic trend (mean) function of a predictive model."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:UpperBound a owl:Class ;
+    rdfs:label "UpperBound"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Prediction Interval Upper Bound" ;
+    skos:definition "The upper bound of a prediction interval."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:VarianceExplainedThreshold a owl:Class ;
+    rdfs:label "VarianceExplainedThreshold"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Explained Variance Threshold" ;
+    skos:definition "The cumulative proportion of variance that must be explained by the retained principal components."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:WeightDecay a owl:Class ;
+    rdfs:label "WeightDecay"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "L2 Regularization" ;
+    skos:definition "The weight decay regularization parameter used during model training."@en ;
+    mds:hasStudyStage "Modeling" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
+mds:RegressionMethod a owl:Class ;
+    rdfs:label "RegressionMethod"@en ;
+    rdfs:subClassOf mds:Analysis ;
+    skos:definition "An analysis methodology or process that estimates relationships between input features and target variables using a regression approach."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:Analysis,
+        mdsdom:UQ .
+
