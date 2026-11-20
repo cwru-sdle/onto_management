@@ -1,350 +1,364 @@
+"""
+src/app.py
+Unified Flask Ingestion Portal for Single Terms and Bulk .ttl Submissions.
+Supports mds:inDomain routing, PascalCase discovery, and multi-domain updates.
+"""
+
 import os
-import json
-from flask import Flask, request, render_template_string
-from rdflib import Graph, Namespace, Literal, RDF, RDFS, OWL, URIRef
-from difflib import SequenceMatcher
-from pyshacl import validate
-from mds_onto_manager import MDSOntologyManager
-import os
-import sys
+import subprocess
+from pathlib import Path
+from flask import Flask, request, render_template_string, redirect, url_for, flash
+from rdflib import Graph, Namespace, URIRef, Literal, RDF, RDFS, OWL
+from rdflib.namespace import SKOS
+import pyshacl
 
-# Get the directory where app.py lives (src/) and find its parent (onto_management/)
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-# Ensure the 'src/' folder is in the Python path so we can import 'mds_onto_manager'
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-# Configure paths relative to the Git repository root
-MASTER_ONTOLOGY = os.path.join(BASE_DIR, "MDS-Onto.ttl")
-DOMAINS_DIR = os.path.join(BASE_DIR, "domains")
-SHAPES_FILE = os.path.join(BASE_DIR, "shapes.ttl")
+from bulk_ingest import analyze_bulk_file, commit_bulk_terms, to_pascal_case, resolve_domain_target
 
 app = Flask(__name__)
+app.secret_key = "mds_onto_secret_dev_key"
 
-# Setup namespaces
+DOMAINS_DIR = Path("domains")
+SHAPES_FILE = Path("shapes.ttl")
+UPLOAD_FOLDER = Path("uploads")
+UPLOAD_FOLDER.mkdir(exist_ok=True)
+
 MDS = Namespace("https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#")
 MDSDOM = Namespace("https://cwrusdle.bitbucket.io/mdsdom/")
-SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
 
-def get_ontology_hierarchy():
-    """
-    Parses the ontology to construct a dynamic, nested dictionary of domains:
-    { "MajorDomainName": ["SubDomain1", "SubDomain2"] }
-    """
-    g = Graph()
-    if os.path.exists(MASTER_ONTOLOGY):
-        g.parse(MASTER_ONTOLOGY, format="turtle")
-    else:
-        # Fallback default if file is missing initially
-        return {"Chemistry": ["EnerMat", "Reactions", "Formulation", "FunctionalGroups"]}
-
-    # Discover all mdsdom: classes
-    all_domain_uris = set()
-    for s in g.subjects(RDF.type, OWL.Class):
-        if str(s).startswith(str(MDSDOM)):
-            all_domain_uris.add(s)
-
-    # Map children to parent domains
-    hierarchy_map = {}
-    children = set()
-    temp_relations = []
-
-    for dom_uri in all_domain_uris:
-        parent_uris = [p for p in g.objects(dom_uri, RDFS.subClassOf) if str(p).startswith(str(MDSDOM))]
-        if parent_uris:
-            for parent in parent_uris:
-                parent_name = str(parent).split("/")[-1]
-                child_name = str(dom_uri).split("/")[-1]
-                temp_relations.append((parent_name, child_name))
-                children.add(dom_uri)
-
-    # Top-level (major) domains
-    top_levels = [str(d).split("/")[-1] for d in all_domain_uris if d not in children]
-
-    # Initialize structure
-    for parent in top_levels:
-        hierarchy_map[parent] = []
-
-    # Map sub-domains
-    for parent, child in temp_relations:
-        if parent in hierarchy_map:
-            hierarchy_map[parent].append(child)
-
-    # Sort alphabetically
-    sorted_hierarchy = {}
-    for parent in sorted(hierarchy_map.keys()):
-        sorted_hierarchy[parent] = sorted(hierarchy_map[parent])
-
-    return sorted_hierarchy
-
-# Load hierarchy structure for front-end parsing
-DOMAIN_HIERARCHY = get_ontology_hierarchy()
+STANDARD_PREFIXES = {
+    "mds": MDS,
+    "mdsdom": MDSDOM,
+    "owl": OWL,
+    "rdfs": RDFS,
+    "skos": SKOS,
+    "rdf": RDF
+}
 
 HTML_TEMPLATE = """
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>MDS-Onto Term Submission Pipeline</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <script>
-        // Pass Python nested hierarchy dictionary to JavaScript
-        const domainHierarchy = {{ hierarchy_json | safe }};
-
-        function updateSubDomains() {
-            const majorSelect = document.getElementById("major_domain");
-            const subSelect = document.getElementById("sub_domain");
-            const selectedMajor = majorSelect.value;
-
-            // Clear previous options
-            subSelect.innerHTML = "";
-
-            if (selectedMajor && domainHierarchy[selectedMajor] && domainHierarchy[selectedMajor].length > 0) {
-                // Populate sub-domains
-                domainHierarchy[selectedMajor].forEach(sub => {
-                    let opt = document.createElement("option");
-                    opt.value = sub;
-                    opt.textContent = sub;
-                    subSelect.appendChild(opt);
-                });
-                subSelect.disabled = false;
-            } else {
-                // Fallback option for domains with no children (e.g. General, Modeling)
-                let opt = document.createElement("option");
-                opt.value = selectedMajor;
-                opt.textContent = `${selectedMajor} (No Sub-Domains)`;
-                subSelect.appendChild(opt);
-                subSelect.disabled = true;
-            }
-        }
-
-        window.onload = function() {
-            updateSubDomains();
-        };
-    </script>
+    <title>MDS-Onto Ingestion & Staging Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card { border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .badge-metric { font-size: 0.85em; }
+        .diff-old { background-color: #ffeef0; color: #b31d28; text-decoration: line-through; padding: 2px 4px; border-radius: 4px; }
+        .diff-new { background-color: #e6ffed; color: #22863a; padding: 2px 4px; border-radius: 4px; }
+    </style>
 </head>
-<body class="bg-light">
-    <div class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <div class="card shadow-lg border-0 rounded-3">
-                    <div class="card-header bg-primary text-white py-3">
-                        <h3 class="mb-0">⚙️ MDS-Onto Hierarchical Ingestion</h3>
-                        <p class="mb-0 opacity-75">Submit new terms to designated named graphs & the master Turtle file</p>
-                    </div>
-                    <div class="card-body p-4">
-                        <form action="/submit" method="post">
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-bold">Term ID (PascalCase)</label>
-                                    <input type="text" name="term_id" class="form-control" required placeholder="e.g., AliphaticRingCount">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-bold">Human Label</label>
-                                    <input type="text" name="label" class="form-control" required placeholder="e.g., Aliphatic Ring Count">
-                                </div>
-                            </div>
+<body class="py-4">
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0">MDS-Onto Pipeline Manager</h2>
+            <p class="text-muted">Single Term Ingestion & Multi-Domain Bulk Turtle Ingestion</p>
+        </div>
+        <span class="badge bg-primary px-3 py-2 fs-6">Status: Operational</span>
+    </div>
 
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Superclass (e.g., RingCount or cco:ont00001294)</label>
-                                <input type="text" name="subclass_of" class="form-control" required placeholder="e.g., RingCount">
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">SKOS Definition</label>
-                                <textarea name="definition" class="form-control" required rows="3" placeholder="Explain this term's meaning within materials data science..."></textarea>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-md-6 mb-4">
-                                    <label class="form-label fw-bold">1. Major Domain Parent</label>
-                                    <select id="major_domain" name="major_domain" class="form-select" onchange="updateSubDomains()">
-                                        {% for major in domain_list %}
-                                        <option value="{{ major }}">{{ major }}</option>
-                                        {% endfor %}
-                                    </select>
-                                </div>
-                                <div class="col-md-6 mb-4">
-                                    <label class="form-label fw-bold">2. Target Named Graph (Sub-Domain)</label>
-                                    <select id="sub_domain" name="sub_domain" class="form-select">
-                                        <!-- Dynamic load via JavaScript -->
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="d-grid">
-                                <button type="submit" class="btn btn-success btn-lg py-2">Add to Hierarchy Pipeline</button>
-                            </div>
-                        </form>
-                    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <ul class="nav nav-pills mb-4" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link {% if not report %}active{% endif %}" id="pills-single-tab" data-bs-toggle="pill" data-bs-target="#pills-single" type="button">Single Term Ingestion</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link {% if report %}active{% endif %}" id="pills-bulk-tab" data-bs-toggle="pill" data-bs-target="#pills-bulk" type="button">Bulk .ttl Upload & Diff Engine</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="pills-tabContent">
+        <!-- SINGLE TERM FORM -->
+        <div class="tab-pane fade {% if not report %}show active{% endif %}" id="pills-single" role="tabpanel">
+            <div class="card p-4">
+                <h4 class="card-title mb-3">Submit Individual Term</h4>
+                <form action="/submit-single" method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Term Identifier (PascalCase)</label>
+                            <input type="text" name="term_id" class="form-control" placeholder="e.g. DifferentialScanningCalorimetry" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Human Label</label>
+                            <input type="text" name="label" class="form-control" placeholder="e.g. Differential Scanning Calorimetry (DSC)" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Superclass (rdfs:subClassOf)</label>
+                            <input type="text" name="superclass" class="form-control" placeholder="mds:CharacterizationInstrument" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Domain(s) (comma-separated for multi-domain)</label>
+                            <input type="text" name="in_domain" class="form-control" placeholder="e.g. EnerMat, Characterization">
+                            <small class="text-muted">Separate multiple domains with commas. If left blank, defaults to General.</small>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">SKOS Definition</label>
+                            <textarea name="definition" rows="3" class="form-control" placeholder="Scientific definition..." required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary px-4">Validate & Commit Term</button>
+                        </div>
+                    </div>
+                </form>
             </div>
         </div>
+
+        <!-- BULK UPLOAD & DIFF ENGINE -->
+        <div class="tab-pane fade {% if report %}show active{% endif %}" id="pills-bulk" role="tabpanel">
+            <div class="card p-4 mb-4">
+                <h4 class="card-title mb-3">Bulk .ttl Staging & Audit</h4>
+                <p class="text-muted small">Upload a <code>.ttl</code> file. Checks for existing terms across <strong>all</strong> domain files. If a term specifies multiple <code>mds:inDomain</code> predicates, all corresponding <code>.ttl</code> files will be updated.</p>
+                <form action="/upload-bulk" method="POST" enctype="multipart/form-data">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-9">
+                            <label class="form-label fw-bold">Select Turtle (.ttl) File</label>
+                            <input type="file" name="ttl_file" class="form-control" accept=".ttl" required>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-dark w-100">Upload & Analyze</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            {% if report %}
+            <div class="card p-4 border-primary">
+                <h4 class="card-title text-primary mb-3">Staging Report: <code>{{ uploaded_filename }}</code></h4>
+
+                <form action="/commit-bulk" method="POST">
+                    <input type="hidden" name="file_path" value="{{ staged_file_path }}">
+
+                    <!-- Summary KPI Cards -->
+                    <div class="row g-3 mb-4 text-center">
+                        <div class="col-md-3">
+                            <div class="p-3 bg-light border rounded">
+                                <div class="fs-4 fw-bold text-success">{{ report.new_terms_existing_domain|length }}</div>
+                                <div class="text-muted small">New (Existing Domains)</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-light border rounded">
+                                <div class="fs-4 fw-bold text-info">{{ report.new_terms_new_domain|length }}</div>
+                                <div class="text-muted small">New (New Domains to Create)</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-light border rounded">
+                                <div class="fs-4 fw-bold text-secondary">{{ report.safe_additions|length }}</div>
+                                <div class="text-muted small">Additive / Multi-Domain Adds</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-light border rounded">
+                                <div class="fs-4 fw-bold text-danger">{{ report.conflicts_requiring_review|length }}</div>
+                                <div class="text-muted small">Conflicts / Modifications</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 1. Conflicts Requiring Decision -->
+                    {% if report.conflicts_requiring_review %}
+                    <h5 class="fw-bold text-danger">⚠️ Conflicts & Discrepancies (Audited Across All Domain Files)</h5>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 30%;">Term & Associated Files</th>
+                                    <th style="width: 45%;">Diff Comparison</th>
+                                    <th style="width: 25%;">Resolution Choice</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in report.conflicts_requiring_review %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ item.label }}</strong><br>
+                                        <small class="text-muted"><code>{{ item.uri }}</code></small><br>
+                                        <div class="mt-2 small text-muted">Currently in:</div>
+                                        {% for ef in item.existing_files %}
+                                            <span class="badge bg-secondary d-inline-block mt-1">{{ ef }}</span>
+                                        {% endfor %}
+                                        <div class="mt-2 small text-muted">Files to update:</div>
+                                        {% for tf in item.target_files %}
+                                            <span class="badge bg-light text-dark border d-inline-block">{{ tf }}</span>
+                                        {% endfor %}
+                                    </td>
+                                    <td>
+                                        {% for change in item.changes %}
+                                            <div class="mb-2">
+                                                <strong>Property:</strong> <code>{{ change.property }}</code>
+                                                <span class="badge bg-light text-dark border badge-metric ms-2">{{ change.metric }}</span>
+                                                <br>
+                                                <div class="diff-old mt-1">Old: {{ change.old }}</div>
+                                                <div class="diff-new mt-1">New: {{ change.new }}</div>
+                                                <div class="small text-muted mt-1"><em>Suggestion: {{ change.recommendation }}</em></div>
+                                            </div>
+                                        {% endfor %}
+                                    </td>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="conflict_{{ loop.index }}" value="overwrite_{{ item.uri }}" id="over_{{ loop.index }}" checked>
+                                            <label class="form-check-label small" for="over_{{ loop.index }}">
+                                                <strong>Overwrite:</strong> Sync new values to ALL listed files
+                                            </label>
+                                        </div>
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input" type="radio" name="conflict_{{ loop.index }}" value="keep_{{ item.uri }}" id="keep_{{ loop.index }}">
+                                            <label class="form-check-label small" for="keep_{{ loop.index }}">
+                                                <strong>Keep Existing:</strong> Discard incoming modifications
+                                            </label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% endif %}
+
+                    <!-- Commit Actions -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="/" class="btn btn-outline-secondary">Discard Staging</a>
+                        <button type="submit" class="btn btn-success px-4">Apply Commits & Rebuild Master</button>
+                    </div>
+                </form>
+            </div>
+            {% endif %}
+        </div>
     </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
 """
 
-@app.route('/')
+def trigger_master_compile():
+    """Triggers the master compilation script."""
+    cmd = ["python3", "src/mds_onto_manager.py", "compile"]
+    subprocess.run(cmd, check=False)
+
+@app.route("/")
 def index():
-    return render_template_string(
-        HTML_TEMPLATE, 
-        domain_list=sorted(DOMAIN_HIERARCHY.keys()), 
-        hierarchy_json=json.dumps(DOMAIN_HIERARCHY)
-    )
+    return render_template_string(HTML_TEMPLATE, report=None)
 
-def validate_candidate_term_in_memory(term_uri, label, superclass_uri, definition, sub_domain_uri):
-    """
-    Validates a candidate term in-memory before touching any files on disk.
-    Returns: (is_valid: bool, error_messages: list[str])
-    """
-    errors = []
+@app.route("/submit-single", methods=["POST"])
+def submit_single():
+    term_id = request.form["term_id"].strip()
+    label = request.form["label"].strip()
+    superclass = request.form["superclass"].strip()
+    in_domain_raw = request.form.get("in_domain", "").strip()
+    definition = request.form["definition"].strip()
 
-    # 1. Build an in-memory graph of the candidate term
+    # Parse comma-separated domains
+    raw_tokens = [d.strip() for d in in_domain_raw.split(",") if d.strip()]
+    if not raw_tokens:
+        raw_tokens = ["General"]
+
+    targets = [resolve_domain_target(tok) for tok in raw_tokens]
+
     temp_g = Graph()
-    temp_g.bind("mds", MDS)
-    temp_g.bind("mdsdom", MDSDOM)
-    temp_g.bind("skos", SKOS)
-
+    term_uri = MDS[term_id]
     temp_g.add((term_uri, RDF.type, OWL.Class))
-    if label:
-        temp_g.add((term_uri, RDFS.label, Literal(label, lang="en")))
-    if superclass_uri:
-        temp_g.add((term_uri, RDFS.subClassOf, superclass_uri))
-    if definition:
-        temp_g.add((term_uri, SKOS.definition, Literal(definition, lang="en")))
-    temp_g.add((term_uri, MDS.inDomain, sub_domain_uri))
+    temp_g.add((term_uri, RDFS.label, Literal(label, lang="en")))
+    temp_g.add((term_uri, SKOS.definition, Literal(definition, lang="en")))
+    temp_g.add((term_uri, RDFS.subClassOf, URIRef(superclass) if superclass.startswith("http") else MDS[superclass.replace("mds:", "")]))
+    for domain_name, _, _ in targets:
+        temp_g.add((term_uri, MDS.inDomain, MDSDOM[domain_name]))
 
-    # 2. Run SHACL Validation against shapes.ttl
-    if os.path.exists(SHAPES_FILE):
-        shacl_g = Graph().parse(SHAPES_FILE, format="turtle")
-        conforms, _, results_text = validate(
-            temp_g,
-            shacl_graph=shacl_g,
-            inference="rdfs"
-        )
+    if SHAPES_FILE.exists():
+        conforms, _, results_text = pyshacl.validate(temp_g, shacl_graph=str(SHAPES_FILE), inference="rdfs")
         if not conforms:
-            errors.append(f"SHACL Validation Failed:\n{results_text}")
+            flash(f"SHACL Validation Failed:\n{results_text}", "danger")
+            return redirect(url_for("index"))
 
-    # 3. Cross-Domain Definition Conflict Check
-    if os.path.exists(DOMAINS_DIR):
-        for root, _, files in os.walk(DOMAINS_DIR):
-            for file in files:
-                if file.endswith(".ttl") and not file.startswith("_"):
-                    dom_name = os.path.splitext(file)[0]
-                    dom_path = os.path.join(root, file)
-                    dom_g = Graph().parse(dom_path, format="turtle")
+    # Write to all target domain files
+    for domain_name, target_file, exists in targets:
+        sub_graph = Graph()
+        if target_file.exists():
+            sub_graph.parse(target_file, format="turtle")
+        else:
+            target_file.parent.mkdir(parents=True, exist_ok=True)
+            for prefix, ns in STANDARD_PREFIXES.items():
+                sub_graph.bind(prefix, ns)
 
-                    for existing_def in dom_g.objects(term_uri, SKOS.definition):
-                        existing_str = str(existing_def).strip()
-                        if existing_str:
-                            sim = SequenceMatcher(
-                                None, existing_str.lower(), definition.lower()
-                            ).ratio()
-                            if sim < 0.85:
-                                errors.append(
-                                    f"Cross-Domain Conflict with '{dom_name}.ttl' "
-                                    f"(Similarity: {int(sim * 100)}% < 85% threshold).\n"
-                                    f"Existing definition in {dom_name}: \"{existing_str}\""
-                                )
+        for triple in temp_g:
+            sub_graph.add(triple)
+        sub_graph.serialize(destination=str(target_file), format="turtle")
 
-    return (len(errors) == 0), errors
+    trigger_master_compile()
+    target_names = ", ".join([str(t[1]) for t in targets])
+    flash(f"Term '{term_id}' successfully added across [{target_names}] and master ontology recompiled!", "success")
+    return redirect(url_for("index"))
 
-@app.route('/submit', methods=['POST'])
-def submit():
-    term_id = request.form['term_id'].strip()
-    label = request.form['label'].strip()
-    subclass_of = request.form['subclass_of'].strip()
-    definition = request.form['definition'].strip()
-    major_domain = request.form['major_domain'].strip()
-    sub_domain = request.form.get('sub_domain', major_domain).strip()
+@app.route("/upload-bulk", methods=["POST"])
+def upload_bulk():
+    if "ttl_file" not in request.files:
+        flash("No file uploaded.", "danger")
+        return redirect(url_for("index"))
 
-    new_term_uri = URIRef(f"https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#{term_id}")
-    sub_domain_uri = URIRef(f"https://cwrusdle.bitbucket.io/mdsdom/{sub_domain}")
+    file = request.files["ttl_file"]
+    if file.filename == "":
+        flash("No file selected.", "danger")
+        return redirect(url_for("index"))
 
-    # Resolve superclass URI
-    if ":" in subclass_of:
-        prefix, suffix = subclass_of.split(":", 1)
-        ns_map = {
-            "cco": "https://www.commoncoreontologies.org/",
-            "bfo": "http://purl.obolibrary.org/obo/",
-            "obo": "http://purl.obolibrary.org/obo/",
-            "afe": "http://purl.allotrope.org/ontologies/equipment#",
-            "afm": "http://purl.allotrope.org/ontologies/material#",
-            "mds": "https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#"
-        }
-        base_ns = ns_map.get(prefix, "https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#")
-        superclass_uri = URIRef(f"{base_ns}{suffix}")
-    else:
-        superclass_uri = URIRef(f"https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#{subclass_of}")
+    save_path = UPLOAD_FOLDER / file.filename
+    file.save(save_path)
 
-    # Gatekeeper Step: Validate in memory BEFORE saving
-    is_valid, validation_errors = validate_candidate_term_in_memory(
-        new_term_uri, label, superclass_uri, definition, sub_domain_uri
+    try:
+        report = analyze_bulk_file(str(save_path))
+    except Exception as e:
+        flash(f"Failed to parse Turtle file: {str(e)}", "danger")
+        return redirect(url_for("index"))
+
+    return render_template_string(
+        HTML_TEMPLATE,
+        report=report,
+        uploaded_filename=file.filename,
+        staged_file_path=str(save_path)
     )
 
-    if not is_valid:
-        error_items = "".join([f"<li class='list-group-item list-group-item-danger'><pre class='mb-0'>{err}</pre></li>" for err in validation_errors])
-        return f"""
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-        <div class="container py-5">
-            <div class="card border-danger shadow-sm p-4">
-                <h3 class="text-danger">❌ Term Submission Rejected by Pipeline Gatekeeper</h3>
-                <p>Your term <strong>mds:{term_id}</strong> did not pass pre-commit validation and was not written to disk:</p>
-                <ul class="list-group mb-4">{error_items}</ul>
-                <a href="/" class="btn btn-secondary">← Go Back and Fix Term</a>
-            </div>
-        </div>
-        """, 400
+@app.route("/commit-bulk", methods=["POST"])
+def commit_bulk():
+    file_path = request.form["file_path"]
 
-    # 1. Update the target Sub-Domain file on disk
-    sub_domain_path = os.path.join(DOMAINS_DIR, major_domain, f"{sub_domain}.ttl")
-    if major_domain == sub_domain:
-        sub_domain_path = os.path.join(DOMAINS_DIR, major_domain, f"{major_domain}_Direct.ttl")
+    resolved_conflicts = {}
+    for key, val in request.form.items():
+        if key.startswith("conflict_"):
+            action, uri = val.split("_", 1)
+            resolved_conflicts[uri] = action
 
-    os.makedirs(os.path.dirname(sub_domain_path), exist_ok=True)
-    update_rdf_file(sub_domain_path, new_term_uri, label, superclass_uri, definition, sub_domain_uri)
+    approvals = {
+        "approve_all_new": True,
+        "approve_all_additive": True,
+        "resolved_conflicts": resolved_conflicts
+    }
 
-    # 2. Rebuild the grouped master MDS-Onto.ttl sequentially from all sub-domain Named Graphs
-    manager = MDSOntologyManager(master_ttl_path=MASTER_ONTOLOGY, output_dir=DOMAINS_DIR)
-    manager.reload_from_subdomain_files_and_rebuild(MASTER_ONTOLOGY)
+    try:
+        stats = commit_bulk_terms(file_path, approvals)
+        trigger_master_compile()
+        flash(
+            f"Bulk Ingestion Committed! Wrote {stats['new_terms_written']} new terms, "
+            f"initialized {stats['domains_created']} domains, updated {stats['files_updated']} domain files, "
+            f"and resolved {stats['conflicts_resolved']} conflicts.",
+            "success"
+        )
+    except Exception as e:
+        flash(f"Commit failed: {str(e)}", "danger")
 
-    return f"""
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <div class="container py-5 text-center">
-        <div class="card p-5 shadow-sm border-0 bg-white">
-            <h2 class="text-success mb-3">✅ Term Validated & Ingested!</h2>
-            <p class="lead"><strong>mds:{term_id}</strong> passed SHACL & Cross-Domain checks and was added to:</p>
-            <ul class="list-group list-group-flush mx-auto mb-4" style="max-width: 550px;">
-                <li class="list-group-item">📁 Sub-Domain Named Graph: <code>{sub_domain_path}</code></li>
-                <li class="list-group-item">🌐 Recompiled Grouped Master: <code>{MASTER_ONTOLOGY}</code></li>
-            </ul>
-            <p><a href="/" class="btn btn-primary px-4 py-2">Submit Another Term</a></p>
-        </div>
-    </div>
-    """
+    return redirect(url_for("index"))
 
-def update_rdf_file(file_path, term_uri, label, superclass_uri, definition, sub_domain_uri):
-    g = Graph()
-    if os.path.exists(file_path):
-        g.parse(file_path, format="turtle")
-    
-    # Maintain core ontology namespace binds
-    g.bind("mds", MDS)
-    g.bind("mdsdom", MDSDOM)
-    g.bind("skos", SKOS)
-
-    # Add standard triples
-    g.add((term_uri, RDF.type, OWL.Class))
-    g.add((term_uri, RDFS.label, Literal(label, lang="en")))
-    g.add((term_uri, RDFS.subClassOf, superclass_uri))
-    g.add((term_uri, SKOS.definition, Literal(definition, lang="en")))
-    g.add((term_uri, MDS.inDomain, sub_domain_uri))
-
-    # Save
-    g.serialize(destination=file_path, format="turtle")
-
-if __name__ == '__main__':
-    app.run(port=5000, debug=True)
-
-
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000, debug=True)

@@ -1,6 +1,7 @@
 import os
 import re
 from collections import defaultdict
+from pathlib import Path
 from rdflib import Dataset, Graph, Namespace, URIRef, BNode, RDF, RDFS, OWL
 
 # Standard and project namespaces
@@ -49,7 +50,7 @@ MDSDOM = Namespace(CORE_NAMESPACES["mdsdom"])
 
 
 class MDSOntologyManager:
-    def __init__(self, master_ttl_path: str = "MDS-Onto.ttl", output_dir: str = "domains"):
+    def __init__(self, master_ttl_path: str = "MDS_Onto.ttl", output_dir: str = "domains"):
         self.master_ttl_path = master_ttl_path
         self.output_dir = output_dir
 
@@ -74,8 +75,8 @@ class MDSOntologyManager:
             for s, p, o in source_graph.triples((bnode, None, None)):
                 if (s, p, o) not in target_graph:
                     target_graph.add((s, p, o))
-                    if isinstance(o, BNode):
-                        copy_bnode(o)
+                if isinstance(o, BNode):
+                    copy_bnode(o)
 
         for s, p, o in source_graph.triples((subject, None, None)):
             target_graph.add((s, p, o))
@@ -153,7 +154,7 @@ class MDSOntologyManager:
 
         # 3. Write hierarchy to disk
         for parent_uri in self.top_level_domains:
-            parent_name = str(parent_uri).split("/")[-1]
+            parent_name = str(parent_uri).split("/")[-1].split("#")[-1] #parent_name = str(parent_uri).split("/")[-1]
             parent_dir = os.path.join(self.output_dir, parent_name)
             os.makedirs(parent_dir, exist_ok=True)
 
@@ -163,7 +164,7 @@ class MDSOntologyManager:
                 direct_parent_ng.serialize(destination=direct_file, format="turtle")
 
             for child_uri in sorted(self.domain_hierarchy[parent_uri], key=lambda x: str(x)):
-                child_name = str(child_uri).split("/")[-1]
+                child_name = str(child_uri).split("/")[-1].split("#")[-1] #child_name = str(child_uri).split("/")[-1]
                 child_ng = self.dataset.graph(child_uri)
                 if len(child_ng) > 0:
                     child_file = os.path.join(parent_dir, f"{child_name}.ttl")
@@ -184,10 +185,10 @@ class MDSOntologyManager:
                 self._copy_subject_with_bnodes(master_graph, subj, unspecified_ng)
 
         if len(unspecified_ng) > 0:
-            unspecified_ng.serialize(
-                destination=os.path.join(self.output_dir, "NoDomainSpecified.ttl"),
-                format="turtle"
-            )
+            general_dir = os.path.join(self.output_dir, "General")
+            os.makedirs(general_dir, exist_ok=True)
+            general_file = os.path.join(general_dir, "General.ttl")
+            unspecified_ng.serialize(destination=general_file, format="turtle")
 
         print(f"✅ Split complete. Domain files written to '{self.output_dir}/'.")
 
@@ -231,6 +232,7 @@ class MDSOntologyManager:
         and only the relevant prefixes declared at the top.
         """
         body_sections = []
+        emitted_subjects: set[URIRef] = set()
 
         # 1. Header and Taxonomy body (stripped of local @prefixes)
         header_ng = self.dataset.graph(self.HEADER_GRAPH_URI)
@@ -238,29 +240,43 @@ class MDSOntologyManager:
         header_body = self._strip_prefix_lines(header_ng.serialize(format="turtle"))
         if header_body:
             body_sections.append(header_body)
+        # Helper to serialize graph while suppressing already emitted classes
+        def serialize_deduplicated_graph(g: Graph) -> str:
+            if len(g) == 0:
+                return ""
+            temp_g = Graph()
+            self._bind_prefixes(temp_g)
+            
+            for s, p, o in g:
+                if s in emitted_subjects:
+                    continue
+                temp_g.add((s, p, o))
+
+            for s in temp_g.subjects(RDF.type, OWL.Class):
+                emitted_subjects.add(s)
+
+            if len(temp_g) == 0:
+                return ""
+            return self._strip_prefix_lines(temp_g.serialize(format="turtle"))
 
         # 2. Iterate sequentially through Major Domains -> Child Sub-Domains
         for parent_uri in self.top_level_domains:
-            parent_name = str(parent_uri).split("/")[-1]
+            parent_name = str(parent_uri).split("/")[-1].split("#")[-1] #parent_name = str(parent_uri).split("/")[-1]
             sub_sections = []
 
             # Terms directly under parent domain (e.g. General, Analysis)
             direct_ng = self.dataset.graph(parent_uri)
-            if len(direct_ng) > 0:
-                self._bind_prefixes(direct_ng)
-                body = self._strip_prefix_lines(direct_ng.serialize(format="turtle"))
-                if body:
-                    sub_sections.append(f"# DOMAIN: {parent_name}\n\n{body}")
+            body = serialize_deduplicated_graph(direct_ng)
+            if body:
+                sub_sections.append(f"# DOMAIN: {parent_name}\n\n{body}")
 
             # Terms under each child sub-domain (e.g. EnerMat, Formulation, XRD)
             for child_uri in sorted(self.domain_hierarchy[parent_uri], key=lambda x: str(x)):
-                child_name = str(child_uri).split("/")[-1]
+                child_name = str(child_uri).split("/")[-1].split("#")[-1] #child_name = str(child_uri).split("/")[-1]
                 child_ng = self.dataset.graph(child_uri)
-                if len(child_ng) > 0:
-                    self._bind_prefixes(child_ng)
-                    body = self._strip_prefix_lines(child_ng.serialize(format="turtle"))
-                    if body:
-                        sub_sections.append(f"# DOMAIN: {child_name} (Parent: {parent_name})\n\n{body}")
+                body = serialize_deduplicated_graph(child_ng)
+                if body:
+                    sub_sections.append(f"# DOMAIN: {child_name} (Parent: {parent_name})\n\n{body}")
 
             if sub_sections:
                 parent_banner = (
@@ -270,21 +286,27 @@ class MDSOntologyManager:
                 )
                 body_sections.append(parent_banner + "\n\n" + "\n\n".join(sub_sections))
 
-        # 3. Terms with NO domain specified
-        unspecified_ng = self.dataset.graph(self.UNSPECIFIED_GRAPH_URI)
-        if len(unspecified_ng) > 0:
-            self._bind_prefixes(unspecified_ng)
-            body = self._strip_prefix_lines(unspecified_ng.serialize(format="turtle"))
+        # 3. Dynamic / Newly Ingested Domains not registered under parent taxonomy
+        other_graphs = [
+            uri for uri in self.dataset.graphs()
+            if uri.identifier not in [self.HEADER_GRAPH_URI, self.UNSPECIFIED_GRAPH_URI]
+            and uri.identifier not in self.all_domain_uris
+        ]
+        for extra_ng in other_graphs:
+            domain_name = str(extra_ng.identifier).split("/")[-1].split("#")[-1]
+            body = serialize_deduplicated_graph(extra_ng)
             if body:
-                body_sections.append(f"# NO DOMAIN SPECIFIED\n\n{body}")
+                body_sections.append(f"# DOMAIN: {domain_name}\n\n{body}")
+
+        # 4. Terms with NO domain specified
+        unspecified_ng = self.dataset.graph(self.UNSPECIFIED_GRAPH_URI)
+        body = serialize_deduplicated_graph(unspecified_ng)
+        if body:
+            body_sections.append(f"# NO DOMAIN SPECIFIED / GENERAL\n\n{body}")
 
         # Combine all body sections into one text block
         full_body_text = "\n\n".join(body_sections)
-
-        # 4. Generate the clean prefix block filtered against the actual body text
         prefix_header = self._generate_global_prefix_header(full_body_text)
-
-        # Final assembled file: Clean Prefixes + Grouped Body
         full_content = prefix_header + "\n\n" + full_body_text + "\n"
 
         with open(output_master_path, "w", encoding="utf-8") as f:
@@ -309,8 +331,11 @@ class MDSOntologyManager:
 
         self._discover_hierarchy(header_ng)
 
+        # Track loaded paths to discover any newly ingested domains
+        loaded_files = {Path(header_file).resolve()}
+
         for parent_uri in self.top_level_domains:
-            parent_name = str(parent_uri).split("/")[-1]
+            parent_name = str(parent_uri).split("/")[-1].split("#")[-1] #parent_name = str(parent_uri).split("/")[-1]
             parent_dir = os.path.join(self.output_dir, parent_name)
 
             direct_file = os.path.join(parent_dir, f"{parent_name}_Direct.ttl")
@@ -318,20 +343,36 @@ class MDSOntologyManager:
                 ng = self.dataset.graph(parent_uri)
                 ng.remove((None, None, None))
                 ng.parse(direct_file, format="turtle")
+                loaded_files.add(Path(direct_file).resolve())
 
             for child_uri in self.domain_hierarchy[parent_uri]:
-                child_name = str(child_uri).split("/")[-1]
+                child_name = str(child_uri).split("/")[-1].split("#")[-1] #child_name = str(child_uri).split("/")[-1]
                 child_file = os.path.join(parent_dir, f"{child_name}.ttl")
                 if os.path.exists(child_file):
                     ng = self.dataset.graph(child_uri)
                     ng.remove((None, None, None))
                     ng.parse(child_file, format="turtle")
+                    loaded_files.add(Path(child_file).resolve())
+        
+        # Load unspecified / general files
+        for gen_candidate in [
+            os.path.join(self.output_dir, "General", "General.ttl"),
+            os.path.join(self.output_dir, "NoDomainSpecified.ttl")
+        ]:
+            if os.path.exists(gen_candidate):
+                unspec_ng = self.dataset.graph(self.UNSPECIFIED_GRAPH_URI)
+                unspec_ng.remove((None, None, None))
+                unspec_ng.parse(gen_candidate, format="turtle")
+                loaded_files.add(Path(gen_candidate).resolve())
 
-        unspec_file = os.path.join(self.output_dir, "NoDomainSpecified.ttl")
-        if os.path.exists(unspec_file):
-            unspec_ng = self.dataset.graph(self.UNSPECIFIED_GRAPH_URI)
-            unspec_ng.remove((None, None, None))
-            unspec_ng.parse(unspec_file, format="turtle")
+        # DYNAMIC DISCOVERY: Load any domain files created by bulk ingest
+        for ttl_path in Path(self.output_dir).rglob("*.ttl"):
+            if ttl_path.resolve() in loaded_files or ttl_path.name.startswith("_"):
+                continue
+            dynamic_domain_uri = URIRef(str(MDSDOM) + ttl_path.stem)
+            dyn_ng = self.dataset.graph(dynamic_domain_uri)
+            dyn_ng.remove((None, None, None))
+            dyn_ng.parse(str(ttl_path), format="turtle")
 
         self.build_grouped_master_turtle(output_master_path)
 
@@ -341,16 +382,16 @@ if __name__ == "__main__":
     import sys
 
     parser = argparse.ArgumentParser(description="MDS-Onto named graph split and rebuild utility.")
-    parser.add_argument("--action", choices=["split", "rebuild"], default="rebuild",
-                        help="Action to perform on the ontology.")
-    parser.add_argument("--master", default="MDS_Onto.ttl",
+    # Supports both positional (sys.argv[1]) and flagged (--action) commands
+    parser.add_argument("command", nargs="?", choices=["split", "rebuild", "compile"], default=None,
+                        help="Action to perform: 'split', 'rebuild', or 'compile'")
+    parser.add_argument("--action", choices=["split", "rebuild", "compile"], default=None,
+                        help="Flagged action to perform.")
+    parser.add_argument("--master", default="MDS-Onto.ttl",
                         help="Path to the master compiled ontology file.")
     parser.add_argument("--domains-dir", default="domains",
                         help="Path to the sub-domain directory.")
     args = parser.parse_args()
 
+    action = args.command or args.action or "rebuild"
     mgr = MDSOntologyManager(master_ttl_path=args.master, output_dir=args.domains_dir)
-    if args.action == "split":
-        mgr.split_into_named_graphs()
-    elif args.action == "rebuild":
-        mgr.reload_from_subdomain_files_and_rebuild(args.master)
