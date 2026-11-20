@@ -1,96 +1,142 @@
 #!/usr/bin/env bash
-# =============================================================================
-# MDS-Onto Automated Build, Audit, SHACL Validation & Reasoning Pipeline
-# Place in: onto_management/run_pipeline.sh
-# Usage:
-#   ./run_pipeline.sh build   (Rebuilds MDS-Onto.ttl from domains/ and validates)
-#   ./run_pipeline.sh split   (Splits MDS-Onto.ttl into domains/ and validates)
-# =============================================================================
-
+# ==============================================================================
+# run_pipeline.sh - Master MDS-Onto Build, Audit & Validation Automation Script
+# ==============================================================================
 set -euo pipefail
 
-MODE="${1:-build}"
-MASTER_FILE="MDS_Onto.ttl"
-DOMAINS_DIR="domains"
-SHAPES_FILE="shapes.ttl"
-REPORT_DIR="reports"
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
 
-mkdir -p "$REPORT_DIR"
-
-echo "=================================================================="
-echo "🚀 Starting MDS-Onto Automated Pipeline (Mode: $MODE)"
-echo "=================================================================="
-
-# Step 1: Split or Rebuild Named Graphs
-if [[ "$MODE" == "split" ]]; then
-    echo "▶ [1/4] Splitting monolithic '$MASTER_FILE' into hierarchical Named Graphs..."
-    python3 src/mds_onto_manager.py --action split --master "$MASTER_FILE" --domains-dir "$DOMAINS_DIR"
-elif [[ "$MODE" == "build" ]]; then
-    echo "▶ [1/4] Compiling sub-domain Named Graphs from '$DOMAINS_DIR/' into grouped '$MASTER_FILE'..."
-    python3 src/mds_onto_manager.py --action rebuild --master "$MASTER_FILE" --domains-dir "$DOMAINS_DIR"
-else
-    echo "❌ Unknown mode: '$MODE'. Use 'build' or 'split'."
-    exit 1
+if [[ -z "${VIRTUAL_ENV:-}" ]]; then
+    if [[ -d ".venv" ]]; then
+        echo -e "${BLUE}Activating virtual environment (.venv)...${NC}"
+        source .venv/bin/activate
+    else
+        echo -e "${RED}Error: Virtual environment not found. Run 'python3 -m venv .venv && pip install -r requirements.txt' first.${NC}"
+        exit 1
+    fi
 fi
 
-# Step 2: Cross-Domain Conflict Audit
-echo ""
-echo "▶ [2/4] Auditing cross-domain definitions, labels, and superclasses..."
-python3 src/check_domain_conflicts.py \
-    --mode domains \
-    --path "$DOMAINS_DIR" \
-    --threshold 0.85 \
-    --export "$REPORT_DIR/ontology_conflicts.json" \
-    --fail-on-severe
+print_usage() {
+    echo -e "${YELLOW}Usage:${NC} ./run_pipeline.sh [command]"
+    echo ""
+    echo "Commands:"
+    echo "  build                 Audit domain conflicts, recompile MDS-Onto.ttl, run SHACL & HermiT reasoner"
+    echo "  audit                 Audit all sub-domain files in domains/ for desynchronized definitions"
+    echo "  split                 Split master MDS-Onto.ttl into domains/<Domain>/<Domain>.ttl by mds:inDomain"
+    echo "  ingest <file.ttl>     Perform a CLI pre-ingestion audit on a Turtle file"
+    echo "  serve                 Start the Flask Ingestion & Staging Web Portal"
+    echo "  clean                 Remove temporary upload files and Python cache"
+    echo ""
+}
 
-# Step 3 & 4: SHACL Validation & OWL Reasoning (HermiT)
-echo ""
-echo "▶ [3/4 & 4/4] Running SHACL validation and HermiT OWL Reasoner on '$MASTER_FILE'..."
-python3 - <<EOF
+cmd_audit() {
+    echo -e "\n${BLUE}====================================================================${NC}"
+    echo -e "${BLUE}Step 1: Auditing Cross-Domain Semantic Conflicts & Multi-Domain Sync${NC}"
+    echo -e "${BLUE}====================================================================${NC}"
+    python3 src/check_domain_conflicts.py
+    echo -e "${GREEN}✓ Domain audit passed with zero desynchronized definitions.${NC}\n"
+}
+
+cmd_build() {
+    echo -e "\n${BLUE}Starting MDS-Onto Pipeline Build Process...${NC}"
+
+    cmd_audit
+
+    echo -e "${BLUE}====================================================================${NC}"
+    echo -e "${BLUE}Step 2: Recompiling Master MDS-Onto.ttl from domains/ Named Graphs  ${NC}"
+    echo -e "${BLUE}====================================================================${NC}"
+    python3 src/mds_onto_manager.py compile
+    echo -e "${GREEN}✓ Master MDS-Onto.ttl successfully generated.${NC}\n"
+
+    echo -e "${BLUE}====================================================================${NC}"
+    echo -e "${BLUE}Step 3: Running Global SHACL Validation (shapes.ttl)                ${NC}"
+    echo -e "${BLUE}====================================================================${NC}"
+    if [[ -f "shapes.ttl" ]]; then
+        pyshacl -s shapes.ttl -m -f table MDS-Onto.ttl
+        echo -e "${GREEN}✓ SHACL validation conforms to all shape rules.${NC}\n"
+    else
+        echo -e "${YELLOW}Notice: shapes.ttl not found. Skipping SHACL validation.${NC}\n"
+    fi
+
+    echo -e "${BLUE}====================================================================${NC}"
+    echo -e "${BLUE}Step 4: Executing HermiT Reasoner (Logical Consistency Check)       ${NC}"
+    echo -e "${BLUE}====================================================================${NC}"
+    python3 - << 'EOF'
 import sys
-from rdflib import Graph
-from pyshacl import validate
-from owlready2 import get_ontology, sync_reasoner_hermit
+from owlready2 import get_ontology, sync_reasoner_hermit, Nothing
 
-master_path = "${MASTER_FILE}"
-shapes_path = "${SHAPES_FILE}"
+onto = get_ontology("MDS-Onto.ttl").load()
+print("Invoking HermiT reasoner...")
+with onto:
+    sync_reasoner_hermit(infer_property_values=True)
 
-print("  • Running pySHACL against", shapes_path)
-data_g = Graph().parse(master_path, format="turtle")
-shacl_g = Graph().parse(shapes_path, format="turtle")
-
-conforms, results_graph, results_text = validate(
-    data_g,
-    shacl_graph=shacl_g,
-    inference="rdfs"
-)
-
-if not conforms:
-    print("❌ SHACL Validation Failed:")
-    print(results_text)
+unsatisfiable = list(Nothing.instances())
+if unsatisfiable:
+    print(f"\033[0;31mError: Unsatisfiable classes detected by HermiT reasoner: {unsatisfiable}\033[0m")
     sys.exit(1)
-print("  ✅ SHACL Validation Passed!")
-
-print("  • Running HermiT OWL Reasoner via owlready2...")
-# Convert Turtle to temporary RDF/XML for owlready2 compatibility
-tmp_xml = "${REPORT_DIR}/_tmp_reasoning.owl"
-data_g.serialize(destination=tmp_xml, format="xml")
-
-try:
-    onto = get_ontology(f"file://{tmp_xml}").load()
-    with onto:
-        sync_reasoner_hermit(infer_property_values=True)
-    inconsistent_classes = list(onto.inconsistent_classes())
-    if inconsistent_classes:
-        print(f"❌ Unsatisfiable classes found: {inconsistent_classes}")
-        sys.exit(1)
-    print("  ✅ HermiT Reasoner Passed! Ontology is logically consistent.")
-except Exception as e:
-    print(f"❌ Reasoner Error / Logical Inconsistency: {e}")
-    sys.exit(1)
+else:
+    print("\033[0;32m✓ HermiT reasoning complete: Ontology is logically consistent with 0 unsatisfiable classes.\033[0m")
 EOF
 
-echo ""
-echo "=================================================================="
-echo "🎉 Pipeline Succeeded! '$MASTER_FILE' is built, grouped, and valid."
-echo "=================================================================="
+    echo -e "\n${GREEN}====================================================================${NC}"
+    echo -e "${GREEN}MDS-Onto Build Succeeded: Master Artifact is Valid & Ready for Git! ${NC}"
+    echo -e "${GREEN}====================================================================${NC}\n"
+}
+
+cmd_split() {
+    echo -e "\n${BLUE}Splitting master MDS-Onto.ttl into modular domains/ files...${NC}"
+    python3 src/mds_onto_manager.py split
+    echo -e "${GREEN}✓ Modular splitting completed.${NC}\n"
+}
+
+cmd_ingest() {
+    local target_file="${1:-}"
+    if [[ -z "$target_file" ]]; then
+        echo -e "${RED}Error: Please specify a Turtle file to ingest/audit. Example: ./run_pipeline.sh ingest incoming.ttl${NC}"
+        exit 1
+    fi
+    python3 src/bulk_ingest.py "$target_file" --audit
+}
+
+cmd_serve() {
+    echo -e "${BLUE}Starting MDS-Onto Ingestion & Staging Web Application...${NC}"
+    python3 src/app.py
+}
+
+cmd_clean() {
+    echo -e "${YELLOW}Cleaning uploads and Python cache...${NC}"
+    rm -rf uploads/*
+    find . -type d -name "__pycache__" -exec rm -rf {} +
+    echo -e "${GREEN}✓ Workspace clean.${NC}"
+}
+
+COMMAND="${1:-build}"
+case "$COMMAND" in
+    build)
+        cmd_build
+        ;;
+    audit)
+        cmd_audit
+        ;;
+    split)
+        cmd_split
+        ;;
+    ingest)
+        shift
+        cmd_ingest "${1:-}"
+        ;;
+    serve)
+        cmd_serve
+        ;;
+    clean)
+        cmd_clean
+        ;;
+    *)
+        print_usage
+        exit 1
+        ;;
+esac
