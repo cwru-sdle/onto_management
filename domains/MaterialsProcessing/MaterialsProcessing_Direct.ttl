@@ -52,6 +52,9 @@ mds:BallMilling a owl:Class ;
     rdfs:label "BallMilling"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty mds:hasProcessingParameter ;
+            owl:someValuesFrom mds:BallMaterial ],
+        [ a owl:Restriction ;
+            owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:MillingSpeed ],
         [ a owl:Restriction ;
             owl:onProperty mds:hasProcessingParameter ;
@@ -59,9 +62,6 @@ mds:BallMilling a owl:Class ;
         [ a owl:Restriction ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:BallSize ],
-        [ a owl:Restriction ;
-            owl:onProperty mds:hasProcessingParameter ;
-            owl:someValuesFrom mds:BallMaterial ],
         mds:MaterialsProcessing ;
     skos:altLabel "Ball Mill",
         "HEBM",
