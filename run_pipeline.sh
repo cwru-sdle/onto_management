@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# run_pipeline.sh - Master MDS-Onto Build, Audit & Validation Automation Script
+# run_pipeline.sh - Master MDS_Onto Build, Audit & Validation Automation Script
 # ==============================================================================
 set -euo pipefail
 
@@ -24,9 +24,9 @@ print_usage() {
     echo -e "${YELLOW}Usage:${NC} ./run_pipeline.sh [command]"
     echo ""
     echo "Commands:"
-    echo "  build                 Audit domain conflicts, recompile MDS-Onto.ttl, run SHACL & HermiT reasoner"
+    echo "  build                 Audit domain conflicts, recompile MDS_Onto.ttl, run SHACL & HermiT reasoner"
     echo "  audit                 Audit all sub-domain files in domains/ for desynchronized definitions"
-    echo "  split                 Split master MDS-Onto.ttl into domains/<Domain>/<Domain>.ttl by mds:inDomain"
+    echo "  split                 Split master MDS_Onto.ttl into domains/<Domain>/<Domain>.ttl by mds:inDomain"
     echo "  ingest <file.ttl>     Perform a CLI pre-ingestion audit on a Turtle file"
     echo "  serve                 Start the Flask Ingestion & Staging Web Portal"
     echo "  clean                 Remove temporary upload files and Python cache"
@@ -42,21 +42,21 @@ cmd_audit() {
 }
 
 cmd_build() {
-    echo -e "\n${BLUE}Starting MDS-Onto Pipeline Build Process...${NC}"
+    echo -e "\n${BLUE}Starting MDS_Onto Pipeline Build Process...${NC}"
 
     cmd_audit
 
     echo -e "${BLUE}====================================================================${NC}"
-    echo -e "${BLUE}Step 2: Recompiling Master MDS-Onto.ttl from domains/ Named Graphs  ${NC}"
+    echo -e "${BLUE}Step 2: Recompiling Master MDS_Onto.ttl from domains/ Named Graphs  ${NC}"
     echo -e "${BLUE}====================================================================${NC}"
     python3 src/mds_onto_manager.py compile
-    echo -e "${GREEN}✓ Master MDS-Onto.ttl successfully generated.${NC}\n"
+    echo -e "${GREEN}✓ Master MDS_Onto.ttl successfully generated.${NC}\n"
 
     echo -e "${BLUE}====================================================================${NC}"
     echo -e "${BLUE}Step 3: Running Global SHACL Validation (shapes.ttl)                ${NC}"
     echo -e "${BLUE}====================================================================${NC}"
     if [[ -f "shapes.ttl" ]]; then
-        pyshacl -s shapes.ttl -m -f table MDS-Onto.ttl
+        pyshacl -s shapes.ttl -m -f table MDS_Onto.ttl
         echo -e "${GREEN}✓ SHACL validation conforms to all shape rules.${NC}\n"
     else
         echo -e "${YELLOW}Notice: shapes.ttl not found. Skipping SHACL validation.${NC}\n"
@@ -69,7 +69,7 @@ cmd_build() {
 import sys
 from owlready2 import get_ontology, sync_reasoner_hermit, Nothing
 
-onto = get_ontology("MDS-Onto.ttl").load()
+onto = get_ontology("MDS_Onto.ttl").load()
 print("Invoking HermiT reasoner...")
 with onto:
     sync_reasoner_hermit(infer_property_values=True)
@@ -83,12 +83,12 @@ else:
 EOF
 
     echo -e "\n${GREEN}====================================================================${NC}"
-    echo -e "${GREEN}MDS-Onto Build Succeeded: Master Artifact is Valid & Ready for Git! ${NC}"
+    echo -e "${GREEN}MDS_Onto Build Succeeded: Master Artifact is Valid & Ready for Git! ${NC}"
     echo -e "${GREEN}====================================================================${NC}\n"
 }
 
 cmd_split() {
-    echo -e "\n${BLUE}Splitting master MDS-Onto.ttl into modular domains/ files...${NC}"
+    echo -e "\n${BLUE}Splitting master MDS_Onto.ttl into modular domains/ files...${NC}"
     python3 src/mds_onto_manager.py split
     echo -e "${GREEN}✓ Modular splitting completed.${NC}\n"
 }
@@ -103,7 +103,7 @@ cmd_ingest() {
 }
 
 cmd_serve() {
-    echo -e "${BLUE}Starting MDS-Onto Ingestion & Staging Web Application...${NC}"
+    echo -e "${BLUE}Starting MDS_Onto Ingestion & Staging Web Application...${NC}"
     python3 src/app.py
 }
 

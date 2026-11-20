@@ -10,7 +10,7 @@ import re
 import argparse
 from pathlib import Path
 from difflib import SequenceMatcher
-from typing import Any, Optional
+from typing import Any
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef, Literal
 from rdflib.namespace import SKOS
 
@@ -28,6 +28,7 @@ CORE_NAMESPACES = {
     "dcmi": "http://purl.org/dc/terms/",
     "dcterms": "http://purl.org/dc/terms/",
     "envo": "http://purl.obolibrary.org/obo/envo/releases/2026-06-26/envo.owl",
+    "geo": "http://www.w3.org/2003/01/geo/wgs84_pos#",
     "foaf": "http://xmlns.com/foaf/0.1/",
     "geosparql": "http://www.opengis.net/ont/geosparql#",
     "goo": "https://ucf-henat.github.io/GeoOutageOnto/#",

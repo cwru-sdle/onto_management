@@ -53,8 +53,8 @@ HTML_TEMPLATE = """
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h2 class="fw-bold mb-0">MDS-Onto Pipeline Manager</h2>
-            <p class="text-muted">Single Term Ingestion & Multi-Domain Bulk Turtle Ingestion</p>
+            <h2 class="fw-bold mb-0">MDS-Onto Manager</h2>
+            <p class="text-muted">Single Term Submission & Multi-Domain Bulk Ingestion</p>
         </div>
         <span class="badge bg-primary px-3 py-2 fs-6">Status: Operational</span>
     </div>
@@ -72,10 +72,10 @@ HTML_TEMPLATE = """
 
     <ul class="nav nav-pills mb-4" id="pills-tab" role="tablist">
         <li class="nav-item" role="presentation">
-            <button class="nav-link {% if not report %}active{% endif %}" id="pills-single-tab" data-bs-toggle="pill" data-bs-target="#pills-single" type="button">Single Term Ingestion</button>
+            <button class="nav-link {% if not report %}active{% endif %}" id="pills-single-tab" data-bs-toggle="pill" data-bs-target="#pills-single" type="button">Single Term Submission</button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link {% if report %}active{% endif %}" id="pills-bulk-tab" data-bs-toggle="pill" data-bs-target="#pills-bulk" type="button">Bulk .ttl Upload & Diff Engine</button>
+            <button class="nav-link {% if report %}active{% endif %}" id="pills-bulk-tab" data-bs-toggle="pill" data-bs-target="#pills-bulk" type="button">Bulk Turtle Submission</button>
         </li>
     </ul>
 
@@ -84,7 +84,7 @@ HTML_TEMPLATE = """
         <div class="tab-pane fade {% if not report %}show active{% endif %}" id="pills-single" role="tabpanel">
             <div class="card p-4">
                 <h4 class="card-title mb-3">Submit Individual Term</h4>
-                <form action="/submit-single" method="POST">
+                <form action="submit-single" method="POST">
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Term Identifier (PascalCase)</label>
@@ -118,9 +118,9 @@ HTML_TEMPLATE = """
         <!-- BULK UPLOAD & DIFF ENGINE -->
         <div class="tab-pane fade {% if report %}show active{% endif %}" id="pills-bulk" role="tabpanel">
             <div class="card p-4 mb-4">
-                <h4 class="card-title mb-3">Bulk .ttl Staging & Audit</h4>
+                <h4 class="card-title mb-3">Bulk Turtle Staging & Audit</h4>
                 <p class="text-muted small">Upload a <code>.ttl</code> file. Checks for existing terms across <strong>all</strong> domain files. If a term specifies multiple <code>mds:inDomain</code> predicates, all corresponding <code>.ttl</code> files will be updated.</p>
-                <form action="/upload-bulk" method="POST" enctype="multipart/form-data">
+                <form action="upload-bulk" method="POST" enctype="multipart/form-data">
                     <div class="row g-3 align-items-end">
                         <div class="col-md-9">
                             <label class="form-label fw-bold">Select Turtle (.ttl) File</label>
@@ -137,7 +137,7 @@ HTML_TEMPLATE = """
             <div class="card p-4 border-primary">
                 <h4 class="card-title text-primary mb-3">Staging Report: <code>{{ uploaded_filename }}</code></h4>
 
-                <form action="/commit-bulk" method="POST">
+                <form action="commit-bulk" method="POST">
                     <input type="hidden" name="file_path" value="{{ staged_file_path }}">
 
                     <!-- Summary KPI Cards -->
@@ -230,7 +230,7 @@ HTML_TEMPLATE = """
 
                     <!-- Commit Actions -->
                     <div class="d-flex justify-content-end gap-2">
-                        <a href="/" class="btn btn-outline-secondary">Discard Staging</a>
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Discard Staging</a>
                         <button type="submit" class="btn btn-success px-4">Apply Commits & Rebuild Master</button>
                     </div>
                 </form>
@@ -282,7 +282,7 @@ def submit_single():
         conforms, _, results_text = pyshacl.validate(temp_g, shacl_graph=str(SHAPES_FILE), inference="rdfs")
         if not conforms:
             flash(f"SHACL Validation Failed:\n{results_text}", "danger")
-            return redirect(url_for("index"))
+            return redirect(".")
 
     # Write to all target domain files
     for domain_name, target_file, exists in targets:

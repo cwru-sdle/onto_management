@@ -5,7 +5,7 @@ from pathlib import Path
 from rdflib import Dataset, Graph, Namespace, URIRef, BNode, RDF, RDFS, OWL
 
 # Standard and project namespaces
-# 1. Authoritative MDS-Onto namespaces only (no rdflib built-in clutter)
+# 1. Authoritative MDS_Onto namespaces only (no rdflib built-in clutter)
 CORE_NAMESPACES = {
     "afe": "http://purl.allotrope.org/ontologies/equipment#",
     "afm": "http://purl.allotrope.org/ontologies/material#",
@@ -18,7 +18,8 @@ CORE_NAMESPACES = {
     "dcterms": "http://purl.org/dc/terms/",
     "envo": "http://purl.obolibrary.org/obo/envo/releases/2026-06-26/envo.owl",
     "foaf": "http://xmlns.com/foaf/0.1/",
-    "geosparql": "http://www.opengis.net/ont/geosparql#",
+    "geo": "http://www.w3.org/2003/01/geo/wgs84_pos#",
+    "geosparql": "http://www.opengis.net/ont/geosparql#", #geosparql: <http://www.opengis.net/ont/geosparql#>
     "goo": "https://ucf-henat.github.io/GeoOutageOnto/#",
     "lpbfo": "https://www.emi.fraunhofer.de/ontologies/LPBFO#",
     "mds": "https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#",
@@ -114,7 +115,7 @@ class MDSOntologyManager:
         )
 
     def split_into_named_graphs(self):
-        """Parses MDS-Onto.ttl and exports hierarchical domain files."""
+        """Parses MDS_Onto.ttl and exports hierarchical domain files."""
         master_graph = Graph()
         master_graph.parse(self.master_ttl_path, format="turtle")
 
@@ -206,10 +207,10 @@ class MDSOntologyManager:
         """
         Dynamically generates the @prefix header block containing ONLY
         namespaces that are actually referenced in the ontology body or are
-        part of the core MDS-Onto schema. Suppresses all rdflib built-in junk.
+        part of the core MDS_Onto schema. Suppresses all rdflib built-in junk.
         """
-        # Always include the core W3C and MDS-Onto prefixes
-        mandatory_prefixes = {"mds", "mdsdom", "owl", "rdf", "rdfs", "xsd", "skos"}
+        # Always include the core W3C and MDS_Onto prefixes
+        mandatory_prefixes = {"mds", "mdsdom", "owl", "rdf", "rdfs", "xsd", "skos", "geosparql", "goo", "unit", "qudt", "obo"}
         prefix_lines = []
 
         for prefix, ns in sorted(self.namespaces.items()):
@@ -221,6 +222,10 @@ class MDSOntologyManager:
             is_mandatory = prefix in mandatory_prefixes
             is_used = bool(re.search(r'(?<![/\w])' + re.escape(prefix) + r':', body_text))
 
+            # 3. Skip known rdflib default clutter ONLY if it is NOT used in the body
+            if prefix in RDFLIB_DEFAULT_IGNORE and not is_used:
+                continue
+
             if is_mandatory or is_used:
                 prefix_lines.append(f"@prefix {prefix}: <{ns}> .")
 
@@ -228,7 +233,7 @@ class MDSOntologyManager:
 
     def build_grouped_master_turtle(self, output_master_path: str):
         """
-        Reconstructs MDS-Onto.ttl with terms strictly grouped by sub-domain
+        Reconstructs MDS_Onto.ttl with terms strictly grouped by sub-domain
         and only the relevant prefixes declared at the top.
         """
         body_sections = []
@@ -381,13 +386,13 @@ if __name__ == "__main__":
     import argparse
     import sys
 
-    parser = argparse.ArgumentParser(description="MDS-Onto named graph split and rebuild utility.")
+    parser = argparse.ArgumentParser(description="MDS_Onto named graph split and rebuild utility.")
     # Supports both positional (sys.argv[1]) and flagged (--action) commands
     parser.add_argument("command", nargs="?", choices=["split", "rebuild", "compile"], default=None,
                         help="Action to perform: 'split', 'rebuild', or 'compile'")
     parser.add_argument("--action", choices=["split", "rebuild", "compile"], default=None,
                         help="Flagged action to perform.")
-    parser.add_argument("--master", default="MDS-Onto.ttl",
+    parser.add_argument("--master", default="MDS_Onto.ttl",
                         help="Path to the master compiled ontology file.")
     parser.add_argument("--domains-dir", default="domains",
                         help="Path to the sub-domain directory.")
@@ -395,3 +400,7 @@ if __name__ == "__main__":
 
     action = args.command or args.action or "rebuild"
     mgr = MDSOntologyManager(master_ttl_path=args.master, output_dir=args.domains_dir)
+    if action == "split":
+        mgr.split_into_named_graphs()
+    elif action in ["rebuild", "compile"]:
+        mgr.reload_from_subdomain_files_and_rebuild(args.master)

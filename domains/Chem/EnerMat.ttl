@@ -1134,6 +1134,13 @@ mds:GasVolume a owl:Class ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
 
+mds:GibbsFreeEnergy a owl:Class ;
+    rdfs:label "GibbsFreeEnergy"@en ;
+    rdfs:subClassOf mds:ThermodynamicProperty ;
+    skos:definition "Gibbs free energy (G) is a thermodynamic potential that measures the maximum reversible non-expansion work a closed system can perform at constant temperature and pressure. It predicts whether a chemical or physical process occurs spontaneously."@en ;
+    mds:inDomain mdsdom:Characterization,
+        mdsdom:EnerMat .
+
 mds:Grit a owl:Class ;
     rdfs:label "Grit"@en ;
     rdfs:subClassOf cco:ont00000908 ;
@@ -2779,12 +2786,6 @@ mds:ImpactSensitivity a owl:Class ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
 
-mds:ThermodynamicProperty a owl:Class ;
-    rdfs:label "ThermodynamicProperty" ;
-    skos:definition "Characteristic features of a system, capable of specifying the system's state. (Wikipedia)" ;
-    mds:hasStudyStage "Sample" ;
-    mds:inDomain mdsdom:EnerMat .
-
 mds:Sensitivity a owl:Class ;
     rdfs:label "Sensitivity" ;
     rdfs:subClassOf obo:BFO_0000019 ;
@@ -2798,6 +2799,12 @@ mds:Sensitivity a owl:Class ;
         "Sample" ;
     mds:inDomain mdsdom:EnerMat,
         mdsdom:General .
+
+mds:ThermodynamicProperty a owl:Class ;
+    rdfs:label "ThermodynamicProperty" ;
+    skos:definition "Characteristic features of a system, capable of specifying the system's state. (Wikipedia)" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:EnerMat .
 
 mds:HeatOfFormation a owl:Class ;
     rdfs:label "HeatOfFormation" ;
