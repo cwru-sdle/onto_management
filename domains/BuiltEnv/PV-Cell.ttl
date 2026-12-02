@@ -42,7 +42,7 @@ mds:BackSideEncapsulant a owl:Class ;
 mds:BackSideEncapsulantModel a owl:Class ;
     rdfs:label "BackSideEncapsulantModel" ;
     rdfs:subClassOf mds:ModelID ;
-    skos:altLabel "Back Side EncapsulantModel" ;
+    skos:altLabel "BackSideEncapsulantModel" ;
     skos:definition "Back side encapsulant identifier given by the supplier based on the encapsulant optical absorption property." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Cell .
@@ -85,7 +85,7 @@ mds:BacksheetOuterLayer a owl:Class ;
 mds:BacksheetProductModel a owl:Class ;
     rdfs:label "BacksheetProductModel" ;
     rdfs:subClassOf mds:ModelName ;
-    skos:altLabel "Backsheet Product Model" ;
+    skos:altLabel "BacksheetProductModel" ;
     skos:definition "Type of the module's backsheet used for the PV module, e.g., TPT, Tedlar." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Cell .
@@ -103,8 +103,8 @@ mds:BifacialConfiguration a owl:Class ;
 mds:CarrierLifetime a owl:Class ;
     rdfs:label "MinorityCarrierLifetime"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Charge Carrier Lifetime"@en,
-        "Minority Charge Carrier Lifetime"@en ;
+    skos:altLabel "ChargeCarrierLifetime"@en,
+        "MinorityChargeCarrierLifetime"@en ;
     skos:definition "A temporal electronic quality that characterizes the average duration for which a minority charge carrier exists in a semiconductor before recombination."@en ;
     mds:hasStudyStage "Analysis",
         "Result",
@@ -125,8 +125,17 @@ mds:CellArea a owl:Class ;
 mds:CellBatchNumber a owl:Class ;
     rdfs:label "CellBatchNumber" ;
     rdfs:subClassOf mds:BatchNumber ;
-    skos:altLabel "Cell Batch Number" ;
+    skos:altLabel "CellBatchNumber" ;
     skos:definition "Batch number identifier of the cell." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:PV-Cell .
+
+mds:CellCutType a owl:Class ;
+    rdfs:label "CellCutType" ;
+    rdfs:subClassOf mds:CellProperty ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition " " ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Cell .
 
@@ -150,7 +159,7 @@ mds:CellID a owl:Class ;
 mds:CellNumber a owl:Class ;
     rdfs:label "CellNumber" ;
     rdfs:subClassOf mds:Number ;
-    skos:altLabel "Cell Number Total" ;
+    skos:altLabel "CellNumberTotal" ;
     skos:definition "Total number of solar cells in the module." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Cell .
@@ -158,7 +167,7 @@ mds:CellNumber a owl:Class ;
 mds:CellNumberPerString a owl:Class ;
     rdfs:label "CellNumberPerString" ;
     rdfs:subClassOf mds:Number ;
-    skos:altLabel "Cell Number Per String" ;
+    skos:altLabel "CellNumberPerString" ;
     skos:definition "The number of photovoltaic cells in series together per individual string. E.g., 60, 72, etc." ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PV-Cell .
@@ -166,7 +175,7 @@ mds:CellNumberPerString a owl:Class ;
 mds:CellNumberX a owl:Class ;
     rdfs:label "CellNumberX" ;
     rdfs:subClassOf mds:Number ;
-    skos:altLabel "Cell Number X" ;
+    skos:altLabel "CellNumberX" ;
     skos:definition "Number of cells along the width of the module; number of cells in the shortest direction (i.e. 6, 8, 10)." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Cell .
@@ -174,16 +183,17 @@ mds:CellNumberX a owl:Class ;
 mds:CellNumberY a owl:Class ;
     rdfs:label "CellNumberY" ;
     rdfs:subClassOf mds:Number ;
-    skos:altLabel "Cell Number Y" ;
+    skos:altLabel "CellNumberY" ;
     skos:definition "Number of cells along the length of the module; Number of cells in the longest direction (i.e. 10, 12, 20)." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Cell .
 
-mds:CellProperty a owl:Class ;
-    rdfs:label "CellProperty" ;
-    rdfs:subClassOf cco:ont00000127 ;
+mds:CellTechnologyType a owl:Class ;
+    rdfs:label "CellTechnologyType" ;
+    rdfs:subClassOf mds:CellProperty ;
     skos:altLabel " " ;
-    skos:definition "A property of a PV cell" ;
+    skos:broader mds:Sample ;
+    skos:definition "Cell technology (PERC, TOPCon, Al-BSF, CdTe, CIGS, etc)" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Cell .
 
@@ -228,7 +238,7 @@ mds:ElectricPower a owl:Class ;
     rdfs:label "ElectricPower"@en ;
     rdfs:subClassOf mds:ElectricalCharacterization ;
     skos:altLabel "Current-Voltage",
-        "Electrical Power",
+        "ElectricalPower",
         "IV" ;
     skos:definition "A characterization method for solar cells that measures the rate at which electrical energy is transferred by an electric circuit, which is directly proportional to the potential difference across a circuit (V) and the current flowing through it (I)." ;
     mds:hasStudyStage "Characterization",
@@ -295,8 +305,7 @@ mds:Frame a owl:Class ;
     rdfs:label "Frame" ;
     rdfs:subClassOf cco:ont00000995 ;
     skos:altLabel "Frame" ;
-    skos:definition "In a PV module, it protects the module against the elements, enhance its durability, and facilitate its transportation and installation.",
-        "Used to fix, seal and hold a sample's components." ;
+    skos:definition "Used to fix, seal and hold a sample's components." ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:PV-Cell ;
     cco:ont00001754 "https://www.ul.com/services/photovoltaic-module-frame-testing-and-certification#:~:text=Frames%20are%20an%20important%20feature,service%20life%20of%20PV%20modules." .
@@ -335,18 +344,6 @@ mds:Glass a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001,
         mds:Material ;
     owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
-                        owl:allValuesFrom mds:AmorphousPhase ;
-                        owl:onProperty mds:hasPhase ] ) ],
-        [ a owl:Class ;
-            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
-                        owl:allValuesFrom mds:AmorphousPhase ;
-                        owl:onProperty mds:hasPhase ] ) ],
-        [ a owl:Class ;
-            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
-                        owl:allValuesFrom mds:AmorphousPhase ;
-                        owl:onProperty mds:hasPhase ] ) ],
-        [ a owl:Class ;
             owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
                         owl:allValuesFrom mds:AmorphousPhase ;
                         owl:onProperty mds:hasPhase ] ) ] ;
@@ -420,7 +417,7 @@ mds:JunctionBoxLocations a owl:Class ;
 mds:JunctionBoxModel a owl:Class ;
     rdfs:label "JunctionBoxModel" ;
     rdfs:subClassOf mds:ModelName ;
-    skos:altLabel "Junction Box Model" ;
+    skos:altLabel "JunctionBoxModel" ;
     skos:definition "Model identifier for the junction box." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Cell .
@@ -502,7 +499,7 @@ mds:ModuleModel a owl:Class ;
 mds:ModuleParallelStringsNumber a owl:Class ;
     rdfs:label "ModuleParallelStringsNumber" ;
     rdfs:subClassOf mds:Number ;
-    skos:altLabel "Parallel Strings Number" ;
+    skos:altLabel "ParallelStringsNumber" ;
     skos:definition "Number of series connections present in the module. 1 if all cells in series, 2 or more otherwise." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Cell .
@@ -510,7 +507,7 @@ mds:ModuleParallelStringsNumber a owl:Class ;
 mds:ModuleProperty a owl:Class ;
     rdfs:label "ModuleProperty" ;
     rdfs:subClassOf cco:ont00000127 ;
-    skos:altLabel "Photovoltaic Module Property" ;
+    skos:altLabel "PhotovoltaicModuleProperty" ;
     skos:definition "A property of a PV module." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Cell .
@@ -606,34 +603,16 @@ mds:OpenCircuitVoltage a owl:Class ;
     rdfs:subClassOf mds:AnalyticalResult,
         mds:ElectricalCharacterization,
         mds:Voltage ;
-    skos:altLabel " Voc",
-        "Suns-Voc",
+    skos:altLabel "Suns-Voc",
+        "Voc",
         "VoltageOpenCircuit",
         "voc" ;
-    skos:definition "A characterization method for solar cells that measures the open-circuit voltage (Voc) as a function of incident light intensity, expressed in suns.",
-        "A characterization method for solar cells that measures the open-circuit voltage (Voc) as a function of incident light intensity, expressed in suns. The open circuit voltage measured by a current voltage process. Voltage potential across the postive and negative terminal under irradiation when zero current flows in or out of the terminals.",
-        "The open circuit voltage measured by a current voltage process.",
-        "Voltage potential across the postive and negative terminal under irradiation when zero current flows in or out of the terminals." ;
+    skos:definition "Voltage potential across the postive and negative terminal under irradiation when zero current flows in or out of the terminals." ;
     mds:hasStudyStage "Characterization",
         "Result",
         "Sample",
         "Synthesis" ;
     mds:inDomain mdsdom:Electrical,
-        mdsdom:PV-Cell,
-        mdsdom:PV-Module .
-
-mds:OpticalAbsorption a owl:Class ;
-    rdfs:label "OpticalAbsorption"@en ;
-    rdfs:subClassOf cco:OpticalProperty ;
-    skos:altLabel "Light Absorption"@en,
-        "Radiant Energy Absorption"@en ;
-    skos:definition "An optical quality that characterizes the extent to which a material absorbs incident electromagnetic radiation."@en ;
-    mds:hasStudyStage "Analysis",
-        "Formulation",
-        "Result",
-        "Sample" ;
-    mds:inDomain mdsdom:Formulation,
-        mdsdom:General,
         mdsdom:PV-Cell,
         mdsdom:PV-Module .
 
@@ -665,9 +644,9 @@ mds:PassivatedEmitterRearCell a owl:Class ;
 mds:PhotovoltaicModuleID a owl:Class ;
     rdfs:label "PhotovoltaicModuleID" ;
     rdfs:subClassOf mds:SampleID ;
-    skos:altLabel "Module ID",
-        "PV Module ID",
-        "Photovoltaic Module ID" ;
+    skos:altLabel "ModuleID",
+        "PVModuleID",
+        "PhotovoltaicModuleID" ;
     skos:definition "Unique identifier given to solar panel." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:Accelerated,
@@ -730,8 +709,8 @@ mds:RefractiveIndex a owl:Class ;
 mds:SheetResistance a owl:Class ;
     rdfs:label "SheetResistance"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Electrical Sheet Resistance"@en,
-        "Resistance Per Square"@en ;
+    skos:altLabel "ElectricalSheetResistance"@en,
+        "ResistancePerSquare"@en ;
     skos:definition "An electrical quality that characterizes the resistance of a thin sheet or film independently of the lateral dimensions of the measured square."@en ;
     mds:hasStudyStage "Analysis",
         "Result",
@@ -774,7 +753,7 @@ mds:WaferBatchNumber a owl:Class ;
 mds:WaferCrystallinity a owl:Class ;
     rdfs:label "WaferCrystallinity" ;
     rdfs:subClassOf mds:Wafer ;
-    skos:altLabel "Cell Type" ;
+    skos:altLabel "CellType" ;
     skos:definition "Distinguishes whether the silicon wafer was manufactured as a single crystal, multiple crystals, or no crystal (amorphous); if not silicon, another value is used such as THIN FILM." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Cell .
@@ -827,8 +806,8 @@ mds:undergoesScreenPrintingProcess a owl:ObjectProperty ;
 mds:CellFiringProcess a owl:Class ;
     rdfs:label "CellFiringProcess"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Contact Firing Process"@en,
-        "Photovoltaic Cell Firing"@en ;
+    skos:altLabel "ContactFiringProcess"@en,
+        "PhotovoltaicCellFiring"@en ;
     skos:definition "A thermal materials-processing operation in which a photovoltaic cell is heated to form, cure, or electrically connect printed metallization contacts."@en ;
     mds:hasStudyStage "MaterialsProcessing",
         "Synthesis" ;
@@ -845,8 +824,8 @@ mds:CellTechnology a owl:Class ;
 mds:CellTexturingProcess a owl:Class ;
     rdfs:label "CellTexturingProcess"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Photovoltaic Cell Texturing"@en,
-        "Wafer Texturing Process"@en ;
+    skos:altLabel "PhotovoltaicCellTexturing"@en,
+        "WaferTexturingProcess"@en ;
     skos:definition "A materials-processing operation that modifies the surface morphology of a photovoltaic cell or wafer to reduce optical reflection and improve light trapping."@en ;
     mds:hasStudyStage "MaterialsProcessing",
         "Synthesis" ;
@@ -875,8 +854,8 @@ mds:JunctionBox a owl:Class ;
 mds:LaserOpeningProcess a owl:Class ;
     rdfs:label "LaserOpeningProcess"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Laser Ablation Opening Process"@en,
-        "Laser Contact Opening"@en ;
+    skos:altLabel "LaserAblationOpeningProcess"@en,
+        "LaserContactOpening"@en ;
     skos:definition "A materials-processing operation in which laser energy selectively removes or modifies a surface layer to create an opening in a photovoltaic cell."@en ;
     mds:hasStudyStage "MaterialsProcessing",
         "Synthesis" ;
@@ -885,8 +864,8 @@ mds:LaserOpeningProcess a owl:Class ;
 mds:ScreenPrintingProcess a owl:Class ;
     rdfs:label "ScreenPrintingProcess"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Photovoltaic Screen Printing"@en,
-        "Screen Printing"@en ;
+    skos:altLabel "PhotovoltaicScreenPrinting"@en,
+        "ScreenPrinting"@en ;
     skos:definition "A materials-processing operation in which a patterned screen is used to deposit a paste, ink, or other printable material onto a photovoltaic cell or related component."@en ;
     mds:hasStudyStage "MaterialsProcessing",
         "Synthesis" ;
@@ -935,6 +914,14 @@ mds:CellConfiguration a owl:Class ;
         "Synthesis" ;
     mds:inDomain mdsdom:PV-Cell,
         mdsdom:PV-Module .
+
+mds:CellProperty a owl:Class ;
+    rdfs:label "CellProperty" ;
+    rdfs:subClassOf cco:ont00000127 ;
+    skos:altLabel " " ;
+    skos:definition "A property of a PV cell" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:PV-Cell .
 
 mds:ElectricalCharacterization a owl:Class ;
     rdfs:label "ElectricalCharacterization"@en ;
@@ -1002,9 +989,9 @@ mds:PhotovoltaicModule a owl:Class ;
     rdfs:label "PhotovoltaicModule" ;
     rdfs:subClassOf mds:Sample ;
     skos:altLabel "Module",
-        "PV Module",
-        "Photovoltaic Module",
-        "Solar Panel",
+        "PVModule",
+        "PhotovoltaicModule",
+        "SolarPanel",
         "module" ;
     skos:definition "A photovoltaic module is a collection of solar cell circuits sealed in an environmentally protective laminate. Packaging of modules typically includes layering cells between materials such as glass for the front and back, a top and rear encapsulation layer, cells and interconnects, passivation layers and optical coatings, all enclosed in a metal frame. Performance of PV modules are generally rated according to their electrical outputs under standard test conditions. Modules are used in the field together as arrays that make up a power generation site. " ;
     mds:hasStudyStage "Sample" ;

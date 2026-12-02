@@ -99,7 +99,7 @@ mds:NumberofScan a owl:Class ;
     rdfs:label "NumberofScan" ;
     rdfs:subClassOf mds:AnalyticalResult,
         mds:Recipe ;
-    skos:altLabel "Number of Scans" ;
+    skos:altLabel "NumberOfScans" ;
     skos:definition "Number of scans for each run" ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:FTIR,
@@ -116,7 +116,7 @@ mds:PlateShaking a owl:Class ;
 mds:ReadingMode a owl:Class ;
     rdfs:label "ReadingMode" ;
     rdfs:subClassOf cco:ont00000965 ;
-    skos:altLabel "Reading Mode" ;
+    skos:altLabel "ReadingMode" ;
     skos:definition "The specific method or setting used by the spectrometer to acquire spectral data from the sample." ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:FTIR,
@@ -141,12 +141,10 @@ mds:ScanSpeed a owl:Class ;
         mds:ProcessingParameter ;
     skos:altLabel "",
         " ",
-        "Beam Velocity",
-        "Travel Speed" ;
+        "BeamVelocity",
+        "TravelSpeed" ;
     skos:broader mds:Recipe ;
-    skos:definition "The speed range in which the probe moves across a sample",
-        "An imaging parameter describing the rate at which the electron beam scans across a sample surface during image acquisition."@en,
-        "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
+    skos:definition "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
     mds:hasStudyStage "Process",
         "Recipe",
         "Tool" ;
@@ -177,8 +175,7 @@ mds:SpectralRange a owl:Class ;
     rdfs:subClassOf mds:Recipe,
         cco:ont00000965 ;
     skos:altLabel " " ;
-    skos:definition "Spectral Range",
-        "The range of wavelengths the instrument measured" ;
+    skos:definition "The range of wavelengths the instrument measured" ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:FTIR,
         mdsdom:UV-Vis .
@@ -214,8 +211,8 @@ mds:UvVisAgilent a owl:Class ;
 mds:UvVisInstrument a owl:Class ;
     rdfs:label "UvVisInstrument" ;
     rdfs:subClassOf mds:Instrument ;
-    skos:altLabel "Ultraviolet Visible Instrument",
-        "Uv-Vis Instrument" ;
+    skos:altLabel "UltravioletVisibleInstrument",
+        "Uv-VisInstrument" ;
     skos:definition "An instrument that measures the absorbance and transmittance of ultraviolet and visible light through a material" ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:UV-Vis .
@@ -232,8 +229,8 @@ mds:UvVisSpectroscopy a owl:Class ;
     rdfs:label "UvVisSpectroscopy" ;
     rdfs:subClassOf mds:ActOfCharacterizing ;
     skos:altLabel "Uv-Vis",
-        "Uv-Vis Spectroscopy",
-        "UvVis Spectroscopy" ;
+        "Uv-VisSpectroscopy",
+        "UvVisSpectroscopy" ;
     skos:definition "The act of characterizing absorbance and transmittance of ultraviolet and visible light through a material" ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:UV-Vis .
@@ -302,9 +299,7 @@ mds:Detector a owl:Class ;
     rdfs:subClassOf cco:ont00000581,
         cco:ont00000995 ;
     skos:altLabel " " ;
-    skos:definition "A sensitive component that converts electromagnetic radiation from the sample into an electrical signal for spectral analysis.",
-        "Physical Entity  designed to sense, measure, or record a physical property or signal, often as a component of a larger Instrument.",
-        "Sofwtare used in the instrument" ;
+    skos:definition "Physical Entity  designed to sense, measure, or record a physical property or signal, often as a component of a larger Instrument." ;
     skos:exactMatch mds:Detector ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:FTIR,
@@ -323,7 +318,7 @@ mds:Measurement a owl:Class ;
 mds:SpectralResolution a owl:Class ;
     rdfs:label "SpectralResolution" ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Instrument Sensitivity" ;
+    skos:altLabel "InstrumentSensitivity" ;
     skos:definition "The ability for a measuring instrument to differentiate different wavelengths or measurements of spectra" ;
     skos:exactMatch mds:SpectralResolution ;
     mds:hasStudyStage " General" ;
@@ -341,10 +336,7 @@ mds:WavelengthRange a owl:Class ;
         "SpectralRange",
         "WavebandRange" ;
     skos:broader mds:Recipe ;
-    skos:definition "The span of electromagnetic wavelengths that the instrument can measure.",
-        "The span of infrared wavelengths that the instrument can measure.",
-        "The spectral range captured by the band,",
-        "The wavelength range the particular beamline can cover." ;
+    skos:definition "The span of electromagnetic wavelengths that the instrument can measure." ;
     skos:exactMatch mds:WavelengthRange ;
     mds:hasStudyStage " General",
         "Recipe" ;
@@ -352,29 +344,6 @@ mds:WavelengthRange a owl:Class ;
         mdsdom:Pyrometry,
         mdsdom:Raster,
         mdsdom:UV-Vis .
-
-cco:ont00000313 a owl:Class ;
-    rdfs:label "Wavelength"@en ;
-    qudt:applicableUnit unit:NanoM ;
-    rdfs:comment "Assuming a non-dispersive media, the Wavelength will be the inverse of the Frequency."@en ;
-    rdfs:subClassOf mds:ProcessingParameter,
-        cco:ont00000752 ;
-    skos:altLabel "Laser Wavelength",
-        "Radiation Wavelength" ;
-    skos:definition "A Wave Process Profile that is the distance the Wave Process traverses during one Wave Cycle. The wavelength of electromagnetic radiation (laser, UV, or other light source) used in a processing operation."@en ;
-    skos:exactMatch cco:ont00000313 ;
-    mds:hasStudyStage " General",
-        "Process",
-        "Recipe" ;
-    mds:inDomain mdsdom:FTIR,
-        mdsdom:MaterialsProcessing,
-        mdsdom:PlaceHolder,
-        mdsdom:Profilometry,
-        mdsdom:UV-Vis,
-        mdsdom:XRD ;
-    mds:unit qudt:ANGSTROM ;
-    mds:value xsd:float ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
 
 mds:Accessory a owl:Class ;
     rdfs:label "Accessory" ;

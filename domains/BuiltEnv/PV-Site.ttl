@@ -26,7 +26,7 @@ mds:AmbientTemperature a owl:Class ;
     rdfs:subClassOf cco:ont00000441 ;
     skos:altLabel "AMBTMP",
         "AmbTemp",
-        "Room Temperature"@en ;
+        "RoomTemperature"@en ;
     skos:definition "Ambient temperature is the temperature of a room within which a process is occuring [BOF]. Processes at ambient temperature is incredibly vague as it may not record the exact temperature of the room. " ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:PV-Site .
@@ -50,7 +50,7 @@ mds:ArrayIrradiancePlane a owl:Class ;
 mds:Battery a owl:Class ;
     rdfs:label "Battery"@en ;
     rdfs:subClassOf mds:SystemComponent ;
-    skos:altLabel "Battery Bank"@en ;
+    skos:altLabel "BatteryBank"@en ;
     skos:definition "An electrochemical energy storage component (a single battery or a bank of series/parallel-connected batteries) that stores PV energy and supplies standby loads during outages (e.g., a 48 V bank of sixteen Sun-Xtender PVX-3050T 6 V AGM batteries)."@en ;
     skos:relatedMatch cco:ont00001049 ;
     mds:hasStudyStage "Sample" ;
@@ -91,8 +91,8 @@ mds:BatteryBankVoltage a owl:Class ;
 mds:Channel a owl:Class ;
     rdfs:label "Channel"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Data Channel"@en,
-        "Monitoring Channel"@en ;
+    skos:altLabel "DataChannel"@en,
+        "MonitoringChannel"@en ;
     skos:definition "A monitoring channel: a named data-acquisition stream identified by a channel code (e.g., PV1AMP, BAT2AM, AMBTMP) that records a time series of values of one quantity for a monitored system component or for the utility grid."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:PV-Site .
@@ -100,7 +100,7 @@ mds:Channel a owl:Class ;
 mds:ChargeController a owl:Class ;
     rdfs:label "ChargeController"@en ;
     rdfs:subClassOf mds:SystemComponent ;
-    skos:altLabel "MPPT Charge Controller"@en ;
+    skos:altLabel "MPPTChargeController"@en ;
     skos:definition "A power-electronic device that regulates charging of the battery bank from the PV array, typically performing maximum power point tracking (e.g., OutBack FLEXmax FM-80)."@en ;
     skos:relatedMatch mds:ChargeControllerType,
         mds:PhotovoltaicChargeControllerProperty ;
@@ -132,7 +132,7 @@ mds:ClimateZone a owl:Class ;
     mds:inDomain mdsdom:PV-Site .
 
 mds:CriticalLoadExportedEnergy a owl:Class ;
-    rdfs:label "CriticalLoadExportedEnergy "@en ;
+    rdfs:label "CriticalLoadExportedEnergy"@en ;
     rdfs:subClassOf cco:ont00001163 ;
     skos:altLabel "TOCTOT"@en ;
     skos:definition "Exported cumulative energy to critical load [MWh-ac]." ;
@@ -264,7 +264,7 @@ mds:GridPowerFactor a owl:Class ;
 mds:GridTiedPVSystem a owl:Class ;
     rdfs:label "GridTiedPVSystem"@en ;
     rdfs:subClassOf mds:PVSystem ;
-    skos:altLabel "Grid-Connected PV System"@en ;
+    skos:altLabel "Grid-ConnectedPVSystem"@en ;
     skos:definition "A PV system that interconnects with the electric utility grid, exporting surplus power to and importing power from the utility. Grid-tied systems with battery backup can also island to supply uninterrupted (critical/standby) loads."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Site .
@@ -331,7 +331,7 @@ mds:NumberInverters a owl:Class ;
 mds:PVArray a owl:Class ;
     rdfs:label "PVArray"@en ;
     rdfs:subClassOf mds:SystemComponent ;
-    skos:altLabel "Solar Array"@en ;
+    skos:altLabel "SolarArray"@en ;
     skos:definition "The complete assembly of photovoltaic modules of a PV system, composed of one or more sub-arrays."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Site .
@@ -367,7 +367,7 @@ mds:PVArrayOutputVoltage a owl:Class ;
 mds:PVInverter a owl:Class ;
     rdfs:label "PVInverter"@en ;
     rdfs:subClassOf mds:SystemComponent ;
-    skos:altLabel "Photovoltaics Inverter"@en ;
+    skos:altLabel "PhotovoltaicsInverter"@en ;
     skos:definition "A type of power inverter which converts the variable direct current (DC) output of a photovoltaic solar panel into a utility frequency alternating current (AC) "@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Module,
@@ -384,7 +384,7 @@ mds:PVMeter a owl:Class ;
 mds:PVModule a owl:Class ;
     rdfs:label "PVModule"@en ;
     rdfs:subClassOf mds:SystemComponent ;
-    skos:altLabel "Solar Panel"@en ;
+    skos:altLabel "SolarPanel"@en ;
     skos:closeMatch cco:ont00000843 ;
     skos:definition "A photovoltaic module: a collection of solar cell circuits sealed in an environmentally protective laminate, the smallest field-replaceable generating unit of a PV array (e.g., SolarWorld SW 240 poly)."@en ;
     mds:hasStudyStage "Sample" ;
@@ -397,8 +397,7 @@ mds:PVSite a owl:Class ;
         mds:Facility ;
     skos:altLabel " ",
         "PVSite" ;
-    skos:definition "A PV site is a location where photovoltaic panels are installed to generate electricity from sunlight."@en,
-        "A facility that turns sunlight into electricity using solar panels. It feeds power directly into the regional grid."@en ;
+    skos:definition "A PV site is a location where photovoltaic panels are installed to generate electricity from sunlight."@en ;
     skos:exactMatch mds:PhotovoltaicSite ;
     mds:hasStudyStage "General" ;
     mds:inDomain mdsdom:PV-Site .
@@ -406,7 +405,7 @@ mds:PVSite a owl:Class ;
 mds:PVString a owl:Class ;
     rdfs:label "PVString"@en ;
     rdfs:subClassOf mds:SystemComponent ;
-    skos:altLabel "Source Circuit"@en ;
+    skos:altLabel "SourceCircuit"@en ;
     skos:definition "A series-connected circuit of PV modules (a source circuit), e.g., three series-connected SW-240 modules in the SunSmart design."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Site .
@@ -472,7 +471,7 @@ mds:RackingType a owl:Class ;
 mds:SchoolName a owl:Class ;
     rdfs:label "SchoolName"@en ;
     rdfs:subClassOf cco:ont00000649 ;
-    skos:altLabel "Name of School"@en ;
+    skos:altLabel "NameOfSchool"@en ;
     skos:definition "Name of the school" ;
     mds:hasStudyStage "General" ;
     mds:inDomain mdsdom:PV-Site .
@@ -480,8 +479,8 @@ mds:SchoolName a owl:Class ;
 mds:SiteID a owl:Class ;
     rdfs:label "SiteID" ;
     rdfs:subClassOf cco:ont00000581 ;
-    skos:altLabel "Site Identifier",
-        "SiteID" ;
+    skos:altLabel "SiteID",
+        "SiteIdentifier" ;
     skos:definition "Site identifier." ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PV-Site .
@@ -513,9 +512,9 @@ mds:TrackingAlgorithm a owl:Class ;
 mds:UninterruptedLoad a owl:Class ;
     rdfs:label "UninterruptedLoad"@en ;
     rdfs:subClassOf mds:ElectricalLoad ;
-    skos:altLabel "Critical Load"@en,
-        "Standby Load"@en,
-        "Uninterruptible Load"@en ;
+    skos:altLabel "CriticalLoad"@en,
+        "StandbyLoad"@en,
+        "UninterruptibleLoad"@en ;
     skos:definition "A load that must remain powered during a utility outage; supplied by the inverter/battery bank when the grid is down (the standby/critical load panel of a battery-backup PV system)."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Site .
@@ -536,8 +535,7 @@ mds:UtilityGridInverterCurrent a owl:Class ;
         "FMUG2A",
         "FMUG3A"@en,
         "TOCLV"@en ;
-    skos:definition "Inverter current from utility grid [A-ac].",
-        "Inverter voltage to critical load [V-ac]." ;
+    skos:definition "Inverter current from utility grid [A-ac]." ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:PV-Site .
 
@@ -552,7 +550,7 @@ mds:UtilityGridInverterVoltage a owl:Class ;
     mds:inDomain mdsdom:PV-Site .
 
 mds:WindDirection a owl:Class ;
-    rdfs:label "Wind Direction"@en ;
+    rdfs:label "WindDirection"@en ;
     rdfs:comment "Term borrowed from ENVO Ontology" ;
     rdfs:subClassOf envo:01001361 ;
     skos:altLabel "WNDDIR"@en ;
@@ -576,8 +574,7 @@ mds:Elevation a owl:Class ;
     skos:altLabel " ",
         "DigitalElevationModel",
         "HeightAboveSeaLevel" ;
-    skos:definition "Elevation above sea level.",
-        "Geospatial property describing the height of a land surface above sea level." ;
+    skos:definition "Elevation above sea level." ;
     skos:exactMatch mds:Elevation ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PV-Site,
@@ -594,7 +591,7 @@ mds:Inverter a owl:Class ;
 mds:Model a owl:Class ;
     rdfs:label "Quadratic"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Scientific Modeling" ;
+    skos:altLabel "ScientificModeling" ;
     skos:definition " Representation of an idea, an object or even a process or a system that is used to describe and explain phenomena(wikipedia)" ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PV-Site,
@@ -661,7 +658,7 @@ cco:ont00000738 a owl:Class ;
 mds:ElectricalLoad a owl:Class ;
     rdfs:label "ElectricalLoad"@en ;
     rdfs:subClassOf mds:SystemComponent ;
-    skos:altLabel "Load Panel"@en ;
+    skos:altLabel "LoadPanel"@en ;
     skos:definition "An electrical load (or load panel) served by the PV system and/or the utility grid."@en ;
     skos:scopeNote "Not to be confused with mds:Load, which carries the same rdfs:label \"Load\" but denotes a mechanical property (an applied force, torque, or weight causing stress or strain). mds:ElectricalLoad is a material artifact, not a quality."@en ;
     mds:hasStudyStage "Sample" ;

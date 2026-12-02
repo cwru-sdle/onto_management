@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+src/check_domain_conflicts.py
+Audits MDS-Onto domains/ directory for cross-domain semantic conflicts.
+Recognizes legitimate multi-domain terms while catching desynchronized definitions.
 MDS_Onto Cross-Domain Conflict Checker
 Identifies divergent definitions, labels, and class hierarchies across domains.
 """
@@ -71,7 +74,6 @@ def similarity_ratio(a: str, b: str) -> float:
 class OntologyConflictAuditor:
     def __init__(self, similarity_threshold: float = 0.85):
         self.similarity_threshold = similarity_threshold
-        # { term_uri: { "domains": set(), "definitions": {domain: [defs]}, "parents": {domain: [parents]}, "labels": {domain: [labels]} } }
         self.term_index = defaultdict(lambda: {
             "domains": set(),
             "definitions": defaultdict(set),
@@ -313,6 +315,7 @@ if __name__ == "__main__":
 
     d_conflicts, s_conflicts, l_conflicts = auditor.find_conflicts()
     auditor.generate_report(d_conflicts, s_conflicts, l_conflicts, export_json=resolved_export)
+    print(f"💾 Conflict report successfully exported to: {resolved_export}")
 
     # Halt pipeline builds if severe structural or semantic conflicts are found
     if args.fail_on_severe and any(c["conflict_level"] == "SEVERE" for c in d_conflicts):

@@ -1,7 +1,7 @@
 @prefix cco: <https://www.commoncoreontologies.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix lpbfo: <https://www.emi.fraunhofer.de/ontologies/LPBFO#> .
+@prefix lpobo: <https://www.emi.fraunhofer.de/ontologies/LPBFO#> .
 @prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
 @prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
@@ -17,28 +17,28 @@ mds:ActOfCommercialDistribution a owl:Class ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom mds:Supplier ],
         cco:ont00000228 ;
-    skos:altLabel "Act of Commercial Supplying" ;
+    skos:altLabel "ActOfCommercialSupplying" ;
     skos:definition "A Planned Act wherein a supplier engages the act of distributing goods or services as the result of a commercial transaction." ;
     mds:inDomain mdsdom:General .
 
 mds:ActOfDeSoldering a owl:Class ;
     rdfs:label "ActOfDeSoldering" ;
     rdfs:subClassOf cco:ont00000908 ;
-    skos:altLabel "DeSoldering Act" ;
+    skos:altLabel "DeSolderingAct" ;
     skos:definition "An Act of Artifact Processing wherein an Agent uses some array of tools to melt and remove solder from a desired Location." ;
     mds:inDomain mdsdom:General .
 
 mds:ActOfFluxUse a owl:Class ;
     rdfs:label "ActOfFluxUse" ;
     rdfs:subClassOf cco:ont00000228 ;
-    skos:altLabel "Flux Usage Act" ;
+    skos:altLabel "FluxUsageAct" ;
     skos:definition "A Planned Act wherein an Agent uses some Portion of Flux to aid in a soldering process." ;
     mds:inDomain mdsdom:General .
 
 mds:ActOfOpening a owl:Class ;
     rdfs:label "ActOfOpening" ;
     rdfs:subClassOf cco:ont00000228 ;
-    skos:altLabel "Act of Unpacking" ;
+    skos:altLabel "ActOfUnpacking" ;
     skos:definition "A Planned Act in which some agent opens a package containing another artifact." ;
     mds:inDomain mdsdom:General .
 
@@ -92,15 +92,15 @@ mds:CapacitanceRatingSpecification a owl:Class ;
             owl:onProperty cco:ont00001808 ;
             owl:someValuesFrom mds:Capacitance ],
         cco:ont00000127 ;
-    skos:altLabel "Maximum Capacitance Rating Specification" ;
+    skos:altLabel "MaximumCapacitanceRatingSpecification" ;
     skos:definition "A Performance Specification that prescribes the maximum amount of electrical energy that a dielectric material is able to store under a given electrical stressing." ;
     mds:inDomain mdsdom:General .
 
 mds:CarrierLifetime a owl:Class ;
     rdfs:label "MinorityCarrierLifetime"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Charge Carrier Lifetime"@en,
-        "Minority Charge Carrier Lifetime"@en ;
+    skos:altLabel "ChargeCarrierLifetime"@en,
+        "MinorityChargeCarrierLifetime"@en ;
     skos:definition "A temporal electronic quality that characterizes the average duration for which a minority charge carrier exists in a semiconductor before recombination."@en ;
     mds:hasStudyStage "Analysis",
         "Result",
@@ -121,7 +121,7 @@ mds:Comment a owl:Class ;
 mds:CommercialMaterialName a owl:Class ;
     rdfs:label "CommercialMaterialName"@en ;
     rdfs:subClassOf cco:ont00000003 ;
-    skos:altLabel "Commercial Alloy Name" ;
+    skos:altLabel "CommercialAlloyName" ;
     skos:definition "A designative name used commercially to identify a material or material type."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
@@ -129,7 +129,7 @@ mds:CommercialMaterialName a owl:Class ;
 mds:CommercialSupplyRole a owl:Class ;
     rdfs:label "CommercialSupplyRole" ;
     rdfs:subClassOf cco:ont00000485 ;
-    skos:altLabel "Supplier Role" ;
+    skos:altLabel "SupplierRole" ;
     skos:definition "A Commercial Role that inheres in an Organization by virtue of its existence as a for-profit business established to distribute products or services unto other Entities." ;
     mds:inDomain mdsdom:General .
 
@@ -156,13 +156,37 @@ mds:Crack a owl:Class ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:General .
 
+mds:CureSchedule a owl:Class ;
+    rdfs:label "CureSchedule"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001942 ;
+            owl:someValuesFrom mds:Curing ],
+        cco:ont00000965 ;
+    skos:altLabel "CureCycle",
+        "CureProfile" ;
+    skos:definition "A Prescriptive Information Content Entity that prescribes the sequence of conditions (temperatures, times, ramp rates or radiation dose) of a Curing process."@en ;
+    skos:scopeNote "The set-point plan for a cure run. It prescribes the Curing and has one Prescriptive ICE as continuant part per set-point; each part is about its parameter class (e.g. mds:CuringTemperature, mds:CuringTime) and its value + QUDT unit sit on an Information Bearing Entity. Actual values, when recorded, are Measurement ICEs that are a measurement of the Curing and are about the same parameter class."@en ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
+
+mds:CuringOven a owl:Class ;
+    rdfs:label "CuringOven"@en ;
+    rdfs:subClassOf cco:ont00000995 ;
+    skos:altLabel " " ;
+    skos:definition "A Material Artifact designed to hold parts at controlled elevated temperature to carry out thermal curing."@en ;
+    skos:scopeNote "Linked to a Curing run with has participant (BFO_0000057)."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
+
 mds:DateMade a owl:Class ;
     rdfs:label "DateMade" ;
     rdfs:subClassOf cco:ont00000529 ;
-    skos:altLabel "Acquisition Date",
-        "Capture Date",
-        "DataCollection Date",
-        "Observation Date" ;
+    skos:altLabel "AcquisitionDate",
+        "CaptureDate",
+        "DataCollectionDate",
+        "ObservationDate" ;
     skos:definition "Datetime when the data was received or acquired." ;
     mds:hasStudyStage "General" ;
     mds:inDomain mdsdom:General .
@@ -170,7 +194,7 @@ mds:DateMade a owl:Class ;
 mds:DeSolderingRole a owl:Class ;
     rdfs:label "DeSolderingRole" ;
     rdfs:subClassOf cco:ont00001006 ;
-    skos:altLabel "DeSolderer Role" ;
+    skos:altLabel "DeSoldererRole" ;
     skos:definition "An Operator Role that inheres in an Agent by virtue of that Agent's responsibilities to operate or control a soldering tool and/or a desoldering process." ;
     mds:inDomain mdsdom:General .
 
@@ -198,7 +222,7 @@ mds:Encapsulant a owl:Class ;
 mds:ExternalPackaging a owl:Class ;
     rdfs:label "ExternalPackaging" ;
     rdfs:subClassOf cco:ont00000020 ;
-    skos:altLabel "Product Container, Protective Casing" ;
+    skos:altLabel "ProductContainer, ProtectiveCasing" ;
     skos:definition "A Container that is intended to protect an artifact during storage, shipping or other intervals wherein the artifact is inactive." ;
     mds:inDomain mdsdom:General .
 
@@ -212,7 +236,7 @@ mds:GeohashName a owl:Class ;
 mds:HotAirReworkStation a owl:Class ;
     rdfs:label "HotAirReworkStation" ;
     rdfs:subClassOf cco:ont00000806 ;
-    skos:altLabel "Hot Air Solder Gun, Hot Air Solder Station" ;
+    skos:altLabel "HotAirSolderGun, HotAirSolderStation" ;
     skos:definition "A Power Tool which is operated by an Agent that supplies heat to melt solder via a stream of heated air." ;
     mds:inDomain mdsdom:General .
 
@@ -228,8 +252,8 @@ mds:Intensity a owl:Class ;
 mds:Laboratory a owl:Class ;
     rdfs:label "Laboratory"^^xsd:string ;
     rdfs:subClassOf mds:ResearchFacility ;
-    skos:altLabel " Lab",
-        "Testing facility" ;
+    skos:altLabel "Lab",
+        "TestingFacility" ;
     skos:definition "A room, building, or space equipped for scientific experiments, research, testing, and teaching" ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:General .
@@ -291,7 +315,7 @@ mds:NetSEMModel a owl:Class ;
 mds:NumberofPixels a owl:Class ;
     rdfs:label "NumberofPixels" ;
     rdfs:subClassOf obo:BFO_0000019 ;
-    skos:altLabel "Pixel count",
+    skos:altLabel "PixelCount",
         "Resolution" ;
     skos:definition " Number of pixels(the smallest unit of a digital image or display)" ;
     mds:hasStudyStage " General" ;
@@ -303,24 +327,9 @@ mds:Operator a owl:Class ;
     rdfs:subClassOf obo:BFO_0000023 ;
     skos:altLabel " " ;
     skos:definition "The role of an operator or of a group that uses a machine, system or a component of a system."@en ;
-    skos:exactMatch lpbfo:LPBFO_00035 ;
+    skos:exactMatch lpobo:LPBFO_00035 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:General .
-
-mds:OpticalAbsorption a owl:Class ;
-    rdfs:label "OpticalAbsorption"@en ;
-    rdfs:subClassOf cco:OpticalProperty ;
-    skos:altLabel "Light Absorption"@en,
-        "Radiant Energy Absorption"@en ;
-    skos:definition "An optical quality that characterizes the extent to which a material absorbs incident electromagnetic radiation."@en ;
-    mds:hasStudyStage "Analysis",
-        "Formulation",
-        "Result",
-        "Sample" ;
-    mds:inDomain mdsdom:Formulation,
-        mdsdom:General,
-        mdsdom:PV-Cell,
-        mdsdom:PV-Module .
 
 mds:Particle a owl:Class ;
     rdfs:label "Particle"@en ;
@@ -329,6 +338,22 @@ mds:Particle a owl:Class ;
     skos:definition "A discrete, individually identifiable and measurable material feature."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:General .
+
+mds:PistonDispenser a owl:Class ;
+    rdfs:label "PistonDispenser"@en ;
+    rdfs:subClassOf mds:Dispenser ;
+    skos:definition "A Dispenser that drives ink by mechanically displacing a piston or plunger in the ink reservoir at a controlled rate."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
+
+mds:PneumaticDispenser a owl:Class ;
+    rdfs:label "PneumaticDispenser"@en ;
+    rdfs:subClassOf mds:Dispenser ;
+    skos:definition "A Dispenser that drives ink by applying regulated air pressure to the ink reservoir."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
 
 mds:Polymer a owl:Class ;
     rdfs:label "Polymer" ;
@@ -345,8 +370,8 @@ mds:Polymer a owl:Class ;
 mds:PorePresenceClassification a owl:Class ;
     rdfs:label "PorePresenceClassification"@en ;
     rdfs:subClassOf cco:ont00000293 ;
-    skos:altLabel "Pore Observation Label"@en,
-        "Pore Presence Label"@en ;
+    skos:altLabel "PoreObservationLabel"@en,
+        "PorePresenceLabel"@en ;
     skos:definition "A binary nominal classification indicating whether one or more pores were observed."@en ;
     skos:scopeNote "A value of true or 1 indicates that at least one pore was observed. A value of false or 0 indicates that no pore was observed."@en ;
     mds:hasStudyStage "Result" ;
@@ -355,28 +380,28 @@ mds:PorePresenceClassification a owl:Class ;
 mds:PortionOfBariumTitanate a owl:Class ;
     rdfs:label "PortionofBariumTitanate" ;
     rdfs:subClassOf mds:PortionOfCeramic ;
-    skos:altLabel "Portion of BaTiO3, Portion of BTO" ;
+    skos:altLabel "PortionOfBaTiO3, PortionOfBTO" ;
     skos:definition "A Portion of Material which is composed primarily of Barium Titanate." ;
     mds:inDomain mdsdom:General .
 
 mds:PortionOfEthanol a owl:Class ;
     rdfs:label "PortionofEthanol" ;
     rdfs:subClassOf mds:PortionOfAlcohol ;
-    skos:altLabel "Portion of EtOH, Portion of Ethyl Alcohol" ;
+    skos:altLabel "PortionOfEtOH, PortionOfEthylAlcohol" ;
     skos:definition "An Portion Of Alcohol which consists primarily of Ethanol." ;
     mds:inDomain mdsdom:General .
 
 mds:PortionOfGold a owl:Class ;
     rdfs:label "PortionofGold" ;
     rdfs:subClassOf mds:PortionOfMetal ;
-    skos:altLabel "Portion of Au" ;
+    skos:altLabel "PortionOfAu" ;
     skos:definition "An Portion Of Metal that is composed primarily of elemental gold." ;
     mds:inDomain mdsdom:General .
 
 mds:PortionOfIsopropylAlcohol a owl:Class ;
     rdfs:label "PortionofIsopropylAlcohol" ;
     rdfs:subClassOf mds:PortionOfAlcohol ;
-    skos:altLabel "Portion of IPA" ;
+    skos:altLabel "PortionOfIPA" ;
     skos:definition "An Portion Of Alcohol which consists primarily of isopropyl alcohol." ;
     mds:inDomain mdsdom:General .
 
@@ -402,14 +427,29 @@ mds:PortionOfSolderPaste a owl:Class ;
 mds:PortionOfSolderWire a owl:Class ;
     rdfs:label "PortionOfSolderWire" ;
     rdfs:subClassOf mds:PortionOfSolder ;
-    skos:altLabel "Portion Of Solid Solder Wire" ;
+    skos:altLabel "PortionOfSolidSolderWire" ;
     skos:definition "A Portion of Solder formed into a solid wire form." ;
     mds:inDomain mdsdom:General .
+
+mds:PrinterID a owl:Class ;
+    rdfs:label "PrinterID"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass mds:DirectInkWritePrinter ;
+            owl:onProperty cco:ont00001916 ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        cco:ont00000292,
+        cco:ont00000649 ;
+    skos:altLabel "PrinterIdentifier" ;
+    skos:closeMatch mds:ToolID ;
+    skos:definition "A Non-Name Identifier that designates one Direct Ink Write Printer, distinguishing it from the other printers used."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
 
 mds:ProductionLot a owl:Class ;
     rdfs:label "ProductionLot" ;
     rdfs:subClassOf obo:BFO_0000027 ;
-    skos:altLabel "Production Group, Production Batch" ;
+    skos:altLabel "ProductionGroup, ProductionBatch" ;
     skos:definition "An Object Aggregate which represents the aggregate of some group of artifacts that are the output of the same manufacturing event." ;
     mds:inDomain mdsdom:General .
 
@@ -423,8 +463,8 @@ mds:Project a owl:Class ;
 mds:Reflectance a owl:Class ;
     rdfs:label "Reflectance"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Optical Reflectance"@en,
-        "Reflection Ratio"@en ;
+    skos:altLabel "OpticalReflectance"@en,
+        "ReflectionRatio"@en ;
     skos:definition "A dimensionless optical quality that characterizes the fraction of incident radiant energy reflected by a material or surface."@en ;
     mds:hasStudyStage "Analysis",
         "Result",
@@ -461,9 +501,7 @@ mds:Resolution a owl:Class ;
         " " ;
     skos:broader mds:Recipe,
         cco:ont00000581 ;
-    skos:definition "The ability of the spectrometer to distinguish between closely spaced spectral features i.e smallest difference in wavenumbers.",
-        "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en,
-        "An information content entity specifying the spatial resolution of an analysis dataset."@en ;
+    skos:definition "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en ;
     mds:hasStudyStage "DataProcessing",
         "Result",
         "Tool" ;
@@ -487,8 +525,8 @@ mds:Sample a owl:Class ;
 mds:SampleDepth a owl:Class ;
     rdfs:label "SampleDepth"@en ;
     rdfs:subClassOf cco:ont00000892 ;
-    skos:altLabel "Depth of Sample"@en,
-        "Specimen Depth"@en ;
+    skos:altLabel "DepthOfSample"@en,
+        "SpecimenDepth"@en ;
     skos:definition "The linear dimension of the sample measured along the Y-axis, orthogonal to width and height"@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
@@ -496,9 +534,9 @@ mds:SampleDepth a owl:Class ;
 mds:SampleHeight a owl:Class ;
     rdfs:label "SampleHeight"@en ;
     rdfs:subClassOf cco:ont00000967 ;
-    skos:altLabel "Height of Sample"@en,
-        "Specimen Height"@en,
-        "Vertical Distance"@en ;
+    skos:altLabel "HeightOfSample"@en,
+        "SpecimenHeight"@en,
+        "VerticalDistance"@en ;
     skos:definition "The vertical dimension of the sample measured along the Z-axis"@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
@@ -507,7 +545,7 @@ mds:SampleHolderID a owl:Class ;
     rdfs:label "SampleHolderID"@en ;
     rdfs:subClassOf cco:ont00000292,
         cco:ont00000649 ;
-    skos:altLabel "Sample Holder Identifier"@en ;
+    skos:altLabel "SampleHolderIdentifier"@en ;
     skos:definition "An artifact identifier that designates a sample holder."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:General .
@@ -516,7 +554,7 @@ mds:SampleID a owl:Class ;
     rdfs:label "SampleID" ;
     rdfs:subClassOf cco:ont00000292,
         cco:ont00000649 ;
-    skos:altLabel "Sample ID, Sample Identifier" ;
+    skos:altLabel "SampleID, SampleIdentifier" ;
     skos:definition "A sample ID is an  unique identifier of a sample."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
@@ -526,9 +564,9 @@ mds:SampleMass a owl:Class ;
     dcterms:source <https://qudt.org/vocab/quantitykind/Mass>,
         <https://www.nist.gov/pml/owm/si-units-mass> ;
     rdfs:subClassOf cco:ont00000614 ;
-    skos:altLabel "Mass of Sample"@en,
-        "Sample Weight"@en,
-        "Specimen Mass"@en ;
+    skos:altLabel "MassOfSample"@en,
+        "SampleWeight"@en,
+        "SpecimenMass"@en ;
     skos:definition "A mass that inheres in a sample."@en ;
     skos:scopeNote "Use this term for sample measurements expressed in units of mass, such as grams or kilograms. 'Sample Weight' is included only as a commonly used alternative label. Weight as a physical quantity is a gravitational force measured in newtons."@en ;
     mds:hasStudyStage "Sample" ;
@@ -537,8 +575,8 @@ mds:SampleMass a owl:Class ;
 mds:SampleMaterialComposition a owl:Class ;
     rdfs:label "SampleMaterialComposition"@en ;
     rdfs:subClassOf mds:MaterialComposition ;
-    skos:altLabel "Sample Chemical Composition"@en,
-        "Sample Composition"@en ;
+    skos:altLabel "SampleChemicalComposition"@en,
+        "SampleComposition"@en ;
     skos:definition "A material composition that inheres in a sample."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
@@ -554,9 +592,9 @@ mds:SampleName a owl:Class ;
 mds:SampleNote a owl:Class ;
     rdfs:label "SampleNote"@en ;
     rdfs:subClassOf cco:ont00000853 ;
-    skos:altLabel "Additional Sample Information"@en,
-        "Sample Comment"@en,
-        "Sample Remarks"@en ;
+    skos:altLabel "AdditionalSampleInformation"@en,
+        "SampleComment"@en,
+        "SampleRemarks"@en ;
     skos:definition "A descriptive information content entity containing supplementary free-text information about a sample that is not represented by structured sample metadata."@en ;
     skos:prefLabel "Sample Note"@en ;
     mds:hasStudyStage "Sample" ;
@@ -565,9 +603,9 @@ mds:SampleNote a owl:Class ;
 mds:SamplePointOfContact a owl:Class ;
     rdfs:label "SamplePointofContact"@en ;
     rdfs:subClassOf cco:ont00001262 ;
-    skos:altLabel "Sample Contact Person"@en,
-        "Sample POC"@en,
-        "Specimen Point of Contact"@en ;
+    skos:altLabel "SampleContactPerson"@en,
+        "SamplePOC"@en,
+        "SpecimenPointOfContact"@en ;
     skos:definition "A person designated as a point of contact for information concerning the sample."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
@@ -575,7 +613,7 @@ mds:SamplePointOfContact a owl:Class ;
 mds:SampleReceiptDate a owl:Class ;
     rdfs:label "SampleReceiptDate"@en ;
     rdfs:subClassOf cco:ont00000529 ;
-    skos:altLabel "Sample Received Date"@en ;
+    skos:altLabel "SampleReceivedDate"@en ;
     skos:definition "A date identifier that designates the date on which a sample was received by an organization, laboratory, repository, or project."@en ;
     skos:prefLabel "Sample Receipt Date"@en ;
     mds:hasStudyStage "Sample" ;
@@ -591,8 +629,8 @@ mds:SampleSet a owl:Class ;
 mds:SampleSetID a owl:Class ;
     rdfs:label "SampleSetID"@en ;
     rdfs:subClassOf cco:ont00000649 ;
-    skos:altLabel "SS ID"@en,
-        "SS Number"@en ;
+    skos:altLabel "SSID"@en,
+        "SSNumber"@en ;
     skos:definition "A non-name identifier that designates a set or collection of related samples."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
@@ -600,7 +638,7 @@ mds:SampleSetID a owl:Class ;
 mds:SampleSourceOrganization a owl:Class ;
     rdfs:label "SampleSourceOrganization"@en ;
     rdfs:subClassOf cco:ont00001180 ;
-    skos:altLabel "Sample Provider Organization"@en ;
+    skos:altLabel "SampleProviderOrganization"@en ;
     skos:definition "An organization from which a sample was obtained or received."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
@@ -608,11 +646,19 @@ mds:SampleSourceOrganization a owl:Class ;
 mds:SampleWidth a owl:Class ;
     rdfs:label "SampleWidth"@en ;
     rdfs:subClassOf cco:ont00000324 ;
-    skos:altLabel "Specimen Width"@en,
-        "Width of Sample"@en ;
+    skos:altLabel "SpecimenWidth"@en,
+        "WidthOfSample"@en ;
     skos:definition "The linear dimension of the sample measured along the X-axis" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
+
+mds:ScrewDispenser a owl:Class ;
+    rdfs:label "ScrewDispenser"@en ;
+    rdfs:subClassOf mds:Dispenser ;
+    skos:definition "A Dispenser that drives ink by rotating a screw or auger that conveys the ink toward the nozzle."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
 
 mds:SensorType a owl:Class ;
     rdfs:label "SensorType" ;
@@ -627,8 +673,8 @@ mds:SensorType a owl:Class ;
 mds:SheetResistance a owl:Class ;
     rdfs:label "SheetResistance"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Electrical Sheet Resistance"@en,
-        "Resistance Per Square"@en ;
+    skos:altLabel "ElectricalSheetResistance"@en,
+        "ResistancePerSquare"@en ;
     skos:definition "An electrical quality that characterizes the resistance of a thin sheet or film independently of the lateral dimensions of the measured square."@en ;
     mds:hasStudyStage "Analysis",
         "Result",
@@ -670,7 +716,7 @@ mds:SoftwareVersion a owl:Class ;
 mds:SolderIron a owl:Class ;
     rdfs:label "SolderIron" ;
     rdfs:subClassOf cco:ont00000806 ;
-    skos:altLabel "Solder Fe, Soldering Iron" ;
+    skos:altLabel "SolderFe, SolderingIron" ;
     skos:definition "A Power Tool which is operated by an Agent that supplies heat to melt solder via a metallic tip." ;
     mds:inDomain mdsdom:General .
 
@@ -686,7 +732,7 @@ mds:SolderJoint a owl:Class ;
 mds:SolderSuctionTool a owl:Class ;
     rdfs:label "SolderSuctionTool" ;
     rdfs:subClassOf cco:ont00000160 ;
-    skos:altLabel "Solder Sucker, Desoldering Gun" ;
+    skos:altLabel "SolderSucker, DesolderingGun" ;
     skos:definition "A Manual Tool which uses suction via a spring to remove melted solder." ;
     mds:inDomain mdsdom:General .
 
@@ -694,14 +740,14 @@ mds:SolderWick a owl:Class ;
     rdfs:label "SolderWick" ;
     rdfs:comment "This are often made of copper and pre-fluxed" ;
     rdfs:subClassOf cco:ont00000160 ;
-    skos:altLabel "Braided Solder Wick" ;
+    skos:altLabel "BraidedSolderWick" ;
     skos:definition "A Manual Tool which uses capillary action to wick solder away and is used in conduction with a soldering iron with the goal of cleaning solder from a Printed Circuit Board." ;
     mds:inDomain mdsdom:General .
 
 mds:SolderingRole a owl:Class ;
     rdfs:label "SolderingRole" ;
     rdfs:subClassOf cco:ont00001006 ;
-    skos:altLabel "Solderer Role" ;
+    skos:altLabel "SoldererRole" ;
     skos:definition "An Operator Role that inheres in an Agent by virtue of that Agent's responsibilities to operate or control a soldering tool and/or a soldering process." ;
     mds:inDomain mdsdom:General .
 
@@ -717,9 +763,9 @@ mds:Source a owl:Class ;
 mds:SourceSampleID a owl:Class ;
     rdfs:label "SourceSampleID"@en ;
     rdfs:subClassOf cco:ont00000649 ;
-    skos:altLabel "Original Sample Identifier"@en,
-        "Provider-Assigned Sample Identifier"@en,
-        "Source Sample Identifier"@en ;
+    skos:altLabel "OriginalSampleIdentifier"@en,
+        "Provider-AssignedSampleIdentifier"@en,
+        "SourceSampleIdentifier"@en ;
     skos:definition "A sample identifier assigned by the source organization, data provider, or source dataset to distinguish a sample before it is assigned an identifier by the receiving laboratory or ingestion system."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
@@ -730,7 +776,7 @@ mds:TemperatureRatingSpecification a owl:Class ;
             owl:onProperty cco:ont00001808 ;
             owl:someValuesFrom cco:ont00000441 ],
         cco:ont00000127 ;
-    skos:altLabel "Temperature Breakdown Rating Specification" ;
+    skos:altLabel "TemperatureBreakdownRatingSpecification" ;
     skos:definition "A Performance Specification that prescribes the ability of a participant to withstand under a given Thermal Process (stress)." ;
     mds:inDomain mdsdom:General .
 
@@ -755,7 +801,7 @@ mds:Tolerance a owl:Class ;
     rdfs:label "Tolerance" ;
     rdfs:comment "This is often in a percent range to either side of a given specification, but it accepts discrete values as well." ;
     rdfs:subClassOf cco:ont00000127 ;
-    skos:altLabel "Operational Tolerance" ;
+    skos:altLabel "OperationalTolerance" ;
     skos:definition "A Performance Specification that prescribes some allowable or anticipated deviation from an operational or performance expectation." ;
     skos:example "A capacitor has a capacitance fluctuation of ±15% maximum, a steel beam has a length of 3 meters with a tolerance of ±10 centimeters." ;
     mds:inDomain mdsdom:General .
@@ -768,16 +814,36 @@ mds:ToolCompany a owl:Class ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:General .
 
-mds:ToolID a owl:Class ;
-    rdfs:label "ToolID" ;
-    rdfs:subClassOf mds:ArtifactIdentifier,
-        cco:ont00000292,
-        cco:ont00000649 ;
-    skos:altLabel " " ;
-    skos:broader cco:ont00000581 ;
-    skos:definition "Unique ID of a tool" ;
+mds:ToolManufacturer a owl:Class ;
+    rdfs:label "ToolManufacturer" ;
+    rdfs:subClassOf mds:Manufacturer ;
+    skos:definition "The organization that manufactured a tool or instrument." ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:General .
+
+mds:ToolName a owl:Class ;
+    rdfs:label "ToolName" ;
+    rdfs:subClassOf cco:ont00000003 ;
+    skos:definition "The name used to identify a specific tool or instrument, e.g. 'Lab 1 Simulator'." ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:General .
+
+mds:ToolSerialNo a owl:Class ;
+    rdfs:label "ToolSerialNo" ;
+    rdfs:subClassOf mds:SerialNumber ;
+    skos:definition "The serial number assigned to a tool or instrument by its manufacturer." ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:General .
+
+mds:UVCuringDevice a owl:Class ;
+    rdfs:label "UVCuringDevice"@en ;
+    rdfs:subClassOf cco:ont00000995 ;
+    skos:altLabel " " ;
+    skos:definition "A Material Artifact designed to expose parts to ultraviolet radiation to carry out UV curing."@en ;
+    skos:scopeNote "Linked to a Curing run with has participant (BFO_0000057)."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
 
 mds:User a owl:Class ;
     rdfs:label "User" ;
@@ -788,9 +854,9 @@ mds:User a owl:Class ;
 mds:WaterVaporTransmissionRate a owl:Class ;
     rdfs:label "WaterVaporTransmissionRate"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Moisture Vapor Transmission Rate"@en,
+    skos:altLabel "MoistureVaporTransmissionRate"@en,
         "WVTR"@en,
-        "Water Vapour Transmission Rate"@en ;
+        "WaterVapourTransmissionRate"@en ;
     skos:definition "A transport quality that characterizes the quantity of water vapor transmitted through a material per unit area during a specified period of time."@en ;
     mds:hasStudyStage "Analysis",
         "Result",
@@ -849,7 +915,7 @@ mds:ZAxisStage a owl:Class ;
 mds:ActOfSoldering a owl:Class ;
     rdfs:label "ActOfSoldering" ;
     rdfs:subClassOf cco:ont00000908 ;
-    skos:altLabel "Soldering Act" ;
+    skos:altLabel "SolderingAct" ;
     skos:definition "An Act of Artifact Processing wherein an Agent uses some array of tools to melt and add solder from a desired Location." ;
     mds:inDomain mdsdom:General .
 
@@ -875,8 +941,8 @@ mds:MachineCoordinateSystem a owl:Class ;
 mds:MaterialComposition a owl:Class ;
     rdfs:label "MaterialComposition"@en ;
     rdfs:subClassOf obo:BFO_0000019 ;
-    skos:altLabel "Alloy Composition",
-        "Chemical Composition" ;
+    skos:altLabel "AlloyComposition",
+        "ChemicalComposition" ;
     skos:definition "A quality of a material that consists in the identity and relative amounts of its constituent chemical elements or compounds."@en ;
     mds:hasStudyStage "MaterialsProcessing",
         "Sample" ;
@@ -899,9 +965,7 @@ mds:Sensitivity a owl:Class ;
     rdfs:label "Sensitivity" ;
     rdfs:subClassOf obo:BFO_0000019 ;
     skos:altLabel " " ;
-    skos:definition "The detector's ability to accurately measure and respond to small amounts of infrared radiation.",
-        "The detector's ability to accurately measure and respond to small amounts of infrared radiation. The slope of the calibration curve. If the curve is in fact a 'curve', rather than a straight line, then of course sensitivity will be a function of analyte concentration or amount. If sensitivity is to be a unique performance characteristic, it must depend only on the chemical measurement process, not upon scale factors.( IUPAC)",
-        "The slope of the calibration curve. If the curve is in fact a 'curve', rather than a straight line, then of course sensitivity will be a function of analyte concentration or amount. If sensitivity is to be a unique performance characteristic, it must depend only on the chemical measurement process, not upon scale factors. ( IUPAC)" ;
+    skos:definition "The slope of the calibration curve. If the curve is in fact a 'curve', rather than a straight line, then of course sensitivity will be a function of analyte concentration or amount. If sensitivity is to be a unique performance characteristic, it must depend only on the chemical measurement process, not upon scale factors. ( IUPAC)" ;
     skos:exactMatch mds:Sensitivity ;
     mds:hasStudyStage " General",
         "Characterization",
@@ -912,10 +976,9 @@ mds:Sensitivity a owl:Class ;
 mds:StorageConditions a owl:Class ;
     rdfs:label "StorageConditions" ;
     rdfs:subClassOf cco:ont00000853 ;
-    skos:altLabel "Storage Environment",
-        "Storage Parameters" ;
-    skos:definition "Environmental conditions while stored ",
-        "Environmental conditions while stored (temperature, humidity, atmosphere)" ;
+    skos:altLabel "StorageEnvironment",
+        "StorageParameters" ;
+    skos:definition "Environmental conditions while stored " ;
     skos:exactMatch mds:StorageConditions ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
@@ -933,6 +996,16 @@ mds:ThermalDisposition a owl:Class ;
     skos:definition "A Disposition that is realized under some thermal condition." ;
     mds:inDomain mdsdom:General .
 
+mds:ToolID a owl:Class ;
+    rdfs:label "ToolID" ;
+    rdfs:subClassOf cco:ont00000292,
+        cco:ont00000649 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition "Unique ID of a tool" ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:General .
+
 cco:ont00000441 a owl:Class ;
     rdfs:label "Temperature"@en ;
     rdfs:subClassOf obo:BFO_0000019 ;
@@ -947,7 +1020,7 @@ cco:ont00000441 a owl:Class ;
 mds:Material a owl:Class ;
     rdfs:label "Material"@en ;
     rdfs:subClassOf cco:ont00000995 ;
-    skos:altLabel " Formulation, Material " ;
+    skos:altLabel "Formulation, Material" ;
     skos:definition "A Material that is a solid substance, and is used as a precursor or input to a manufacturing process in order to produce a finished product." ;
     mds:hasStudyStage "Formulation",
         "Sample" ;
@@ -957,18 +1030,6 @@ mds:PortionOfSolder a owl:Class ;
     rdfs:label "PortionOfSolder" ;
     rdfs:subClassOf cco:ont00000457 ;
     skos:definition "A Portion of Material composed of a (usually metallic) alloy that is used as an input to any process which involves soldering." ;
-    mds:inDomain mdsdom:General .
-
-mds:SerialNumber a owl:Class ;
-    rdfs:label "SerialNumber" ;
-    rdfs:subClassOf mds:SerialNumber,
-        cco:ont00000077 ;
-    skos:altLabel " " ;
-    skos:broader cco:ont00000581 ;
-    skos:definition "A unique identifier assigned to each individual instrument or device.",
-        "Identifier that uniquely identifies a single Physical Entity" ;
-    skos:exactMatch mds:SerialNumber ;
-    mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
 
 obo:BFO_0000027 a owl:Class ;
@@ -989,6 +1050,19 @@ mds:CoordinateAxis a owl:Class ;
     mds:hasStudyStage "General" ;
     mds:inDomain mdsdom:General .
 
+mds:Dispenser a owl:Class ;
+    rdfs:label "Dispenser"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom mds:DirectInkWritePrinter ],
+        cco:ont00000256 ;
+    skos:altLabel "DepositionHead",
+        "ExtrusionSystem" ;
+    skos:definition "A Fluid Control Artifact that is a component of a direct ink write printer designed to drive ink from a reservoir through the nozzle."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
+
 mds:PolymericMaterial a owl:Class ;
     rdfs:label "PolymericMaterial" ;
     rdfs:subClassOf mds:Material ;
@@ -1008,9 +1082,20 @@ mds:PositioningStage a owl:Class ;
             owl:onProperty obo:BFO_0000176 ;
             owl:someValuesFrom mds:DirectInkWritePrinter ],
         cco:ont00000995 ;
-    skos:altLabel "Axis Stage" ;
+    skos:altLabel "AxisStage" ;
     skos:definition "A Material Artifact that is a motorized stage component of an additive manufacturing machine, designed to produce controlled linear motion of the build platform or deposition head along one principal axis of the machine coordinate system." ;
     mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:General .
+
+mds:SerialNumber a owl:Class ;
+    rdfs:label "SerialNumber" ;
+    rdfs:subClassOf mds:SerialNumber,
+        cco:ont00000077 ;
+    skos:altLabel " " ;
+    skos:broader cco:ont00000581 ;
+    skos:definition "Identifier that uniquely identifies a single Physical Entity" ;
+    skos:exactMatch mds:SerialNumber ;
+    mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:General .
 
 mds:PortionOfAlcohol a owl:Class ;

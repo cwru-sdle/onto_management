@@ -19,7 +19,7 @@ mds:AmorphousMetal a owl:Class ;
             owl:intersectionOf ( mds:Alloy [ a owl:Restriction ;
                         owl:allValuesFrom mds:AmorphousPhase ;
                         owl:onProperty mds:hasPhase ] ) ] ;
-    skos:altLabel "Metallic Glass" ;
+    skos:altLabel "MetallicGlass" ;
     skos:definition " " ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PlaceHolder .
@@ -49,9 +49,9 @@ mds:Analysis a owl:Class ;
 mds:AnodeFixture a owl:Class ;
     rdfs:label "AnodeFixture" ;
     rdfs:subClassOf mds:SamplePositionHolder ;
-    skos:altLabel "Anode Clamp",
-        "Anode Holder",
-        "Anode Mount" ;
+    skos:altLabel "AnodeClamp",
+        "AnodeHolder",
+        "AnodeMount" ;
     skos:definition "Mechanical connection that attaches the specimen to the positive terminal (anode) of the electrical circuit" ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:PlaceHolder .
@@ -59,7 +59,7 @@ mds:AnodeFixture a owl:Class ;
 mds:CathodeMaterial a owl:Class ;
     rdfs:label "CathodeMaterial" ;
     rdfs:subClassOf mds:Electrode ;
-    skos:altLabel "Counter Electrode Material" ;
+    skos:altLabel "CounterElectrodeMaterial" ;
     skos:definition "The negative electrode in an electrochemical circuit" ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:PlaceHolder .
@@ -184,8 +184,7 @@ mds:ElectricalResistivity a owl:Class ;
         mds:ElectricalProperty ;
     skos:altLabel "",
         " " ;
-    skos:definition "An Electrical Property that is mathematically defined to be the reciprocal of Electrical Conductivity, measuring the resistance of a material to current flow due an external electric field per unit length of the material.",
-        "Volume and surface resistivity"@en ;
+    skos:definition "An Electrical Property that is mathematically defined to be the reciprocal of Electrical Conductivity, measuring the resistance of a material to current flow due an external electric field per unit length of the material." ;
     skos:scopeNote "This is for a cured polymer"@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:Formulation,
@@ -194,9 +193,9 @@ mds:ElectricalResistivity a owl:Class ;
 mds:ElectrolyteBeadMedia a owl:Class ;
     rdfs:label "ElectrolyteBeadMedia" ;
     rdfs:subClassOf cco:ont00000457 ;
-    skos:altLabel "Electrolyte Beads",
-        "Electrolyte Type",
-        "Polishing Media" ;
+    skos:altLabel "ElectrolyteBeads",
+        "ElectrolyteType",
+        "PolishingMedia" ;
     skos:definition "Solid polymer beads functionalized with acidic electrolyte groups that serve as the conductive polishing medium in dry electropolishing" ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:PlaceHolder .
@@ -205,7 +204,7 @@ mds:ElectropolishSystem a owl:Class ;
     rdfs:label "ElectropolishSystem" ;
     rdfs:subClassOf mds:Equipment ;
     skos:altLabel "Electropolisher",
-        "Electropolishing Machine" ;
+        "ElectropolishingMachine" ;
     skos:definition "Equipment used for polishing" ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:PlaceHolder .
@@ -267,18 +266,6 @@ mds:Glass a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
                         owl:allValuesFrom mds:AmorphousPhase ;
-                        owl:onProperty mds:hasPhase ] ) ],
-        [ a owl:Class ;
-            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
-                        owl:allValuesFrom mds:AmorphousPhase ;
-                        owl:onProperty mds:hasPhase ] ) ],
-        [ a owl:Class ;
-            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
-                        owl:allValuesFrom mds:AmorphousPhase ;
-                        owl:onProperty mds:hasPhase ] ) ],
-        [ a owl:Class ;
-            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
-                        owl:allValuesFrom mds:AmorphousPhase ;
                         owl:onProperty mds:hasPhase ] ) ] ;
     skos:altLabel "",
         " " ;
@@ -332,8 +319,7 @@ mds:Hyperparameters a owl:Class ;
     rdfs:label "Hyperparameters" ;
     rdfs:subClassOf cco:ont00000253 ;
     skos:altLabel " " ;
-    skos:definition "A Tensor that describes the individual behaviors of each of the nodes in a neural network that can be adjusted through training to minimize the network's loss."@en,
-        "A set of values that bear the structure (and therefore, operation) of a deep neural network, describing how many hidden layers compose the network and the dimensonality of each layer."@en ;
+    skos:definition "A set of values that bear the structure (and therefore, operation) of a deep neural network, describing how many hidden layers compose the network and the dimensonality of each layer."@en ;
     mds:hasStudyStage "Modeling" ;
     mds:inDomain mdsdom:PlaceHolder .
 
@@ -373,7 +359,7 @@ mds:Loss a owl:Class ;
 mds:MagneticPlate a owl:Class ;
     rdfs:label "MagneticPlate" ;
     rdfs:subClassOf mds:SamplePositionHolder ;
-    skos:altLabel "Magnetic Chuck" ;
+    skos:altLabel "MagneticChuck" ;
     skos:definition "Magnetic plate holding specimen during grinding." ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:PlaceHolder .
@@ -470,8 +456,7 @@ mds:PixelSize a owl:Class ;
         cco:ont00000738 ;
     skos:altLabel "",
         " " ;
-    skos:definition "Pixel sizeof the detector.",
-        "An imaging parameter describing the physical distance represented by a single pixel in an image."@en ;
+    skos:definition "An imaging parameter describing the physical distance represented by a single pixel in an image."@en ;
     mds:hasStudyStage "Result",
         "Tool" ;
     mds:inDomain mdsdom:PlaceHolder,
@@ -778,8 +763,7 @@ mds:hasGeospatialBoundingBox a owl:ObjectProperty ;
         mds:GeospatialRaster,
         mds:GeospatialVector ;
     rdfs:range mds:GeospatialRegionBoundingBox ;
-    skos:definition "Indicates the bounding box encapsulated by the geohash.",
-        "Indicates the bounding box encapsulated by the geospatial data." ;
+    skos:definition "Indicates the bounding box encapsulated by the geospatial data." ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PlaceHolder,
         mdsdom:Raster,
@@ -906,8 +890,7 @@ mds:GeospatialProperty a owl:Class ;
         "GeospatialAttribute",
         "MeasurementType" ;
     skos:definition " ",
-        "The attribute or variable represented by the data values at a given location .",
-        "The attribute or variable represented by the raster image's pixel values at a given location ." ;
+        "The attribute or variable represented by the data values at a given location ." ;
     skos:exactMatch mds:GeospatialProperty ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PlaceHolder,
@@ -939,8 +922,7 @@ mds:Manufacturer a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001,
         cco:ont00001180 ;
     skos:altLabel " " ;
-    skos:definition "An Organization  responsible for the creation or production of Material Entities or Equipment.",
-        "A manufacturer is an organization that makes goods or products for sale."@en ;
+    skos:definition "An Organization  responsible for the creation or production of Material Entities or Equipment." ;
     skos:exactMatch mds:Manufacturer ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PlaceHolder .
@@ -989,8 +971,7 @@ mds:SpatialResolution a owl:Class ;
     skos:altLabel " ",
         "CellResolution" ;
     skos:definition " ",
-        "The ability of an imaging system to distinguish and record small, distinct details or objects. It defines the level of spatial detail, often represented by the size of a pixel on the ground.",
-        "The dimension of the area covered on the ground and represented by a single cell in the image." ;
+        "The ability of an imaging system to distinguish and record small, distinct details or objects. It defines the level of spatial detail, often represented by the size of a pixel on the ground." ;
     skos:exactMatch mds:SpatialResolution ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PlaceHolder,
@@ -1015,8 +996,7 @@ mds:TimeZone a owl:Class ;
         "TimeBelt",
         "TimeRegion" ;
     skos:definition " ",
-        "The timezone of the datetime associated with the data.",
-        "The timezone of the image datetime." ;
+        "The timezone of the datetime associated with the data." ;
     skos:exactMatch mds:TimeZone ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PlaceHolder,
@@ -1036,29 +1016,6 @@ cco:ont00000203 a owl:Class ;
     skos:exactMatch cco:ont00000203 ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PlaceHolder .
-
-cco:ont00000313 a owl:Class ;
-    rdfs:label "Wavelength"@en ;
-    qudt:applicableUnit unit:NanoM ;
-    rdfs:comment "Assuming a non-dispersive media, the Wavelength will be the inverse of the Frequency."@en ;
-    rdfs:subClassOf mds:ProcessingParameter,
-        cco:ont00000752 ;
-    skos:altLabel "Laser Wavelength",
-        "Radiation Wavelength" ;
-    skos:definition "A Wave Process Profile that is the distance the Wave Process traverses during one Wave Cycle. The wavelength of electromagnetic radiation (laser, UV, or other light source) used in a processing operation."@en ;
-    skos:exactMatch cco:ont00000313 ;
-    mds:hasStudyStage " General",
-        "Process",
-        "Recipe" ;
-    mds:inDomain mdsdom:FTIR,
-        mdsdom:MaterialsProcessing,
-        mdsdom:PlaceHolder,
-        mdsdom:Profilometry,
-        mdsdom:UV-Vis,
-        mdsdom:XRD ;
-    mds:unit qudt:ANGSTROM ;
-    mds:value xsd:float ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
 
 cco:ont00000352 a owl:Class ;
     rdfs:label "SatelliteArtifact"@en ;
@@ -1105,8 +1062,7 @@ mds:GeospatiotemporalData a owl:Class ;
         cco:ont00000958 ;
     skos:altLabel "GeospatialData",
         "GeospatiotemporalDataset" ;
-    skos:definition "Data that contains one or more properties that depend on geospatial locations and times.",
-        "Data that contains some properties that depend on geospatial location and times." ;
+    skos:definition "Data that contains one or more properties that depend on geospatial locations and times." ;
     skos:exactMatch mds:GeospatiotemporalData ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PlaceHolder .
@@ -1211,24 +1167,6 @@ mds:StructuralQuality a owl:Class ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PlaceHolder .
 
-mds:ThermalProperty a owl:Class,
-        owl:ObjectProperty ;
-    rdfs:label "ThermalProperty" ;
-    rdfs:domain mds:ThermalProperty ;
-    rdfs:range [ a owl:Class ;
-            owl:unionOf ( mds:SpecificHeat mds:HeatCapacity mds:HeatOfFormation mds:HeatofCombustion mds:BoilingTemperature mds:MeltTemperature mds:GlassTransitionTemperature mds:PhaseTransitionTemperature ) ],
-        [ a owl:Class ;
-            owl:unionOf ( mds:SpecificHeat mds:HeatCapacity mds:HeatOfFormation mds:HeatofCombustion mds:BoilingTemperature mds:MeltTemperature mds:GlassTransitionTemperature mds:PhaseTransitionTemperature ) ] ;
-    rdfs:subClassOf obo:BFO_0000019,
-        mds:MaterialProperty ;
-    skos:altLabel " " ;
-    skos:definition "A Material Property that measures the relation between the quantity of heat or quantity of heat per u nit  amount of material transferred to the material and the magnitude of the response of the constituent atoms in the material.",
-        "A Material Property that measures the relation between the quantity of heat or quantity of heat per unit amount of material transferred to the material and the magnitude of the response of the constituent atoms in the material." ;
-    skos:exactMatch mds:ThermalProperty ;
-    mds:hasStudyStage "Sample" ;
-    mds:inDomain mdsdom:EnerMat,
-        mdsdom:PlaceHolder .
-
 cco:ont00000358 a owl:Class ;
     rdfs:label "GeospatialRegionBoundingBox"@en ;
     rdfs:subClassOf cco:ont00000358,
@@ -1255,36 +1193,6 @@ cco:ont00000702 a owl:Class ;
     cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Image&oldid=1062709732"^^xsd:anyURI ;
     cco:ont00001760 "https://www.commoncoreontologies.org/ArtifactOntology"^^xsd:anyURI .
 
-cco:ont00000529 a owl:Class ;
-    rdfs:label "DateIdentifier"@en ;
-    rdfs:subClassOf cco:ont00000073 ;
-    owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( cco:ont00000073 [ a owl:Restriction ;
-                        owl:onProperty cco:ont00001916 ;
-                        owl:someValuesFrom cco:ont00000800 ] ) ],
-        [ a owl:Class ;
-            owl:intersectionOf ( cco:ont00000073 [ a owl:Restriction ;
-                        owl:onProperty cco:ont00001916 ;
-                        owl:someValuesFrom cco:ont00000800 ] ) ] ;
-    skos:altLabel "Day Identifier"@en ;
-    skos:definition "A Temporal Interval Identifier that designates some Day."@en ;
-    skos:exactMatch cco:ont00000529 ;
-    mds:hasStudyStage " General" ;
-    mds:inDomain mdsdom:PlaceHolder,
-        mdsdom:Raster ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
-
-mds:CompositeMaterial a owl:Class ;
-    rdfs:label "CompositeMaterial" ;
-    rdfs:subClassOf mds:Material ;
-    owl:disjointWith mds:MetallicMaterial,
-        mds:PolymericMaterial ;
-    skos:altLabel " " ;
-    skos:definition "A material containing a continuous and dispersed phase, and whose constituent phases, if separated, would be classified under distinct types among ceramic, metallic, or polymeric materials." ;
-    mds:hasStudyStage "Formulation",
-        "Sample" ;
-    mds:inDomain mdsdom:PlaceHolder .
-
 mds:AmorphousPhase a owl:Class ;
     rdfs:label "AmorphousPhase" ;
     rdfs:subClassOf mds:Phase ;
@@ -1303,6 +1211,32 @@ mds:CeramicMaterial a owl:Class ;
     skos:altLabel " " ;
     skos:definition "A material in which all constituent phases are inorganic and nonmetallic, such that none are polymeric or metallic in structure or bonding. The dominant bonding is ionic, covalent, or a combination thereof." ;
     mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:PlaceHolder .
+
+cco:ont00000529 a owl:Class ;
+    rdfs:label "DateIdentifier"@en ;
+    rdfs:subClassOf cco:ont00000073 ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( cco:ont00000073 [ a owl:Restriction ;
+                        owl:onProperty cco:ont00001916 ;
+                        owl:someValuesFrom cco:ont00000800 ] ) ] ;
+    skos:altLabel "DayIdentifier"@en ;
+    skos:definition "A Temporal Interval Identifier that designates some Day."@en ;
+    skos:exactMatch cco:ont00000529 ;
+    mds:hasStudyStage " General" ;
+    mds:inDomain mdsdom:PlaceHolder,
+        mdsdom:Raster ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+mds:CompositeMaterial a owl:Class ;
+    rdfs:label "CompositeMaterial" ;
+    rdfs:subClassOf mds:Material ;
+    owl:disjointWith mds:MetallicMaterial,
+        mds:PolymericMaterial ;
+    skos:altLabel " " ;
+    skos:definition "A material containing a continuous and dispersed phase, and whose constituent phases, if separated, would be classified under distinct types among ceramic, metallic, or polymeric materials." ;
+    mds:hasStudyStage "Formulation",
+        "Sample" ;
     mds:inDomain mdsdom:PlaceHolder .
 
 cco:ont00000958 a owl:Class ;

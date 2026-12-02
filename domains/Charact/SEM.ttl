@@ -14,11 +14,9 @@ mds:AcceleratingVoltage a owl:Class ;
     rdfs:subClassOf mds:ImagingParameter,
         mds:ProcessingParameter ;
     skos:altLabel "",
-        "Acceleration Voltage",
-        "Beam Voltage" ;
-    skos:definition "An imaging parameter describing the electrical potential difference used to accelerate electrons toward a sample."@en,
-        "An imaging parameter describing the electrical potential difference used to accelerate electrons toward a sample. The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en,
-        "The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en ;
+        "AccelerationVoltage",
+        "BeamVoltage" ;
+    skos:definition "The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en ;
     mds:hasStudyStage "Process",
         "Tool" ;
     mds:inDomain mdsdom:EDS,
@@ -71,10 +69,9 @@ mds:BeamCurrent a owl:Class ;
     rdfs:subClassOf mds:ImagingParameter,
         mds:ProcessingParameter ;
     skos:altLabel "",
-        "E-Beam Current",
-        "Electron Beam Current" ;
-    skos:definition "An imaging parameter describing the amount of electrical current carried by the electron beam."@en,
-        "The electric current of an electron beam used in electron beam-based processing operations."@en ;
+        "E-BeamCurrent",
+        "ElectronBeamCurrent" ;
+    skos:definition "An imaging parameter describing the amount of electrical current carried by the electron beam."@en ;
     mds:hasStudyStage "Process",
         "Tool" ;
     mds:inDomain mdsdom:EDS,
@@ -103,10 +100,9 @@ mds:DwellTime a owl:Class ;
     rdfs:subClassOf mds:ImagingParameter,
         mds:ProcessingParameter ;
     skos:altLabel "",
-        "Hold Time",
-        "Soaking Time" ;
-    skos:definition "An imaging parameter describing the length of time the electron beam remains at a single image location during scanning."@en,
-        "The duration for which a material is held at a specific temperature or condition during processing."@en ;
+        "HoldTime",
+        "SoakingTime" ;
+    skos:definition "The duration for which a material is held at a specific temperature or condition during processing."@en ;
     mds:hasStudyStage "Process",
         "Tool" ;
     mds:inDomain mdsdom:MaterialsProcessing,
@@ -139,7 +135,7 @@ mds:GrainBoundary a owl:Class ;
 mds:ImageStitching a owl:Class ;
     rdfs:label "ImageStitching"@en ;
     rdfs:subClassOf mds:ImageProcessing ;
-    skos:altLabel "Image Alignment" ;
+    skos:altLabel "ImageAlignment" ;
     skos:definition ""@en ;
     mds:hasStudyStage "DataProcessing" ;
     mds:inDomain mdsdom:EDS,
@@ -183,9 +179,8 @@ mds:ParticleSize a owl:Class ;
     rdfs:subClassOf mds:AnalysisResult,
         mds:Size ;
     skos:altLabel "",
-        "Particle Size" ;
-    skos:definition "The measured or specified size of the primary particles",
-        "An analysis result representing the characteristic dimension of a particle determined from image analysis or measurement."@en ;
+        "ParticleSize" ;
+    skos:definition "An analysis result representing the characteristic dimension of a particle determined from image analysis or measurement."@en ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
         "Result",
@@ -201,8 +196,7 @@ mds:PixelSize a owl:Class ;
         cco:ont00000738 ;
     skos:altLabel "",
         " " ;
-    skos:definition "Pixel sizeof the detector.",
-        "An imaging parameter describing the physical distance represented by a single pixel in an image."@en ;
+    skos:definition "An imaging parameter describing the physical distance represented by a single pixel in an image."@en ;
     mds:hasStudyStage "Result",
         "Tool" ;
     mds:inDomain mdsdom:PlaceHolder,
@@ -243,9 +237,7 @@ mds:Resolution a owl:Class ;
         " " ;
     skos:broader mds:Recipe,
         cco:ont00000581 ;
-    skos:definition "The ability of the spectrometer to distinguish between closely spaced spectral features i.e smallest difference in wavenumbers.",
-        "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en,
-        "An information content entity specifying the spatial resolution of an analysis dataset."@en ;
+    skos:definition "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en ;
     mds:hasStudyStage "DataProcessing",
         "Result",
         "Tool" ;
@@ -274,12 +266,10 @@ mds:ScanSpeed a owl:Class ;
         mds:ProcessingParameter ;
     skos:altLabel "",
         " ",
-        "Beam Velocity",
-        "Travel Speed" ;
+        "BeamVelocity",
+        "TravelSpeed" ;
     skos:broader mds:Recipe ;
-    skos:definition "The speed range in which the probe moves across a sample",
-        "An imaging parameter describing the rate at which the electron beam scans across a sample surface during image acquisition."@en,
-        "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
+    skos:definition "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
     mds:hasStudyStage "Process",
         "Recipe",
         "Tool" ;
@@ -295,6 +285,14 @@ mds:ScanningElectronMicroscope a owl:Class ;
     skos:altLabel "SEM" ;
     skos:definition "A scanning electron microscope that uses a focused electron beam to generate images and analytical signals from a sample surface." ;
     mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:SEM .
+
+mds:ScanningElectronMicroscopeimage a owl:Class ;
+    rdfs:label "ScanningElectronMicroscopeimage" ;
+    rdfs:subClassOf cco:ont00000702 ;
+    skos:altLabel "SEMImage" ;
+    skos:definition "An image generated from signals collected during a scanning electron microscopy measurement." ;
+    mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:SEM .
 
 mds:SecondaryElectronDetector a owl:Class ;
@@ -373,7 +371,7 @@ mds:ElectronSignal a owl:Class ;
 mds:SEMdetector a owl:Class ;
     rdfs:label "ScanningElectronMicroscopeDetector" ;
     rdfs:subClassOf mds:Detector ;
-    skos:altLabel "SEM Detector" ;
+    skos:altLabel "SEMDetector" ;
     skos:definition "A detector used in a scanning electron microscope to collect signals produced by interactions between an electron beam and a sample." ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:SEM .
@@ -393,14 +391,6 @@ mds:Imagefeature a owl:Class ;
     skos:altLabel "Microstructure" ;
     skos:definition "A distinguishable material feature represented in image data that can be identified or measured through image analysis."@en ;
     mds:hasStudyStage "DataProcessing" ;
-    mds:inDomain mdsdom:SEM .
-
-mds:SEMimage a owl:Class ;
-    rdfs:label "SEMImage" ;
-    rdfs:subClassOf cco:ont00000702 ;
-    skos:altLabel "ScanningElectronMicroscopeimage" ;
-    skos:definition "An image generated from signals collected during a scanning electron microscopy measurement." ;
-    mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:SEM .
 
 mds:ImageProcessing a owl:Class ;

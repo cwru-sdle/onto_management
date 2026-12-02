@@ -50,8 +50,8 @@ mds:BifacialConfiguration a owl:Class ;
 mds:CarrierLifetime a owl:Class ;
     rdfs:label "MinorityCarrierLifetime"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Charge Carrier Lifetime"@en,
-        "Minority Charge Carrier Lifetime"@en ;
+    skos:altLabel "ChargeCarrierLifetime"@en,
+        "MinorityChargeCarrierLifetime"@en ;
     skos:definition "A temporal electronic quality that characterizes the average duration for which a minority charge carrier exists in a semiconductor before recombination."@en ;
     mds:hasStudyStage "Analysis",
         "Result",
@@ -65,7 +65,7 @@ mds:ElectricPower a owl:Class ;
     rdfs:label "ElectricPower"@en ;
     rdfs:subClassOf mds:ElectricalCharacterization ;
     skos:altLabel "Current-Voltage",
-        "Electrical Power",
+        "ElectricalPower",
         "IV" ;
     skos:definition "A characterization method for solar cells that measures the rate at which electrical energy is transferred by an electric circuit, which is directly proportional to the potential difference across a circuit (V) and the current flowing through it (I)." ;
     mds:hasStudyStage "Characterization",
@@ -121,18 +121,6 @@ mds:Glass a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001,
         mds:Material ;
     owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
-                        owl:allValuesFrom mds:AmorphousPhase ;
-                        owl:onProperty mds:hasPhase ] ) ],
-        [ a owl:Class ;
-            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
-                        owl:allValuesFrom mds:AmorphousPhase ;
-                        owl:onProperty mds:hasPhase ] ) ],
-        [ a owl:Class ;
-            owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
-                        owl:allValuesFrom mds:AmorphousPhase ;
-                        owl:onProperty mds:hasPhase ] ) ],
-        [ a owl:Class ;
             owl:intersectionOf ( mds:CeramicMaterial [ a owl:Restriction ;
                         owl:allValuesFrom mds:AmorphousPhase ;
                         owl:onProperty mds:hasPhase ] ) ] ;
@@ -206,14 +194,11 @@ mds:OpenCircuitVoltage a owl:Class ;
     rdfs:subClassOf mds:AnalyticalResult,
         mds:ElectricalCharacterization,
         mds:Voltage ;
-    skos:altLabel " Voc",
-        "Suns-Voc",
+    skos:altLabel "Suns-Voc",
+        "Voc",
         "VoltageOpenCircuit",
         "voc" ;
-    skos:definition "A characterization method for solar cells that measures the open-circuit voltage (Voc) as a function of incident light intensity, expressed in suns.",
-        "A characterization method for solar cells that measures the open-circuit voltage (Voc) as a function of incident light intensity, expressed in suns. The open circuit voltage measured by a current voltage process. Voltage potential across the postive and negative terminal under irradiation when zero current flows in or out of the terminals.",
-        "The open circuit voltage measured by a current voltage process.",
-        "Voltage potential across the postive and negative terminal under irradiation when zero current flows in or out of the terminals." ;
+    skos:definition "Voltage potential across the postive and negative terminal under irradiation when zero current flows in or out of the terminals." ;
     mds:hasStudyStage "Characterization",
         "Result",
         "Sample",
@@ -222,25 +207,10 @@ mds:OpenCircuitVoltage a owl:Class ;
         mdsdom:PV-Cell,
         mdsdom:PV-Module .
 
-mds:OpticalAbsorption a owl:Class ;
-    rdfs:label "OpticalAbsorption"@en ;
-    rdfs:subClassOf cco:OpticalProperty ;
-    skos:altLabel "Light Absorption"@en,
-        "Radiant Energy Absorption"@en ;
-    skos:definition "An optical quality that characterizes the extent to which a material absorbs incident electromagnetic radiation."@en ;
-    mds:hasStudyStage "Analysis",
-        "Formulation",
-        "Result",
-        "Sample" ;
-    mds:inDomain mdsdom:Formulation,
-        mdsdom:General,
-        mdsdom:PV-Cell,
-        mdsdom:PV-Module .
-
 mds:PVInverter a owl:Class ;
     rdfs:label "PVInverter"@en ;
     rdfs:subClassOf mds:SystemComponent ;
-    skos:altLabel "Photovoltaics Inverter"@en ;
+    skos:altLabel "PhotovoltaicsInverter"@en ;
     skos:definition "A type of power inverter which converts the variable direct current (DC) output of a photovoltaic solar panel into a utility frequency alternating current (AC) "@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:PV-Module,
@@ -249,7 +219,7 @@ mds:PVInverter a owl:Class ;
 mds:PVModule a owl:Class ;
     rdfs:label "PVModule"@en ;
     rdfs:subClassOf mds:SystemComponent ;
-    skos:altLabel "Solar Panel"@en ;
+    skos:altLabel "SolarPanel"@en ;
     skos:closeMatch cco:ont00000843 ;
     skos:definition "A photovoltaic module: a collection of solar cell circuits sealed in an environmentally protective laminate, the smallest field-replaceable generating unit of a PV array (e.g., SolarWorld SW 240 poly)."@en ;
     mds:hasStudyStage "Sample" ;
@@ -293,8 +263,8 @@ mds:RefractiveIndex a owl:Class ;
 mds:SheetResistance a owl:Class ;
     rdfs:label "SheetResistance"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Electrical Sheet Resistance"@en,
-        "Resistance Per Square"@en ;
+    skos:altLabel "ElectricalSheetResistance"@en,
+        "ResistancePerSquare"@en ;
     skos:definition "An electrical quality that characterizes the resistance of a thin sheet or film independently of the lateral dimensions of the measured square."@en ;
     mds:hasStudyStage "Analysis",
         "Result",
@@ -319,9 +289,9 @@ mds:Sweep a owl:Class ;
 mds:WaterVaporTransmissionRate a owl:Class ;
     rdfs:label "WaterVaporTransmissionRate"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Moisture Vapor Transmission Rate"@en,
+    skos:altLabel "MoistureVaporTransmissionRate"@en,
         "WVTR"@en,
-        "Water Vapour Transmission Rate"@en ;
+        "WaterVapourTransmissionRate"@en ;
     skos:definition "A transport quality that characterizes the quantity of water vapor transmitted through a material per unit area during a specified period of time."@en ;
     mds:hasStudyStage "Analysis",
         "Result",
@@ -352,8 +322,8 @@ mds:Encapsulant a owl:Class ;
 mds:ScreenPrintingProcess a owl:Class ;
     rdfs:label "ScreenPrintingProcess"@en ;
     rdfs:subClassOf cco:ArtifactDesign ;
-    skos:altLabel "Photovoltaic Screen Printing"@en,
-        "Screen Printing"@en ;
+    skos:altLabel "PhotovoltaicScreenPrinting"@en,
+        "ScreenPrinting"@en ;
     skos:definition "A materials-processing operation in which a patterned screen is used to deposit a paste, ink, or other printable material onto a photovoltaic cell or related component."@en ;
     mds:hasStudyStage "MaterialsProcessing",
         "Synthesis" ;

@@ -39,7 +39,7 @@ mds:RamanIntensityAtBand1416 a owl:Class ;
 
 mds:RamanSpectraLaserWavelength a owl:Class ;
     rdfs:label "Ramanspectralaserwavelength"@en ;
-    rdfs:subClassOf mds:Wavelength ;
+    rdfs:subClassOf cco:ont00000313 ;
     skos:definition "The laser wavelength used to collect Raman spectra across different positions on a sample. "@en ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:RamanMapping .

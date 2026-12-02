@@ -103,7 +103,7 @@ mds:EndTime a owl:Class ;
 mds:ExposureChamberWireGrate a owl:Class ;
     rdfs:label "ExposureChamberWireGrate"@en ;
     rdfs:subClassOf cco:ont00001042 ;
-    skos:altLabel "Exposure Chamber Sample Rack"@en ;
+    skos:altLabel "ExposureChamberSampleRack"@en ;
     skos:definition "An Equipment Mount on which a sample or sample holder rests during testing within a exposure chamber."@en ;
     skos:example "Wire grate in an exposure chamber; wire grate in a high temperature oven"@en ;
     mds:hasStudyStage "Tool"@en ;
@@ -116,8 +116,7 @@ mds:ExposureStepTime a owl:Class ;
         mds:ExposureTime ;
     skos:altLabel " ",
         "ExposureStepTime" ;
-    skos:definition "Exposure step time in hours.",
-        "Number of hours have been exposed to an accelerated exposure chamber" ;
+    skos:definition "Exposure step time in hours." ;
     mds:hasStudyStage " Modeling",
         "Recipe" ;
     mds:inDomain mdsdom:Accelerated,
@@ -221,10 +220,7 @@ mds:LightRange a owl:Class ;
     rdfs:subClassOf obo:BFO_0000019,
         cco:ont00000965 ;
     skos:altLabel "LightRange" ;
-    skos:definition "Range of light levels that can be used",
-        "Range of light levels that can be used.",
-        "The controlled UV/visible phase during the exposure",
-        "The controlled UV/visible phase during the exposure." ;
+    skos:definition "Range of light levels that can be used." ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:Accelerated,
         mdsdom:Profilometry .
@@ -250,9 +246,9 @@ mds:LoadResistance a owl:Class ;
 mds:PhotovoltaicModuleID a owl:Class ;
     rdfs:label "PhotovoltaicModuleID" ;
     rdfs:subClassOf mds:SampleID ;
-    skos:altLabel "Module ID",
-        "PV Module ID",
-        "Photovoltaic Module ID" ;
+    skos:altLabel "ModuleID",
+        "PVModuleID",
+        "PhotovoltaicModuleID" ;
     skos:definition "Unique identifier given to solar panel." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:Accelerated,
@@ -322,7 +318,7 @@ mds:SampleHolder a owl:Class ;
 mds:SampleHolderCase a owl:Class ;
     rdfs:label "SampleHolderCase"@en ;
     rdfs:subClassOf cco:ont00001042 ;
-    skos:altLabel "Sample Holder Cage"@en ;
+    skos:altLabel "SampleHolderCage"@en ;
     skos:definition "An Equipment Mount in which a sample and/or sample holder is contained during electrical testing."@en ;
     mds:hasStudyStage "Tool"@en ;
     mds:inDomain mdsdom:Accelerated .
@@ -497,7 +493,7 @@ mds:YellownessIndex a owl:Class ;
 mds:ExposureChamber a owl:Class ;
     rdfs:label "ExposureChamber"@en ;
     rdfs:subClassOf cco:ont00000453 ;
-    skos:altLabel "Environment Control Chamber"@en ;
+    skos:altLabel "EnvironmentControlChamber"@en ;
     skos:definition "An Environment Control System which is intended to expose some sample to an environment other that its ambient environment."@en ;
     mds:hasStudyStage "Tool"@en ;
     mds:inDomain mdsdom:Accelerated .
@@ -573,8 +569,7 @@ mds:Humidity a owl:Class ;
     rdfs:subClassOf obo:BFO_0000019,
         cco:Quality ;
     skos:altLabel " " ;
-    skos:definition "A Quality that inheres in an environment depending on the quantity of water vapor in the environment",
-        "A Quality that inheres in an environment depending on the quantity of water vapor in the environment. "@en ;
+    skos:definition "A Quality that inheres in an environment depending on the quantity of water vapor in the environment. "@en ;
     mds:hasStudyStage "Exposure",
         "MaterialsProcessing",
         "Result",
@@ -604,7 +599,7 @@ mds:RelativeHumidity a owl:Class ;
 mds:ExposureChamberLight a owl:Class ;
     rdfs:label "ExposureChamberLight"@en ;
     rdfs:subClassOf cco:ont00000236 ;
-    skos:altLabel "Exposure Chamber Lamp"@en ;
+    skos:altLabel "ExposureChamberLamp"@en ;
     skos:definition "A Lighting System which resides within an exposure chamber."@en ;
     mds:hasStudyStage "Tool"@en ;
     mds:inDomain mdsdom:Accelerated .
@@ -614,8 +609,7 @@ mds:ExposureStep a owl:Class ;
     rdfs:comment "Baseline sample (without any additive) " ;
     rdfs:subClassOf obo:OBI_0000094 ;
     skos:altLabel "ExposureStep" ;
-    skos:definition "In a step-wise study, the Exposure step defines a pre-defined time that a sample has been exposed under some environemental stressor conditions.",
-        "In a step-wise study, the exposure step defines a pre-defined time that a sample has been exposed under some experimental stressor conditions." ;
+    skos:definition "In a step-wise study, the exposure step defines a pre-defined time that a sample has been exposed under some experimental stressor conditions." ;
     mds:hasStudyStage "Exposure",
         "Recipe" ;
     mds:inDomain mdsdom:Accelerated .

@@ -13,7 +13,7 @@ mds:Ontology a owl:Ontology ;
     dcterms:description "MDS-Onto is a domain (low) level ontology that describes terms in Materials Data Science." ;
     dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
     dcterms:title "MDS-Onto" ;
-    owl:versionInfo "0.3.1.70" .
+    owl:versionInfo "0.3.1.72" .
 
 mds:hasStudyStage a owl:AnnotationProperty ;
     rdfs:label "hasStudyStage" .
@@ -72,10 +72,15 @@ mdsdom:Electrical a owl:Class ;
     rdfs:subClassOf mdsdom:Charact ;
     skos:definition "…"@en .
 
+mdsdom:ElectronicComponents a owl:Class ;
+    rdfs:label "ElectronicComponents"@en ;
+    rdfs:subClassOf mdsdom:BuiltEnv ;
+    skos:definition "…"@en .
+
 mdsdom:EnerMat a owl:Class ;
     rdfs:label "EnergeticMaterials"@en ;
     rdfs:subClassOf mdsdom:Chem ;
-    skos:altLabel "Ener Mat" ;
+    skos:altLabel "EnerMat" ;
     skos:definition "…"@en .
 
 mdsdom:FTIR a owl:Class ;
@@ -103,7 +108,7 @@ mdsdom:GeoOutageOnto a owl:Class ;
     rdfs:label "GeoOutageOnto"@en ;
     rdfs:subClassOf mdsdom:Geo ;
     skos:altLabel "GOO",
-        "Geo Outage Onto" ;
+        "GeoOutageOnto" ;
     skos:definition "…"@en .
 
 mdsdom:Interdig a owl:Class ;
@@ -135,19 +140,19 @@ mdsdom:Optical a owl:Class ;
 mdsdom:PV-Cell a owl:Class ;
     rdfs:label "PV-Cell"@en ;
     rdfs:subClassOf mdsdom:BuiltEnv ;
-    skos:altLabel "PV Cell" ;
+    skos:altLabel "PVCell" ;
     skos:definition "…"@en .
 
 mdsdom:PV-Module a owl:Class ;
     rdfs:label "PV-Module"@en ;
     rdfs:subClassOf mdsdom:BuiltEnv ;
-    skos:altLabel "PV Site" ;
+    skos:altLabel "PVSite" ;
     skos:definition "…"@en .
 
 mdsdom:PV-Site a owl:Class ;
     rdfs:label "PV-Site"@en ;
     rdfs:subClassOf mdsdom:BuiltEnv ;
-    skos:altLabel "PV Site" ;
+    skos:altLabel "PVSite" ;
     skos:definition "…"@en .
 
 mdsdom:PlaceHolder a owl:Class ;
@@ -188,6 +193,11 @@ mdsdom:SEM a owl:Class ;
 mdsdom:Satellite a owl:Class ;
     rdfs:label "Satellite"@en ;
     rdfs:subClassOf mdsdom:Geo ;
+    skos:definition "…"@en .
+
+mdsdom:Spider a owl:Class ;
+    rdfs:label "Spider"@en ;
+    rdfs:subClassOf mdsdom:Biology ;
     skos:definition "…"@en .
 
 mdsdom:UQ a owl:Class ;
@@ -232,16 +242,13 @@ cco:ont00001760 a owl:AnnotationProperty ;
     skos:definition "An annotation property that links a class, property, or named individual to the URI of the ontology where it is located."@en ;
     cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
 
-skos:altLabel a owl:AnnotationProperty ;
-    rdfs:label "altLabel" ;
-    skos:exactMatch skos:altLabel .
-
-skos:definition a owl:AnnotationProperty ;
-    rdfs:label "definition" ;
-    skos:exactMatch skos:definition .
-
 mdsdom:Analysis a owl:Class ;
     rdfs:label "Analysis"@en ;
+    skos:definition "…"@en .
+
+mdsdom:Biology a owl:Class ;
+    rdfs:label "Biology"@en ;
+    skos:altLabel "Vio" ;
     skos:definition "…"@en .
 
 mdsdom:Exposure a owl:Class ;

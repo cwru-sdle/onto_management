@@ -260,8 +260,7 @@ mds:Correction a owl:Class ;
     rdfs:label "Correction" ;
     rdfs:subClassOf cco:ont00001158 ;
     skos:altLabel " " ;
-    skos:definition "The process of adjusting the spectral data to account for any instrumental factor like baseline correction.",
-        "The process of adjusting the spectral data to account for any instrumental factor like baseline correction."@en ;
+    skos:definition "The process of adjusting the spectral data to account for any instrumental factor like baseline correction." ;
     skos:exactMatch mds:Correction ;
     mds:hasStudyStage "Analysis",
         "DataProcessing" ;

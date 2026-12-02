@@ -1,5 +1,5 @@
 @prefix cco: <https://www.commoncoreontologies.org/> .
-@prefix lpbfo: <https://www.emi.fraunhofer.de/ontologies/LPBFO#> .
+@prefix lpobo: <https://www.emi.fraunhofer.de/ontologies/LPBFO#> .
 @prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
 @prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
@@ -7,42 +7,6 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-mds:CaptureRateMax a owl:Class ;
-    rdfs:label "CaptureRateMax" ;
-    rdfs:subClassOf obo:BFO_0000001 ;
-    skos:altLabel " " ;
-    skos:broader mds:Recipe ;
-    skos:definition " " ;
-    mds:hasStudyStage "Recipe" ;
-    mds:inDomain mdsdom:Pyrometry .
-
-mds:CaptureRateMin a owl:Class ;
-    rdfs:label "CaptureRateMin" ;
-    rdfs:subClassOf obo:BFO_0000001 ;
-    skos:altLabel " " ;
-    skos:broader mds:Recipe ;
-    skos:definition " " ;
-    mds:hasStudyStage "Recipe" ;
-    mds:inDomain mdsdom:Pyrometry .
-
-mds:CellCutType a owl:Class ;
-    rdfs:label "CellCutType" ;
-    rdfs:subClassOf mds:CellProperty ;
-    skos:altLabel " " ;
-    skos:broader mds:Sample ;
-    skos:definition " " ;
-    mds:hasStudyStage "Sample" ;
-    mds:inDomain mdsdom:Pyrometry .
-
-mds:CellTechnologyType a owl:Class ;
-    rdfs:label "CellTechnologyType" ;
-    rdfs:subClassOf mds:CellProperty ;
-    skos:altLabel " " ;
-    skos:broader mds:Sample ;
-    skos:definition "Cell technology (PERC, TOPCon, Al-BSF, CdTe, CIGS, etc)" ;
-    mds:hasStudyStage "Sample" ;
-    mds:inDomain mdsdom:Pyrometry .
 
 mds:DetectionWavelength a owl:Class ;
     rdfs:label "DetectionWavelength" ;
@@ -62,52 +26,6 @@ mds:EnergyUsed a owl:Class ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Pyrometry .
 
-mds:FileExtension a owl:Class ;
-    rdfs:label "FileExtension" ;
-    rdfs:subClassOf obo:BFO_0000001 ;
-    skos:altLabel " " ;
-    skos:broader mds:AnalyticalResult ;
-    skos:definition " " ;
-    mds:hasStudyStage "Recipe" ;
-    mds:inDomain mdsdom:Pyrometry .
-
-mds:FilterType a owl:Class ;
-    rdfs:label "FilterType" ;
-    rdfs:subClassOf obo:BFO_0000001 ;
-    skos:altLabel " " ;
-    skos:broader cco:ont00000581 ;
-    skos:definition " " ;
-    mds:hasStudyStage "Tool" ;
-    mds:inDomain mdsdom:Pyrometry .
-
-mds:FocalDistance a owl:Class ;
-    rdfs:label "FocalDistance" ;
-    rdfs:subClassOf obo:BFO_0000001 ;
-    skos:altLabel " " ;
-    skos:broader cco:ont00000581 ;
-    skos:definition " " ;
-    mds:hasStudyStage "Recipe" ;
-    mds:inDomain mdsdom:Pyrometry .
-
-mds:FrameRate a owl:Class ;
-    rdfs:label "FrameRate" ;
-    rdfs:subClassOf obo:BFO_0000001 ;
-    skos:altLabel " " ;
-    skos:broader mds:Recipe ;
-    skos:definition " " ;
-    mds:hasStudyStage "Recipe" ;
-    mds:inDomain mdsdom:Pyrometry .
-
-mds:Geometry a owl:Class ;
-    rdfs:label "Geometry" ;
-    rdfs:subClassOf obo:BFO_0000019,
-        obo:BFO_0000024 ;
-    skos:altLabel " " ;
-    skos:broader mds:Sample ;
-    skos:definition "The abstract mathematical definiton of the sapaila aspect of Geospatial Feature" ;
-    mds:hasStudyStage "Sample" ;
-    mds:inDomain mdsdom:Pyrometry .
-
 mds:HatchDistance a owl:Class ;
     rdfs:label "HatchDistance",
         "HatchDistance"@en ;
@@ -117,7 +35,7 @@ mds:HatchDistance a owl:Class ;
     skos:altLabel " " ;
     skos:broader mds:Recipe ;
     skos:definition "Distance between the scan vectors during the additive manufacturing process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00504 ;
+    skos:exactMatch lpobo:LPBFO_00504 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF,
         mdsdom:Pyrometry .
@@ -199,9 +117,7 @@ mds:Resolution a owl:Class ;
         " " ;
     skos:broader mds:Recipe,
         cco:ont00000581 ;
-    skos:definition "The ability of the spectrometer to distinguish between closely spaced spectral features i.e smallest difference in wavenumbers.",
-        "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en,
-        "An information content entity specifying the spatial resolution of an analysis dataset."@en ;
+    skos:definition "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en ;
     mds:hasStudyStage "DataProcessing",
         "Result",
         "Tool" ;
@@ -322,10 +238,7 @@ mds:WavelengthRange a owl:Class ;
         "SpectralRange",
         "WavebandRange" ;
     skos:broader mds:Recipe ;
-    skos:definition "The span of electromagnetic wavelengths that the instrument can measure.",
-        "The span of infrared wavelengths that the instrument can measure.",
-        "The spectral range captured by the band,",
-        "The wavelength range the particular beamline can cover." ;
+    skos:definition "The span of electromagnetic wavelengths that the instrument can measure." ;
     skos:exactMatch mds:WavelengthRange ;
     mds:hasStudyStage " General",
         "Recipe" ;

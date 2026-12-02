@@ -19,9 +19,9 @@ mds:AverageTrainingTime a owl:Class ;
 mds:CategoricalEncoding a owl:Class ;
     rdfs:label "CategoricalEncoding" ;
     rdfs:subClassOf mds:FeatureEncoding ;
-    skos:altLabel "Categorical Feature Encoding",
-        "One-Hot Encoding",
-        "Categorical Variable Encoding"@en ;
+    skos:altLabel "CategoricalFeatureEncoding",
+        "One-HotEncoding",
+        "CategoricalVariableEncoding"@en ;
     skos:definition "A feature encoding algorithm that transforms categorical variables into numerical representations suitable for computational analysis."@en ;
     mds:hasStudyStage "DataProcessing" ;
     mds:inDomain mdsdom:UQ .
@@ -54,8 +54,8 @@ mds:DiffractionImage a owl:Class ;
 mds:FullDataset a owl:Class ;
     rdfs:label "FullDataset"@en ;
     rdfs:subClassOf mds:AnalysisDataset ;
-    skos:altLabel "Complete Analysis Dataset"@en,
-        "Full Data"@en ;
+    skos:altLabel "CompleteAnalysisDataset"@en,
+        "FullData"@en ;
     skos:definition "An analysis dataset containing the full representation of the original dataset for computational analysis."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:UQ .
@@ -63,7 +63,7 @@ mds:FullDataset a owl:Class ;
 mds:KernelName a owl:Class ;
     rdfs:label "KernelName"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Kernel Identifier"@en ;
+    skos:altLabel "KernelIdentifier"@en ;
     skos:definition "The name of a kernel function used by a kernel-using analysis process."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:Analysis,
@@ -72,7 +72,7 @@ mds:KernelName a owl:Class ;
 mds:LowerBound a owl:Class ;
     rdfs:label "LowerBound"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Prediction Interval Lower Bound" ;
+    skos:altLabel "PredictionIntervalLowerBound" ;
     skos:definition "The lower bound of a prediction interval."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Analysis,
@@ -99,7 +99,7 @@ mds:MeanStandardizedLogLoss a owl:Class ;
 mds:Model a owl:Class ;
     rdfs:label "Quadratic"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Scientific Modeling" ;
+    skos:altLabel "ScientificModeling" ;
     skos:definition " Representation of an idea, an object or even a process or a system that is used to describe and explain phenomena(wikipedia)" ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PV-Site,
@@ -166,7 +166,7 @@ mds:PCABasedGaussianProcessRegression a owl:Class ;
 mds:PredictionMean a owl:Class ;
     rdfs:label "PredictionMean"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Predictive Mean" ;
+    skos:altLabel "PredictiveMean" ;
     skos:definition "The mean of the predictive distribution produced by a probabilistic model."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Analysis,
@@ -175,7 +175,7 @@ mds:PredictionMean a owl:Class ;
 mds:PredictionVariance a owl:Class ;
     rdfs:label "PredictionVariance"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Predictive Variance" ;
+    skos:altLabel "PredictiveVariance" ;
     skos:definition "The variance of the predictive distribution produced by a probabilistic model."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Analysis,
@@ -184,8 +184,8 @@ mds:PredictionVariance a owl:Class ;
 mds:ReducedDataset a owl:Class ;
     rdfs:label "ReducedDataset"@en ;
     rdfs:subClassOf mds:AnalysisDataset ;
-    skos:altLabel "Reduced Analysis Dataset"@en,
-        "Reduced Data"@en ;
+    skos:altLabel "ReducedAnalysisDataset"@en,
+        "ReducedData"@en ;
     skos:definition "An analysis dataset containing a reduced representation of the original dataset for computational analysis."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:UQ .
@@ -200,9 +200,7 @@ mds:Resolution a owl:Class ;
         " " ;
     skos:broader mds:Recipe,
         cco:ont00000581 ;
-    skos:definition "The ability of the spectrometer to distinguish between closely spaced spectral features i.e smallest difference in wavenumbers.",
-        "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en,
-        "An information content entity specifying the spatial resolution of an analysis dataset."@en ;
+    skos:definition "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en ;
     mds:hasStudyStage "DataProcessing",
         "Result",
         "Tool" ;
@@ -244,8 +242,8 @@ mds:TrendCoefficient a owl:Class ;
 mds:UQAnalysisResult a owl:Class ;
     rdfs:label "UQAnalysisResult"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "UQ Analysis Result"@en,
-        "Uncertainty Quantification Analysis Result"@en ;
+    skos:altLabel "UQAnalysisResult"@en,
+        "UncertaintyQuantificationAnalysisResult"@en ;
     skos:definition "An information content entity generated as the result of an uncertainty quantification analysis process."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:UQ .
@@ -253,7 +251,7 @@ mds:UQAnalysisResult a owl:Class ;
 mds:UpperBound a owl:Class ;
     rdfs:label "UpperBound"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Prediction Interval Upper Bound" ;
+    skos:altLabel "PredictionIntervalUpperBound" ;
     skos:definition "The upper bound of a prediction interval."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Analysis,
@@ -318,7 +316,7 @@ mds:hasWeightDecay a owl:ObjectProperty ;
 mds:BatchSize a owl:Class ;
     rdfs:label "BatchSize"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Mini-batch Size" ;
+    skos:altLabel "Mini-batchSize" ;
     skos:definition "The number of training samples processed in a single optimization step during model training."@en ;
     mds:hasStudyStage "Modeling" ;
     mds:inDomain mdsdom:Analysis,
@@ -327,7 +325,7 @@ mds:BatchSize a owl:Class ;
 mds:EmbeddingDimension a owl:Class ;
     rdfs:label "EmbeddingDimension"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Latent Dimension" ;
+    skos:altLabel "LatentDimension" ;
     skos:definition "The dimensionality of the learned feature embedding produced by a feature learning process."@en ;
     mds:hasStudyStage "Modeling" ;
     mds:inDomain mdsdom:Analysis,
@@ -336,8 +334,8 @@ mds:EmbeddingDimension a owl:Class ;
 mds:FeatureEncoding a owl:Class ;
     rdfs:label "FeatureEncoding" ;
     rdfs:subClassOf cco:ont00000653 ;
-    skos:altLabel "Feature Encoding",
-        "Feature Representation"@en ;
+    skos:altLabel "FeatureEncoding",
+        "FeatureRepresentation"@en ;
     skos:definition "An algorithm that transforms existing features or variables into numerical representations suitable for computational analysis."@en ;
     mds:hasStudyStage "DataProcessing" ;
     mds:inDomain mdsdom:UQ .
@@ -345,7 +343,7 @@ mds:FeatureEncoding a owl:Class ;
 mds:LearningRate a owl:Class ;
     rdfs:label "LearningRate"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Step Size" ;
+    skos:altLabel "StepSize" ;
     skos:definition "The optimization step size used during model training."@en ;
     mds:hasStudyStage "Modeling" ;
     mds:inDomain mdsdom:Analysis,
@@ -361,7 +359,7 @@ mds:NonKernelUsingUQAnalysisProcess a owl:Class ;
 mds:NumberOfEpochs a owl:Class ;
     rdfs:label "NumberofEpochs"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Training Epochs" ;
+    skos:altLabel "TrainingEpochs" ;
     skos:definition "The number of training epochs used during model training."@en ;
     mds:hasStudyStage "Modeling" ;
     mds:inDomain mdsdom:Analysis,
@@ -370,7 +368,7 @@ mds:NumberOfEpochs a owl:Class ;
 mds:NumberOfPrincipalComponents a owl:Class ;
     rdfs:label "NumberofPrincipalComponents"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Retained Principal Components" ;
+    skos:altLabel "RetainedPrincipalComponents" ;
     skos:definition "The number of principal components retained after principal component analysis."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:Analysis,
@@ -387,7 +385,7 @@ mds:RegressionMethod a owl:Class ;
 mds:VarianceExplainedThreshold a owl:Class ;
     rdfs:label "VarianceExplainedThreshold"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Explained Variance Threshold" ;
+    skos:altLabel "ExplainedVarianceThreshold" ;
     skos:definition "The cumulative proportion of variance that must be explained by the retained principal components."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:Analysis,
@@ -396,7 +394,7 @@ mds:VarianceExplainedThreshold a owl:Class ;
 mds:WeightDecay a owl:Class ;
     rdfs:label "WeightDecay"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "L2 Regularization" ;
+    skos:altLabel "L2Regularization" ;
     skos:definition "The weight decay regularization parameter used during model training."@en ;
     mds:hasStudyStage "Modeling" ;
     mds:inDomain mdsdom:Analysis,
@@ -405,9 +403,9 @@ mds:WeightDecay a owl:Class ;
 mds:AnalysisDataset a owl:Class ;
     rdfs:label "AnalysisDataset"@en ;
     rdfs:subClassOf mds:Dataset ;
-    skos:altLabel "Analysis Data"@en,
-        "Analysis Dataset"@en,
-        "Resolution Dataset"@en ;
+    skos:altLabel "AnalysisData"@en,
+        "AnalysisDataset"@en,
+        "ResolutionDataset"@en ;
     skos:definition "An information content entity containing data used as input to, or generated during, a computational analysis."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:Analysis,
@@ -433,8 +431,8 @@ mds:KernelUsingUQAnalysisProcess a owl:Class ;
 mds:UQAnalysisProcess a owl:Class ;
     rdfs:label "UQAnalysisProcess"@en ;
     rdfs:subClassOf mds:Analysis ;
-    skos:altLabel "UQ Analysis Process"@en,
-        "Uncertainty Quantification Analysis Process"@en ;
+    skos:altLabel "UQAnalysisProcess"@en,
+        "UncertaintyQuantificationAnalysisProcess"@en ;
     skos:definition "An analysis process that estimates, characterizes, propagates, or evaluates uncertainty associated with computational models, data, or predictions."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:UQ .
@@ -444,7 +442,7 @@ mds:PrincipalComponentAnalysis a owl:Class ;
     rdfs:subClassOf mds:FeatureExtraction ;
     skos:altLabel "PCA",
         "PCs",
-        "Principal Component Analysis"@en ;
+        "PrincipalComponentAnalysis"@en ;
     skos:definition "A feature extraction process that transforms high-dimensional data into a lower-dimensional representation using orthogonal principal components while preserving as much variance as possible."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:UQ .
@@ -453,9 +451,9 @@ mds:DeepFeatureLearning a owl:Class ;
     rdfs:label "DeepFeatureLearning" ;
     rdfs:subClassOf mds:FeatureExtraction ;
     skos:altLabel "DNNs",
-        "Deep Feature Learning",
-        "Deep Neural Networks",
-        "Neural Network Feature Extraction"@en ;
+        "DeepFeatureLearning",
+        "DeepNeuralNetworks",
+        "NeuralNetworkFeatureExtraction"@en ;
     skos:definition "A feature extraction process that uses a deep neural network to learn hierarchical feature representations from input data."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:UQ .

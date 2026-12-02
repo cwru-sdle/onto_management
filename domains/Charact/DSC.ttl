@@ -12,8 +12,8 @@ mds:CoolingRate a owl:Class ;
     qudt:applicableUnit unit:K-PER-SEC ;
     rdfs:subClassOf mds:AnnealingParameter,
         mds:ProcessingParameter ;
-    skos:altLabel "Quench Rate",
-        "Solidification Rate" ;
+    skos:altLabel "QuenchRate",
+        "SolidificationRate" ;
     skos:definition "The rate at which a material is cooled during or after a processing operation."@en ;
     mds:hasStudyStage "MaterialsProcessing",
         "Process" ;
@@ -38,8 +38,8 @@ mds:HeatingRate a owl:Class ;
     rdfs:label "HeatingRate"@en ;
     qudt:applicableUnit unit:K-PER-SEC ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Ramp Rate",
-        "Temperature Ramp Rate" ;
+    skos:altLabel "RampRate",
+        "TemperatureRampRate" ;
     skos:definition "The rate at which temperature is increased during a heating step in thermal processing."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:DSC,

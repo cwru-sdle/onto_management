@@ -45,7 +45,7 @@ chmod +x .git/hooks/pre-commit
 ```
 
 ### 4. Initialize the Domain Files (First Run Only)
-If the `domains/` directory has not been populated yet, split `MDS-Onto.ttl` into its hierarchical Named Graph files:
+If the `domains/` directory has not been populated yet, split `MDS_Onto.ttl` into its hierarchical Named Graph files:
 ```bash
 ./run_pipeline.sh split
 ```
@@ -57,10 +57,11 @@ If the `domains/` directory has not been populated yet, split `MDS-Onto.ttl` int
 ```text
 onto_management/
 ├── run_pipeline.sh                 # Master CLI orchestrator (split, build, audit, validate)
-├── MDS-Onto.ttl                    # Compiled master ontology (grouped by sub-domain)
+├── MDS_Onto.ttl                    # Compiled master ontology (grouped by sub-domain)
 ├── shapes.ttl                      # SHACL structural constraints (requires label & definition)
 ├── src/
 │   ├── app.py                      # Lightweight Flask web form for submitting new terms
+│   ├── bulk_ingest.py              # Bulk ingestion for submitting new terms to MDS-Onto 
 │   ├── mds_onto_manager.py         # Named Graph splitter & grouped Turtle compiler
 │   └── check_domain_conflicts.py   # Cross-domain definition, label & hierarchy auditor
 ├── domains/                        # ⭐ SINGLE SOURCE OF TRUTH (Edit files here!)

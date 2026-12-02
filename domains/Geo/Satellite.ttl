@@ -127,7 +127,6 @@ mds:TemporalResolution a owl:Class ;
     skos:altLabel "TimeInterval",
         "TimeResolution" ;
     skos:definition " ",
-        "The frequency of coverage of a geographic location by images or data.",
         "The precision of a measurement, sensor, or system with respect to time, defining how frequently data is captured or how rapidly changes can be detected." ;
     skos:exactMatch mds:TemporalResolution ;
     mds:hasStudyStage " General" ;

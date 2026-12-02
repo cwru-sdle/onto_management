@@ -1,6 +1,6 @@
 @prefix cco: <https://www.commoncoreontologies.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix lpbfo: <https://www.emi.fraunhofer.de/ontologies/LPBFO#> .
+@prefix lpobo: <https://www.emi.fraunhofer.de/ontologies/LPBFO#> .
 @prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
 @prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
@@ -28,7 +28,7 @@ mds:Anodizing a owl:Class ;
             owl:someValuesFrom mds:SolutionType ],
         mds:MaterialsProcessing ;
     skos:altLabel "Anodization",
-        "Electrolytic Passivation" ;
+        "ElectrolyticPassivation" ;
     skos:definition "An electrochemical process that converts the metal surface into a decorative, durable, corrosion-resistant, anodic oxide finish."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -42,8 +42,8 @@ mds:ArcMelting a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:ArcVoltage ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Arc Furnace Melting",
-        "Electric Arc Melting" ;
+    skos:altLabel "ArcFurnaceMelting",
+        "ElectricArcMelting" ;
     skos:definition "A melting process that uses an electric arc between an electrode and the material being melted to generate intense heat for melting metals and alloys."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -52,9 +52,6 @@ mds:BallMilling a owl:Class ;
     rdfs:label "BallMilling"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty mds:hasProcessingParameter ;
-            owl:someValuesFrom mds:BallMaterial ],
-        [ a owl:Restriction ;
-            owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:MillingSpeed ],
         [ a owl:Restriction ;
             owl:onProperty mds:hasProcessingParameter ;
@@ -62,11 +59,14 @@ mds:BallMilling a owl:Class ;
         [ a owl:Restriction ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:BallSize ],
+        [ a owl:Restriction ;
+            owl:onProperty mds:hasProcessingParameter ;
+            owl:someValuesFrom mds:BallMaterial ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Ball Mill",
+    skos:altLabel "BallMill",
         "HEBM",
-        "High Energy Ball Milling",
-        "Mechanical Milling" ;
+        "HighEnergyBallMilling",
+        "MechanicalMilling" ;
     skos:definition "A grinding and mixing method that uses impact and attrition forces between grinding media (balls) and the material being processed in a rotating cylindrical container."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -74,8 +74,8 @@ mds:BallMilling a owl:Class ;
 mds:BuildDirection a owl:Class ;
     rdfs:label "BuildDirection"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Deposition Direction",
-        "Growth Direction" ;
+    skos:altLabel "DepositionDirection",
+        "GrowthDirection" ;
     skos:definition "The orientation or direction in which material is deposited or built up during additive manufacturing."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -95,16 +95,20 @@ mds:CzochralskiMethod a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:SolventFlux ],
         mds:MaterialsProcessing ;
-    skos:altLabel "CZ Method",
-        "Crystal Pulling",
-        "Czochralski Process" ;
+    skos:altLabel "CZMethod",
+        "CrystalPulling",
+        "CzochralskiProcess" ;
     skos:definition "A method of crystal growth used to obtain single crystals by slowly pulling a seed crystal from a melt while rotating it."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
 
 mds:DirectInkWrite a owl:Class ;
     rdfs:label "DirectInkWrite" ;
-    rdfs:subClassOf mds:3DPrinting ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass mds:PrintJobName ;
+            owl:onProperty cco:ont00001879 ],
+        mds:3DPrinting ;
     skos:altLabel "DIW"@en ;
     skos:definition "Material-extrusion additive manufacturing process that dispenses a viscoelastic ink through a nozzle onto a build platform, building a part layer by layer." ;
     mds:hasStudyStage "MaterialsProcessing" ;
@@ -112,8 +116,12 @@ mds:DirectInkWrite a owl:Class ;
 
 mds:DirectInkWritePrinter a owl:Class ;
     rdfs:label "DirectInkWritePrinter" ;
-    rdfs:subClassOf cco:ont00000995 ;
-    skos:altLabel "DIW printer"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass mds:PrinterID ;
+            owl:onProperty cco:ont00001879 ],
+        cco:ont00000995 ;
+    skos:altLabel "DIWPrinter"@en ;
     skos:definition "A Material Artifact that is an additive manufacturing machine designed to execute the direct ink write process." ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -136,7 +144,7 @@ mds:ElectronBeamMelting a owl:Class ;
         mds:MaterialsProcessing ;
     skos:altLabel "EBAM",
         "EBM",
-        "Electron Beam Additive Manufacturing" ;
+        "ElectronBeamAdditiveManufacturing" ;
     skos:definition "An additive manufacturing process that uses an electron beam to selectively melt and fuse metallic powder in a vacuum environment layer by layer."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -145,9 +153,9 @@ mds:EnergyDensity a owl:Class ;
     rdfs:label "EnergyDensity"@en ;
     qudt:applicableUnit unit:J-PER-M3 ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Linear Energy Density",
+    skos:altLabel "LinearEnergyDensity",
         "VED",
-        "Volumetric Energy Density" ;
+        "VolumetricEnergyDensity" ;
     skos:definition "The amount of energy delivered per unit volume or area during a materials processing operation, calculated from process parameters."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -155,9 +163,9 @@ mds:EnergyDensity a owl:Class ;
 mds:Etching a owl:Class ;
     rdfs:label "Etching"@en ;
     rdfs:subClassOf mds:MaterialsProcessing ;
-    skos:altLabel "Chemical Etching",
-        "Dry Etching",
-        "Wet Etching" ;
+    skos:altLabel "ChemicalEtching",
+        "DryEtching",
+        "WetEtching" ;
     skos:definition "A process that uses chemical reactions or physical means to remove layers from the surface of a material during manufacturing, typically for creating patterns or surface features."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -165,8 +173,8 @@ mds:Etching a owl:Class ;
 mds:FabricationMethod a owl:Class ;
     rdfs:label "FabricationMethod" ;
     rdfs:subClassOf cco:ont00000908 ;
-    skos:altLabel "Manufacturing Process",
-        "Production Method" ;
+    skos:altLabel "ManufacturingProcess",
+        "ProductionMethod" ;
     skos:definition "A method used to produce a material, sample, or material artifact through one or more materials-processing operations."@en ;
     mds:hasStudyStage "MaterialsProcessing",
         "Sample" ;
@@ -175,9 +183,9 @@ mds:FabricationMethod a owl:Class ;
 mds:FeedstockComposition a owl:Class ;
     rdfs:label "FeedstockComposition"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Alloy Composition",
+    skos:altLabel "AlloyComposition",
         "Composition",
-        "Material Composition" ;
+        "MaterialComposition" ;
     skos:definition "The chemical or elemental composition of the feedstock material used in a processing operation."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -185,8 +193,8 @@ mds:FeedstockComposition a owl:Class ;
 mds:FlameFusion a owl:Class ;
     rdfs:label "FlameFusion"@en ;
     rdfs:subClassOf mds:MaterialsProcessing ;
-    skos:altLabel "Flame Synthesis",
-        "Verneuil Process" ;
+    skos:altLabel "FlameSynthesis",
+        "VerneuilProcess" ;
     skos:definition "A method for growing single crystals by melting powdered material in an oxy-hydrogen flame and allowing it to crystallize as it cools."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -201,8 +209,8 @@ mds:Forging a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:ForgingPressure ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Metal Forging",
-        "Press Forging" ;
+    skos:altLabel "MetalForging",
+        "PressForging" ;
     skos:definition "A manufacturing process involving the shaping of metal using localized compressive forces, typically delivered with a hammer or die."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -217,7 +225,7 @@ mds:FrictionStirWelding a owl:Class ;
             owl:someValuesFrom mds:TraverseSpeed ],
         mds:Welding ;
     skos:altLabel "FSW",
-        "Friction Welding" ;
+        "FrictionWelding" ;
     skos:definition "A solid-state joining process that uses a non-consumable rotating tool to generate frictional heat and plastic deformation to join two workpieces."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -240,7 +248,7 @@ mds:FusedDepositionModeling a owl:Class ;
         mds:MaterialsProcessing ;
     skos:altLabel "FDM",
         "FFF",
-        "Fused Filament Fabrication" ;
+        "FusedFilamentFabrication" ;
     skos:definition "An additive manufacturing process that builds parts by extruding thermoplastic material through a heated nozzle in a layer-by-layer fashion."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -268,8 +276,8 @@ mds:GasAtomization a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:CarrierGas ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Gas Atomization Process",
-        "Inert Gas Atomization" ;
+    skos:altLabel "GasAtomizationProcess",
+        "InertGasAtomization" ;
     skos:definition "A powder production process where a molten metal stream is broken up into fine droplets by high-velocity gas jets, which then solidify into spherical powder particles."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -278,17 +286,27 @@ mds:GasFlowRate a owl:Class ;
     rdfs:label "GasFlowRate"@en ;
     qudt:applicableUnit unit:L-PER-MIN ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Flow Rate",
-        "Gas Supply Rate" ;
+    skos:altLabel "FlowRate",
+        "GasSupplyRate" ;
     skos:definition "The volumetric or mass flow rate of gas supplied during a processing operation."@en ;
     mds:hasStudyStage "Process" ;
+    mds:inDomain mdsdom:MaterialsProcessing .
+
+mds:Geometry a owl:Class ;
+    rdfs:label "Geometry" ;
+    rdfs:subClassOf obo:BFO_0000019,
+        obo:BFO_0000024 ;
+    skos:altLabel " " ;
+    skos:broader mds:Sample ;
+    skos:definition "The abstract mathematical definiton of the sapaila aspect of Geospatial Feature" ;
+    mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:MaterialsProcessing .
 
 mds:GrindingMachine a owl:Class ;
     rdfs:label "GrindingMachine" ;
     rdfs:subClassOf mds:Equipment ;
     skos:altLabel "Grinder",
-        "Grinder Machine" ;
+        "GrinderMachine" ;
     skos:definition "A precision machine tool that moves a rotating abrasive wheel across the sample surface to achieve a flat, parallel surface finish." ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -297,9 +315,9 @@ mds:HatchSpacing a owl:Class ;
     rdfs:label "HatchSpacing"@en ;
     qudt:applicableUnit unit:MicroM ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Hatch Distance",
-        "Line Spacing",
-        "Track Spacing" ;
+    skos:altLabel "HatchDistance",
+        "LineSpacing",
+        "TrackSpacing" ;
     skos:definition "The distance between adjacent scan vectors in a layer during laser-based additive manufacturing."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -329,7 +347,7 @@ mds:HotIsostaticPressing a owl:Class ;
             owl:someValuesFrom mds:IsostaticPressure ],
         mds:MaterialsProcessing ;
     skos:altLabel "HIP",
-        "Hot Isostatic Compaction" ;
+        "HotIsostaticCompaction" ;
     skos:definition "A manufacturing process that subjects materials to both elevated temperature and isostatic gas pressure in a high-pressure containment vessel to eliminate porosity and increase density."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -343,7 +361,7 @@ mds:HotPressing a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:SinteringPressure ],
         mds:Sintering ;
-    skos:altLabel "Pressure Sintering" ;
+    skos:altLabel "PressureSintering" ;
     skos:definition "A sintering process where uniaxial pressure and heat are simultaneously applied to powder compact."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -362,7 +380,7 @@ mds:InductionMelting a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:InductionFrequency ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Induction Furnace Melting" ;
+    skos:altLabel "InductionFurnaceMelting" ;
     skos:definition "A melting process that uses electromagnetic induction to generate heat within electrically conductive materials for melting metals and alloys."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -373,17 +391,26 @@ mds:LaserEngineeredNetShaping a owl:Class ;
     rdfs:subClassOf mds:DirectMetalDeposition ;
     skos:altLabel "LENS",
         "LMD",
-        "Laser Metal Deposition" ;
+        "LaserMetalDeposition" ;
     skos:definition "A laser-based directed energy deposition process that creates three-dimensional components by depositing and melting metal powder layer by layer."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
+    mds:inDomain mdsdom:MaterialsProcessing .
+
+mds:LaserFluence a owl:Class ;
+    rdfs:label "LaserFluence"@en ;
+    qudt:applicableUnit unit:J-PER-M2 ;
+    rdfs:subClassOf mds:ProcessingParameter ;
+    skos:altLabel "PulseEnergyDensity" ;
+    skos:definition "The energy delivered per unit area by a laser pulse."@en ;
+    mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
 
 mds:LaserFrequency a owl:Class ;
     rdfs:label "LaserFrequency"@en ;
     qudt:applicableUnit unit:HZ ;
     rdfs:subClassOf mds:PulseFrequency ;
-    skos:altLabel "Laser Pulse Rate",
-        "Laser Repetition Rate" ;
+    skos:altLabel "LaserPulseRate",
+        "LaserRepetitionRate" ;
     skos:definition "The repetition rate of a pulsed laser used in laser-based processing."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -391,7 +418,7 @@ mds:LaserFrequency a owl:Class ;
 mds:LaserScanSpeedParameter a owl:Class ;
     rdfs:label "LaserSpeed"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Laser Scan Speed"@en ;
+    skos:altLabel "LaserScanSpeed"@en ;
     skos:definition "The velocity of the laser beam used in a laser-based materials processing operation."@en ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -419,9 +446,9 @@ mds:MagnetronSputtering a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:FilmThickness ],
         mds:MaterialsProcessing ;
-    skos:altLabel "DC Sputtering",
-        "RF Sputtering",
-        "Sputter Deposition" ;
+    skos:altLabel "DCSputtering",
+        "RFSputtering",
+        "SputterDeposition" ;
     skos:definition "A physical vapor deposition method where atoms are ejected from a target material by ion bombardment and deposited onto a substrate to form a thin film."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -497,8 +524,8 @@ mds:PowderDiameter a owl:Class ;
     qudt:applicableUnit unit:MicroM ;
     rdfs:subClassOf mds:PowderParticleSize ;
     skos:altLabel "D50",
-        "Median Particle Size",
-        "Particle Diameter" ;
+        "MedianParticleSize",
+        "ParticleDiameter" ;
     skos:definition "The mean or median diameter of powder particles, characterizing the particle size distribution."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -523,8 +550,8 @@ mds:PrecipitationHardening a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:AgingTime ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Age Hardening",
-        "Precipitation Heat Treatment" ;
+    skos:altLabel "AgeHardening",
+        "PrecipitationHeatTreatment" ;
     skos:definition "A heat treatment technique used to increase the yield strength of malleable materials by forming uniformly dispersed precipitates within the material's crystal structure through controlled aging."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -534,8 +561,8 @@ mds:PreheatTemperature a owl:Class ;
     qudt:applicableUnit unit:DEG_C ;
     rdfs:subClassOf mds:ProcessingParameter,
         cco:00000441 ;
-    skos:altLabel "Build Platform Temperature",
-        "Substrate Temperature" ;
+    skos:altLabel "BuildPlatformTemperature",
+        "SubstrateTemperature" ;
     skos:definition "The temperature to which a material or build platform is heated before the main processing operation begins."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -579,8 +606,8 @@ mds:PrescribedVelocity a owl:Class ;
 mds:PressurelessSintering a owl:Class ;
     rdfs:label "PressurelessSintering"@en ;
     rdfs:subClassOf mds:Sintering ;
-    skos:altLabel "Free Sintering",
-        "Natural Sintering" ;
+    skos:altLabel "FreeSintering",
+        "NaturalSintering" ;
     skos:definition "A sintering process performed without external applied pressure, relying solely on temperature-driven diffusion."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -589,7 +616,7 @@ mds:PrintDurationMeasurement a owl:Class ;
     rdfs:label "PrintDurationMeasurement" ;
     qudt:applicableUnit unit:SEC ;
     rdfs:subClassOf cco:ont00001163 ;
-    skos:altLabel "Print Time" ;
+    skos:altLabel "PrintTime" ;
     skos:definition "A Measurement Information Content Entity that describes the temporal duration of a direct ink write process." ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:DIW,
@@ -599,36 +626,12 @@ mds:ProcessingTime a owl:Class ;
     rdfs:label "ProcessingTime"@en ;
     qudt:applicableUnit unit:SEC ;
     rdfs:subClassOf mds:DwellTime ;
-    skos:altLabel "Cycle Time",
+    skos:altLabel "CycleTime",
         "Duration",
-        "Process Duration",
+        "ProcessDuration",
         "Time" ;
     skos:definition "The total duration of a processing operation or cycle."@en ;
     mds:hasStudyStage "Process" ;
-    mds:inDomain mdsdom:MaterialsProcessing .
-
-mds:PulsedLaserDeposition a owl:Class ;
-    rdfs:label "PulsedLaserDeposition"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty mds:hasProcessingParameter ;
-            owl:someValuesFrom mds:LaserFluence ],
-        [ a owl:Restriction ;
-            owl:onProperty mds:hasProcessingParameter ;
-            owl:someValuesFrom mds:PulseFrequency ],
-        [ a owl:Restriction ;
-            owl:onProperty mds:hasProcessingParameter ;
-            owl:someValuesFrom mds:Wavelength ],
-        [ a owl:Restriction ;
-            owl:onProperty mds:hasProcessingParameter ;
-            owl:someValuesFrom mds:VacuumLevel ],
-        [ a owl:Restriction ;
-            owl:onProperty mds:hasProcessingParameter ;
-            owl:someValuesFrom mds:FilmThickness ],
-        mds:MaterialsProcessing ;
-    skos:altLabel "Laser Ablation Deposition",
-        "PLD" ;
-    skos:definition "A thin film deposition technique where a high-power pulsed laser beam ablates material from a target, which is then deposited onto a substrate."@en ;
-    mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
 
 mds:Quenching a owl:Class ;
@@ -647,8 +650,8 @@ mds:Quenching a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:CoolingRate ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Quench Hardening",
-        "Rapid Cooling" ;
+    skos:altLabel "QuenchHardening",
+        "RapidCooling" ;
     skos:definition "A rapid cooling process used in heat treatment where a material is cooled quickly from an elevated temperature by immersion in water, oil, or another quenching medium to achieve desired mechanical properties such as increased hardness."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -656,9 +659,9 @@ mds:Quenching a owl:Class ;
 mds:SampleBuildOrientation a owl:Class ;
     rdfs:label "SampleBuildOrientation"@en ;
     rdfs:subClassOf cco:ont00000119 ;
-    skos:altLabel "Part Build Orientation"@en,
-        "Sample Orientation During Build"@en,
-        "Specimen Build Orientation"@en ;
+    skos:altLabel "PartBuildOrientation"@en,
+        "SampleOrientationDuringBuild"@en,
+        "SpecimenBuildOrientation"@en ;
     skos:definition "A spatial orientation of a sample relative to the build-system coordinate system during the build process."@en ;
     skos:prefLabel "Sample Build Orientation"@en ;
     mds:hasStudyStage "MaterialsProcessing",
@@ -680,8 +683,8 @@ mds:SolvothermalProcessing a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:GrowthTime ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Hydrothermal Processing"@en,
-        "Solvothermal Synthesis"@en ;
+    skos:altLabel "HydrothermalProcessing"@en,
+        "SolvothermalSynthesis"@en ;
     skos:definition "A synthesis method that uses a solvent under elevated temperature and pressure to facilitate chemical reactions and crystal growth."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -700,9 +703,9 @@ mds:SparkPlasmaSintering a owl:Class ;
             owl:someValuesFrom mds:PulsedCurrent ],
         mds:Sintering ;
     skos:altLabel "FAST",
-        "Field Assisted Sintering",
+        "FieldAssistedSintering",
         "PECS",
-        "Pulsed Electric Current Sintering",
+        "PulsedElectricCurrentSintering",
         "SPS" ;
     skos:definition "A sintering technique that uses uniaxial pressure and pulsed direct electric current to rapidly consolidate powder materials at relatively low temperatures."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
@@ -714,8 +717,8 @@ mds:SpinCasting a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:RotationSpeed ],
         mds:Casting ;
-    skos:altLabel "Centrifugal Casting",
-        "Rotational Casting" ;
+    skos:altLabel "CentrifugalCasting",
+        "RotationalCasting" ;
     skos:definition "A casting method where molten material is poured into a rotating mold, with centrifugal force distributing the material uniformly."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -732,7 +735,7 @@ mds:SpinCoating a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:FilmThickness ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Spin-On Coating" ;
+    skos:altLabel "Spin-OnCoating" ;
     skos:definition "A procedure used to deposit uniform thin films onto flat substrates by applying a solution to the center of a substrate and spinning it at high speed."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -746,9 +749,9 @@ mds:TapeTransferExfoliation a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:FoilType ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Mechanical Exfoliation",
-        "Scotch Tape Method",
-        "Tape Exfoliation" ;
+    skos:altLabel "MechanicalExfoliation",
+        "ScotchTapeMethod",
+        "TapeExfoliation" ;
     skos:definition "A mechanical exfoliation technique that uses adhesive tape to repeatedly cleave layered materials to obtain atomically thin layers."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -769,7 +772,7 @@ mds:ThermalAtomicLayerDeposition a owl:Class ;
             owl:someValuesFrom mds:GrowthTime ],
         mds:MaterialsProcessing ;
     skos:altLabel "T-ALD",
-        "Thermal ALD" ;
+        "ThermalALD" ;
     skos:definition "A thin film deposition technique that uses sequential, self-limiting surface reactions to deposit materials one atomic layer at a time using thermal activation."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -783,8 +786,8 @@ mds:ThermalCuring a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:CuringTime ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Heat Curing",
-        "Thermal Polymerization" ;
+    skos:altLabel "HeatCuring",
+        "ThermalPolymerization" ;
     skos:definition "A process that uses heat to initiate or accelerate a chemical reaction that hardens or sets a material, commonly used for polymers, composites, and coatings."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -799,11 +802,11 @@ mds:UVCuring a owl:Class ;
             owl:someValuesFrom mds:ExposureTime ],
         [ a owl:Restriction ;
             owl:onProperty mds:hasProcessingParameter ;
-            owl:someValuesFrom mds:Wavelength ],
+            owl:someValuesFrom cco:ont00000313 ],
         mds:MaterialsProcessing ;
     skos:altLabel "Photocuring",
-        "UV Polymerization",
-        "Ultraviolet Curing" ;
+        "UVPolymerization",
+        "UltravioletCuring" ;
     skos:definition "A process that uses ultraviolet light to initiate a photochemical reaction that instantly cures or hardens inks, coatings, or adhesives."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -812,8 +815,8 @@ mds:Wattage a owl:Class ;
     rdfs:label "Wattage"@en ;
     qudt:applicableUnit unit:W ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Electrical Power",
-        "Power Output" ;
+    skos:altLabel "ElectricalPower",
+        "PowerOutput" ;
     skos:definition "The electrical power consumption or output of a processing system or component."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -838,7 +841,7 @@ mds:WireArcAdditiveManufacturing a owl:Class ;
             owl:someValuesFrom mds:HeatInput ],
         mds:MaterialsProcessing ;
     skos:altLabel "WAAM",
-        "Wire-Arc AM" ;
+        "Wire-ArcAM" ;
     skos:definition "An additive manufacturing process that uses an electric arc as heat source to melt wire feedstock material, depositing it layer by layer to build a component."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -855,8 +858,8 @@ mds:WireDrawing a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:AreaReduction ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Drawing Process",
-        "Wire Pulling" ;
+    skos:altLabel "DrawingProcess",
+        "WirePulling" ;
     skos:definition "A metalworking process used to reduce the cross-section of a wire by pulling it through a series of drawing dies."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1115,11 +1118,9 @@ mds:AcceleratingVoltage a owl:Class ;
     rdfs:subClassOf mds:ImagingParameter,
         mds:ProcessingParameter ;
     skos:altLabel "",
-        "Acceleration Voltage",
-        "Beam Voltage" ;
-    skos:definition "An imaging parameter describing the electrical potential difference used to accelerate electrons toward a sample."@en,
-        "An imaging parameter describing the electrical potential difference used to accelerate electrons toward a sample. The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en,
-        "The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en ;
+        "AccelerationVoltage",
+        "BeamVoltage" ;
+    skos:definition "The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en ;
     mds:hasStudyStage "Process",
         "Tool" ;
     mds:inDomain mdsdom:EDS,
@@ -1159,8 +1160,8 @@ mds:Annealing a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:HeatingRate ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Heat Annealing",
-        "Thermal Annealing" ;
+    skos:altLabel "HeatAnnealing",
+        "ThermalAnnealing" ;
     skos:definition "A heat treatment process that involves heating a material to a specific temperature, holding it at that temperature, and then cooling it at a controlled rate to alter its physical and sometimes chemical properties, typically to reduce hardness, improve ductility, and relieve internal stresses."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1177,9 +1178,9 @@ mds:AreaReduction a owl:Class ;
     rdfs:label "AreaReduction"@en ;
     qudt:applicableUnit unit:PERCENT ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Cross-Section Reduction",
+    skos:altLabel "Cross-SectionReduction",
         "Reduction",
-        "Reduction Ratio" ;
+        "ReductionRatio" ;
     skos:definition "The percentage reduction in cross-sectional area during a forming, drawing, or rolling process."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1195,7 +1196,7 @@ mds:BallSize a owl:Class ;
     rdfs:label "BallSize"@en ;
     qudt:applicableUnit unit:MilliM ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Ball Diameter" ;
+    skos:altLabel "BallDiameter" ;
     skos:definition "The diameter of the grinding balls used in ball milling."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1206,10 +1207,9 @@ mds:BeamCurrent a owl:Class ;
     rdfs:subClassOf mds:ImagingParameter,
         mds:ProcessingParameter ;
     skos:altLabel "",
-        "E-Beam Current",
-        "Electron Beam Current" ;
-    skos:definition "An imaging parameter describing the amount of electrical current carried by the electron beam."@en,
-        "The electric current of an electron beam used in electron beam-based processing operations."@en ;
+        "E-BeamCurrent",
+        "ElectronBeamCurrent" ;
+    skos:definition "An imaging parameter describing the amount of electrical current carried by the electron beam."@en ;
     mds:hasStudyStage "Process",
         "Tool" ;
     mds:inDomain mdsdom:EDS,
@@ -1274,7 +1274,7 @@ mds:DirectMetalDeposition a owl:Class ;
         mds:MaterialsProcessing ;
     skos:altLabel "DED",
         "DMD",
-        "Direct Energy Deposition" ;
+        "DirectEnergyDeposition" ;
     skos:definition "An additive manufacturing process that uses a focused thermal energy source to fuse materials by melting as they are deposited."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1338,7 +1338,7 @@ mds:GasMetalRatio a owl:Class ;
     rdfs:label "GasMetalRatio"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
     skos:altLabel "GMR",
-        "Gas/Metal Ratio" ;
+        "Gas/MetalRatio" ;
     skos:definition "The ratio of gas flow rate to metal feed rate during gas atomization, influencing powder particle size and morphology."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1355,8 +1355,8 @@ mds:HeadTemperature a owl:Class ;
     rdfs:label "HeadTemperature"@en ;
     qudt:applicableUnit unit:DEG_C ;
     rdfs:subClassOf mds:ProcessingTemperature ;
-    skos:altLabel "Nozzle Temperature",
-        "Print Head Temperature" ;
+    skos:altLabel "NozzleTemperature",
+        "PrintHeadTemperature" ;
     skos:definition "The temperature of the print head or nozzle during an extrusion-based additive manufacturing process."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1373,9 +1373,9 @@ mds:InfillDensity a owl:Class ;
     rdfs:label "InfillDensity"@en ;
     qudt:applicableUnit unit:PERCENT ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Fill Density",
+    skos:altLabel "FillDensity",
         "Infill",
-        "Infill Percentage" ;
+        "InfillPercentage" ;
     skos:definition "The percentage of solid material within the interior volume of a 3D printed part, controlling the internal fill pattern density."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1388,15 +1388,6 @@ mds:IsostaticPressure a owl:Class ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
 
-mds:LaserFluence a owl:Class ;
-    rdfs:label "LaserFluence"@en ;
-    qudt:applicableUnit unit:J-PER-M2 ;
-    rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Pulse Energy Density" ;
-    skos:definition "The energy delivered per unit area by a laser pulse."@en ;
-    mds:hasStudyStage "Process" ;
-    mds:inDomain mdsdom:MaterialsProcessing .
-
 mds:LayerThickness a owl:Class ;
     rdfs:label "LayerThickness"@en ;
     qudt:applicableUnit unit:MicroM,
@@ -1404,12 +1395,11 @@ mds:LayerThickness a owl:Class ;
     rdfs:comment "This term is reused from https://gitlab.cc-asp.fraunhofer.de/EMI_datamanagement/LPBFO"@en ;
     rdfs:subClassOf obo:BFO_0000001,
         mds:ProcessParameter ;
-    skos:altLabel "Build Layer Thickness",
-        "Layer Height",
-        "Additive Manufacturing Layer Thickness"@en ;
-    skos:definition "Layer thickness in 3D printing is a measure of the layer height of each successive addition of material in the additive manufacturing or 3D printing process in which layers are stacked."@en,
-        "The thickness of each individual layer deposited or processed in an additive manufacturing or layered processing operation."@en ;
-    skos:exactMatch lpbfo:LPBFO_00009 ;
+    skos:altLabel "BuildLayerThickness",
+        "LayerHeight",
+        "AdditiveManufacturingLayerThickness"@en ;
+    skos:definition "The thickness of each individual layer deposited or processed in an additive manufacturing or layered processing operation."@en ;
+    skos:exactMatch lpobo:LPBFO_00009 ;
     mds:hasStudyStage "MaterialsProcessing",
         "Recipe" ;
     mds:inDomain mdsdom:LPBF,
@@ -1446,8 +1436,8 @@ mds:PowderFeedRate a owl:Class ;
     rdfs:label "PowderFeedRate"@en ;
     qudt:applicableUnit unit:GM-PER-MIN ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Feed Rate",
-        "Powder Flow Rate" ;
+    skos:altLabel "FeedRate",
+        "PowderFlowRate" ;
     skos:definition "The mass or volume rate at which powder material is delivered to the processing zone in powder-based manufacturing."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1456,9 +1446,9 @@ mds:PowderParticleSize a owl:Class ;
     rdfs:label "PowderParticleSize"@en ;
     qudt:applicableUnit unit:MicroM ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Grain Size",
-        "Particle Size",
-        "Powder Size" ;
+    skos:altLabel "GrainSize",
+        "ParticleSize",
+        "PowderSize" ;
     skos:definition "The characteristic dimension or size distribution of powder particles used in powder-based processing."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1466,8 +1456,8 @@ mds:PowderParticleSize a owl:Class ;
 mds:Precursors a owl:Class ;
     rdfs:label "Precursors"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Precursor Gases",
-        "Precursor Materials" ;
+    skos:altLabel "PrecursorGases",
+        "PrecursorMaterials" ;
     skos:definition "The chemical precursor materials used in a deposition or synthesis process to form the desired product."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1477,6 +1467,15 @@ mds:PullRate a owl:Class ;
     qudt:applicableUnit unit:MilliM-PER-HR ;
     rdfs:subClassOf mds:ProcessingParameter ;
     skos:definition "The rate at which a crystal is pulled from a melt during crystal growth."@en ;
+    mds:hasStudyStage "Process" ;
+    mds:inDomain mdsdom:MaterialsProcessing .
+
+mds:PulseFrequency a owl:Class ;
+    rdfs:label "PulseFrequency"@en ;
+    qudt:applicableUnit unit:HZ ;
+    rdfs:subClassOf mds:ProcessingParameter ;
+    skos:altLabel "RepetitionRate" ;
+    skos:definition "The repetition rate of laser pulses or electrical pulses."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
 
@@ -1492,8 +1491,8 @@ mds:QuenchType a owl:Class ;
     rdfs:label "QuenchType"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
     skos:altLabel "Quench",
-        "Quench Technique",
-        "Quenching Method" ;
+        "QuenchTechnique",
+        "QuenchingMethod" ;
     skos:definition "The method or technique used for quenching (e.g., direct quench, interrupted quench, martempering)."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1501,8 +1500,8 @@ mds:QuenchType a owl:Class ;
 mds:QuenchingMedia a owl:Class ;
     rdfs:label "QuenchingMedia"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Cooling Medium",
-        "Quench Medium" ;
+    skos:altLabel "CoolingMedium",
+        "QuenchMedium" ;
     skos:definition "The fluid or medium used to rapidly cool material during quenching (e.g., water, oil, air)."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1522,10 +1521,7 @@ mds:ReactionPressure a owl:Class ;
         cco:ont00000380 ;
     skos:altLabel "",
         " " ;
-    skos:definition "A reaction pressure is a pressure set within a reaction environment and glassware under a chemical reaction."@en,
-        "A reaction pressure is the pressure during a chemical reaction process inside the reaction glassware inheres by the reaction environment."@en,
-        "A reaction pressure is the pressure measured during a chemical reaction process inside the reaction glassware. It is inhered by the reaction environment. This can be the pressure maintained or set during a chemical reaction."@en,
-        "The pressure maintained during a chemical reaction."@en ;
+    skos:definition "The pressure maintained during a chemical reaction."@en ;
     mds:hasStudyStage "Process",
         "Synthesis" ;
     mds:inDomain mdsdom:Formulation,
@@ -1541,12 +1537,10 @@ mds:ScanSpeed a owl:Class ;
         mds:ProcessingParameter ;
     skos:altLabel "",
         " ",
-        "Beam Velocity",
-        "Travel Speed" ;
+        "BeamVelocity",
+        "TravelSpeed" ;
     skos:broader mds:Recipe ;
-    skos:definition "The speed range in which the probe moves across a sample",
-        "An imaging parameter describing the rate at which the electron beam scans across a sample surface during image acquisition."@en,
-        "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
+    skos:definition "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
     mds:hasStudyStage "Process",
         "Recipe",
         "Tool" ;
@@ -1559,8 +1553,8 @@ mds:ScanSpeed a owl:Class ;
 mds:SolutionType a owl:Class ;
     rdfs:label "SolutionType"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Electrolyte Type",
-        "Process Solution",
+    skos:altLabel "ElectrolyteType",
+        "ProcessSolution",
         "Solution" ;
     skos:definition "The type or composition of solution used in a chemical or electrochemical processing operation."@en ;
     mds:hasStudyStage "Process" ;
@@ -1569,7 +1563,7 @@ mds:SolutionType a owl:Class ;
 mds:SolventFlux a owl:Class ;
     rdfs:label "SolventFlux"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Crystal Growth Flux",
+    skos:altLabel "CrystalGrowthFlux",
         "Flux" ;
     skos:definition "The flux or solvent material used to facilitate crystal growth, acting as the growth medium in flux methods."@en ;
     mds:hasStudyStage "Process" ;
@@ -1594,7 +1588,7 @@ mds:SputterPressure a owl:Class ;
 mds:TapeType a owl:Class ;
     rdfs:label "TapeType"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Adhesive Tape Type",
+    skos:altLabel "AdhesiveTapeType",
         "Tape" ;
     skos:definition "The type of adhesive tape used in tape-based mechanical exfoliation or transfer processes."@en ;
     mds:hasStudyStage "Process" ;
@@ -1603,8 +1597,8 @@ mds:TapeType a owl:Class ;
 mds:Tension a owl:Class ;
     rdfs:label "Tension"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Drawing Tension",
-        "Tensile Force" ;
+    skos:altLabel "DrawingTension",
+        "TensileForce" ;
     skos:definition "The tensile force or stress applied to a material during a drawing, pulling, or stretching process."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1620,9 +1614,9 @@ mds:ToolRotationSpeed a owl:Class ;
 mds:TrackOverlap a owl:Class ;
     rdfs:label "TrackOverlap"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Bead Overlap",
+    skos:altLabel "BeadOverlap",
         "Overlap",
-        "Scan Overlap" ;
+        "ScanOverlap" ;
     skos:definition "The percentage of overlap between adjacent deposition tracks or scan paths, affecting surface finish and density."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1647,8 +1641,8 @@ mds:Voltage a owl:Class ;
     rdfs:label "Voltage"@en ;
     qudt:applicableUnit unit:V ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Applied Voltage",
-        "Electric Potential" ;
+    skos:altLabel "AppliedVoltage",
+        "ElectricPotential" ;
     skos:definition "The electrical potential difference applied during a processing operation."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1662,7 +1656,7 @@ mds:Welding a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:ShieldingGas ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Fusion Welding" ;
+    skos:altLabel "FusionWelding" ;
     skos:definition "A fabrication process that joins materials, usually metals or thermoplastics, by using high heat to melt the parts together and allowing them to cool, causing fusion."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1671,7 +1665,7 @@ mds:WireFeedSpeed a owl:Class ;
     rdfs:label "WireFeedSpeed"@en ;
     qudt:applicableUnit unit:MilliM-PER-SEC ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Wire Feed Rate" ;
+    skos:altLabel "WireFeedRate" ;
     skos:definition "The rate at which wire feedstock is supplied to the welding or deposition zone."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1682,21 +1676,14 @@ cco:ont00000313 a owl:Class ;
     rdfs:comment "Assuming a non-dispersive media, the Wavelength will be the inverse of the Frequency."@en ;
     rdfs:subClassOf mds:ProcessingParameter,
         cco:ont00000752 ;
-    skos:altLabel "Laser Wavelength",
-        "Radiation Wavelength" ;
+    skos:altLabel "LaserWavelength",
+        "RadiationWavelength" ;
     skos:definition "A Wave Process Profile that is the distance the Wave Process traverses during one Wave Cycle. The wavelength of electromagnetic radiation (laser, UV, or other light source) used in a processing operation."@en ;
-    skos:exactMatch cco:ont00000313 ;
     mds:hasStudyStage " General",
         "Process",
         "Recipe" ;
     mds:inDomain mdsdom:FTIR,
-        mdsdom:MaterialsProcessing,
-        mdsdom:PlaceHolder,
-        mdsdom:Profilometry,
-        mdsdom:UV-Vis,
-        mdsdom:XRD ;
-    mds:unit qudt:ANGSTROM ;
-    mds:value xsd:float ;
+        mdsdom:MaterialsProcessing ;
     cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
 
 mds:ArcVoltage a owl:Class ;
@@ -1704,7 +1691,7 @@ mds:ArcVoltage a owl:Class ;
     qudt:applicableUnit unit:V ;
     rdfs:subClassOf mds:ProcessingParameter ;
     skos:altLabel "Arc",
-        "Arc Length Voltage" ;
+        "ArcLengthVoltage" ;
     skos:definition "The electrical voltage across an arc during arc-based processing operations."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1712,8 +1699,8 @@ mds:ArcVoltage a owl:Class ;
 mds:CarrierGas a owl:Class ;
     rdfs:label "CarrierGas"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Carrier Gas Type",
-        "Transport Gas" ;
+    skos:altLabel "CarrierGasType",
+        "TransportGas" ;
     skos:definition "The gas used to transport powder or precursor material to the processing zone during deposition or atomization."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1723,8 +1710,8 @@ mds:CoolingRate a owl:Class ;
     qudt:applicableUnit unit:K-PER-SEC ;
     rdfs:subClassOf mds:AnnealingParameter,
         mds:ProcessingParameter ;
-    skos:altLabel "Quench Rate",
-        "Solidification Rate" ;
+    skos:altLabel "QuenchRate",
+        "SolidificationRate" ;
     skos:definition "The rate at which a material is cooled during or after a processing operation."@en ;
     mds:hasStudyStage "MaterialsProcessing",
         "Process" ;
@@ -1743,8 +1730,8 @@ mds:HeatInput a owl:Class ;
     rdfs:label "HeatInput"@en ;
     qudt:applicableUnit unit:J-PER-M ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Heat Input per Unit Length",
-        "Line Energy" ;
+    skos:altLabel "HeatInputPerUnitLength",
+        "LineEnergy" ;
     skos:definition "The amount of thermal energy transferred per unit length during welding or directed energy deposition."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1753,8 +1740,8 @@ mds:HeatingRate a owl:Class ;
     rdfs:label "HeatingRate"@en ;
     qudt:applicableUnit unit:K-PER-SEC ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Ramp Rate",
-        "Temperature Ramp Rate" ;
+    skos:altLabel "RampRate",
+        "TemperatureRampRate" ;
     skos:definition "The rate at which temperature is increased during a heating step in thermal processing."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:DSC,
@@ -1766,29 +1753,19 @@ mds:MeltTemperature a owl:Class ;
     rdfs:subClassOf mds:ProcessingTemperature,
         mds:ThermalProperty,
         cco:ont00000441 ;
-    skos:definition "Temperature at which the last trace of crystallinity disappears upon heating. (IUPAC)",
-        "The temperature of molten material during processing."@en ;
+    skos:definition "Temperature at which the last trace of crystallinity disappears upon heating. (IUPAC)" ;
     skos:exactMatch mds:MeltTemperature ;
     mds:hasStudyStage "Process",
         "Sample" ;
     mds:inDomain mdsdom:EnerMat,
         mdsdom:MaterialsProcessing .
 
-mds:PulseFrequency a owl:Class ;
-    rdfs:label "PulseFrequency"@en ;
-    qudt:applicableUnit unit:HZ ;
-    rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Repetition Rate" ;
-    skos:definition "The repetition rate of laser pulses or electrical pulses."@en ;
-    mds:hasStudyStage "Process" ;
-    mds:inDomain mdsdom:MaterialsProcessing .
-
 mds:ShieldingGas a owl:Class ;
     rdfs:label "ShieldingGas"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Cover Gas",
-        "Protective Gas",
-        "Shielding Gas Type" ;
+    skos:altLabel "CoverGas",
+        "ProtectiveGas",
+        "ShieldingGasType" ;
     skos:definition "The inert or semi-inert gas used to protect the weld pool or processing zone from atmospheric contamination."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1804,9 +1781,21 @@ mds:SinteringPressure a owl:Class ;
 mds:Solvent a owl:Class ;
     rdfs:label "Solvent"@en ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Process Solvent",
-        "Reaction Solvent" ;
+    skos:altLabel "ProcessSolvent",
+        "ReactionSolvent" ;
     skos:definition "The liquid medium used to dissolve or disperse reactants or materials during a processing operation."@en ;
+    mds:hasStudyStage "Process" ;
+    mds:inDomain mdsdom:MaterialsProcessing .
+
+mds:VacuumLevel a owl:Class ;
+    rdfs:label "VacuumLevel"@en ;
+    qudt:applicableUnit unit:PA ;
+    rdfs:subClassOf mds:ProcessingPressure ;
+    skos:altLabel "BackgroundPressure",
+        "BasePressure",
+        "ChamberPressure",
+        "Vaccum_Level" ;
+    skos:definition "The base pressure maintained in a vacuum chamber during processing operations."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
 
@@ -1839,6 +1828,17 @@ mds:AnnealingParameter a owl:Class ;
     rdfs:subClassOf mds:Annealing ;
     skos:definition "The controlled conditions used during heat treatment include hold temperature, hold time, and cooling rate. "@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
+    mds:inDomain mdsdom:MaterialsProcessing .
+
+mds:FilmThickness a owl:Class ;
+    rdfs:label "FilmThickness"@en ;
+    qudt:applicableUnit unit:NanoM ;
+    rdfs:subClassOf mds:ProcessingParameter ;
+    skos:altLabel "CoatingThickness",
+        "DepositThickness",
+        "Thickness" ;
+    skos:definition "The thickness of a deposited thin film or coating produced during a deposition process."@en ;
+    mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
 
 mds:GrowthTime a owl:Class ;
@@ -1958,8 +1958,8 @@ mds:Sintering a owl:Class ;
             owl:onProperty mds:hasProcessingParameter ;
             owl:someValuesFrom mds:HeatingRate ],
         mds:MaterialsProcessing ;
-    skos:altLabel "Powder Consolidation",
-        "Solid State Sintering" ;
+    skos:altLabel "PowderConsolidation",
+        "SolidStateSintering" ;
     skos:definition "A heat treatment process for bonding particles into a coherent, predominantly solid structure via mass transport events that occur at the atomic scale, often driven by elevated temperature. The process consolidates powdered materials by heating them below their melting point."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -1969,18 +1969,6 @@ mds:SinteringTemperature a owl:Class ;
     qudt:applicableUnit unit:DEG_C ;
     rdfs:subClassOf mds:ProcessingTemperature ;
     skos:definition "The temperature at which sintering occurs."@en ;
-    mds:hasStudyStage "Process" ;
-    mds:inDomain mdsdom:MaterialsProcessing .
-
-mds:VacuumLevel a owl:Class ;
-    rdfs:label "VacuumLevel"@en ;
-    qudt:applicableUnit unit:PA ;
-    rdfs:subClassOf mds:ProcessingPressure ;
-    skos:altLabel "Background Pressure",
-        "Base Pressure",
-        "Chamber Pressure",
-        "Vaccum_Level" ;
-    skos:definition "The base pressure maintained in a vacuum chamber during processing operations."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
 
@@ -2008,24 +1996,13 @@ mds:VelocityMeasurement a owl:Class ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
 
-mds:FilmThickness a owl:Class ;
-    rdfs:label "FilmThickness"@en ;
-    qudt:applicableUnit unit:NanoM ;
-    rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Coating Thickness",
-        "Deposit Thickness",
-        "Thickness" ;
-    skos:definition "The thickness of a deposited thin film or coating produced during a deposition process."@en ;
-    mds:hasStudyStage "Process" ;
-    mds:inDomain mdsdom:MaterialsProcessing .
-
 mds:RotationSpeed a owl:Class ;
     rdfs:label "RotationSpeed"@en ;
     qudt:applicableUnit unit:REV-PER-MIN ;
     rdfs:subClassOf mds:ProcessingParameter ;
     skos:altLabel "RPM",
-        "Rotational Speed",
-        "Spin Rate" ;
+        "RotationalSpeed",
+        "SpinRate" ;
     skos:definition "The angular velocity at which a component or tool rotates during processing."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -2036,10 +2013,9 @@ mds:DwellTime a owl:Class ;
     rdfs:subClassOf mds:ImagingParameter,
         mds:ProcessingParameter ;
     skos:altLabel "",
-        "Hold Time",
-        "Soaking Time" ;
-    skos:definition "An imaging parameter describing the length of time the electron beam remains at a single image location during scanning."@en,
-        "The duration for which a material is held at a specific temperature or condition during processing."@en ;
+        "HoldTime",
+        "SoakingTime" ;
+    skos:definition "The duration for which a material is held at a specific temperature or condition during processing."@en ;
     mds:hasStudyStage "Process",
         "Tool" ;
     mds:inDomain mdsdom:MaterialsProcessing,
@@ -2058,8 +2034,8 @@ mds:ProcessingPressure a owl:Class ;
     rdfs:label "ProcessingPressure"@en ;
     qudt:applicableUnit unit:MegaPA ;
     rdfs:subClassOf mds:ProcessingParameter ;
-    skos:altLabel "Applied Pressure",
-        "Operating Pressure" ;
+    skos:altLabel "AppliedPressure",
+        "OperatingPressure" ;
     skos:definition "The pressure applied or maintained during a materials processing operation."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .
@@ -2069,9 +2045,9 @@ mds:ProcessingTemperature a owl:Class ;
     qudt:applicableUnit unit:DEG_C ;
     rdfs:subClassOf mds:ProcessingParameter,
         cco:00000441 ;
-    skos:altLabel "Operating Temperature",
-        "Process Temperature",
-        "Set Temperature" ;
+    skos:altLabel "OperatingTemperature",
+        "ProcessTemperature",
+        "SetTemperature" ;
     skos:efinition "The temperature at which a materials processing operation is performed or maintained."@en ;
     mds:hasStudyStage "Process" ;
     mds:inDomain mdsdom:MaterialsProcessing .

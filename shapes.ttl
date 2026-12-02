@@ -2,9 +2,13 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
+@prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
 
 <#ClassConstraintShape> a sh:NodeShape ;
     sh:targetClass owl:Class ;
+
+    # 1. Global constraints for EVERY owl:Class
     sh:property [
         sh:path rdfs:label ;
         sh:minCount 1 ;
@@ -14,4 +18,32 @@
         sh:path skos:definition ;
         sh:minCount 1 ;
         sh:message "Every OWL Class must have at least one skos:definition." ;
+    ] ;
+
+    # 2. Conditional constraints targeting only terms in the mds namespace
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Every Class in the MDS namespace must have at least one rdfs:subClassOf property." ;
+        sh:select """
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            SELECT $this
+            WHERE {
+                # Check if the class URI starts with the mds namespace
+                FILTER (strstarts(str($this), "https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#"))
+                # Identify if rdfs:subClassOf is missing
+                FILTER NOT EXISTS { $this rdfs:subClassOf ?parent . }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Every Class in the MDS namespace must have an mds:inDomain property." ;
+        sh:select """
+            PREFIX mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#>
+            SELECT $this
+            WHERE {
+                FILTER (strstarts(str($this), "https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#"))
+                FILTER NOT EXISTS { $this mds:inDomain ?domain . }
+            }
+        """ ;
     ] .
