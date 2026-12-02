@@ -1,7 +1,6 @@
-@prefix afm: <http://purl.allotrope.org/ontologies/material#> .
 @prefix cco: <https://www.commoncoreontologies.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix lpbfo: <https://www.emi.fraunhofer.de/ontologies/LPBFO#> .
+@prefix lpobo: <https://www.emi.fraunhofer.de/ontologies/LPBFO#> .
 @prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
 @prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
@@ -30,7 +29,7 @@ mds:BuildOrientation a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Orientation of the part when it is first inserted into the building volume."@en ;
-    skos:exactMatch lpbfo:LPBFO_00030 ;
+    skos:exactMatch lpobo:LPBFO_00030 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -41,7 +40,7 @@ mds:BuildPlatform a owl:Class ;
     rdfs:subClassOf obo:BFO_0000030 ;
     skos:altLabel " " ;
     skos:definition "Basis that provides a surface on which the construction of the part(s) is started and supported during the additive manufacturing process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00014 ;
+    skos:exactMatch lpobo:LPBFO_00014 ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -51,7 +50,7 @@ mds:BuildPlatformTemperature a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Temperature of the BuildPlatform in additive manufacturing 'as supposed'."@en ;
-    skos:exactMatch lpbfo:LPBFO_00059 ;
+    skos:exactMatch lpobo:LPBFO_00059 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -69,7 +68,7 @@ mds:CNCExposureOrderFile a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The machine commands for the scanner movement and the laser in the machine individual syntax. This file is output of the preparation process 'ApplyingExposureOrderOnScanVectors'."@en ;
-    skos:exactMatch lpbfo:LPBFO_00707 ;
+    skos:exactMatch lpobo:LPBFO_00707 ;
     mds:hasStudyStage "MaterialsProcessing",
         "Tool" ;
     mds:inDomain mdsdom:LPBF .
@@ -82,7 +81,7 @@ mds:CO2Emission a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Carbon dioxide (CO2) is a colourless, odourless and non-poisonous gas formed by combustion of carbon and in the respiration of living organisms and is considered a greenhouse gas. Emissions means the release of greenhouse gases and/or their precursors into the atmosphere over a specified area and period of time. Carbon dioxide emissions or CO2 emissions are emissions stemming from the burning of fossil fuels and the manufacture of cement; they include carbon dioxide produced during consumption of solid, liquid, and gas fuels as well as gas flaring. The emissions associated to a proces or object that not directly produce CO2 emissions are estimated via Life Cycle Analysis (LCA) and describe the CO2-carbon footprint of that entity."@en ;
-    skos:exactMatch lpbfo:LPBFO_00757 ;
+    skos:exactMatch lpobo:LPBFO_00757 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -92,7 +91,7 @@ mds:CollectedPowder a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The metal powder collected in a process can potentially be recycled again."@en ;
-    skos:exactMatch lpbfo:LPBFO_00818 ;
+    skos:exactMatch lpobo:LPBFO_00818 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -102,7 +101,7 @@ mds:CollectedSupportStructure a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "A collection of support structures when removing it from the semi-finished product."@en ;
-    skos:exactMatch lpbfo:LPBFO_00822 ;
+    skos:exactMatch lpobo:LPBFO_00822 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -113,22 +112,9 @@ mds:CompressedAir a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "An air kept under a pressure that is greater than atmospheric pressure."@en ;
-    skos:exactMatch lpbfo:LPBFO_00806 ;
+    skos:exactMatch lpobo:LPBFO_00806 ;
     mds:hasStudyStage "MaterialsProcessing",
         "Tool" ;
-    mds:inDomain mdsdom:LPBF .
-
-mds:ContourCorridorParameter a owl:Class ;
-    rdfs:label "ContourCorridorParameter" ;
-    dcterms:source "EOSPRINT 2"@en ;
-    qudt:hasUnit "mm"@en ;
-    rdfs:comment "This term is reused from https://github.com/ThomasBjarsch/ODE_AM/blob/main/PBFAO.ttl"@en ;
-    rdfs:subClassOf obo:BFO_0000001 ;
-    skos:altLabel " " ;
-    skos:definition "Contour parameter prescribing the range in x,y-plane, in which the exposed areas underneath and above the current layer are considered, to determine the conture exposure type"^^xsd:string ;
-    skos:exactMatch pbfa:ContourCorridorParameter ;
-    skos:example "0,07 mm"@en ;
-    mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
 mds:ContourOffset a owl:Class ;
@@ -138,7 +124,7 @@ mds:ContourOffset a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Equiaxial offset of the contour lines in both positive and negative terms, with which the cutting lines are offset. For example, cutting lines are offset slightly outwards in the area of functional surfaces in order to generate an oversize for a milling finishing operation."@en ;
-    skos:exactMatch lpbfo:LPBFO_00745 ;
+    skos:exactMatch lpobo:LPBFO_00745 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -158,7 +144,7 @@ mds:Coolant a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "A substance used to reduce or regulate the temperature of a system."@en ;
-    skos:exactMatch lpbfo:LPBFO_00803 ;
+    skos:exactMatch lpobo:LPBFO_00803 ;
     mds:hasStudyStage "Synthesis",
         "Tool" ;
     mds:inDomain mdsdom:LPBF .
@@ -169,7 +155,7 @@ mds:Cooldown a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "A process of making the semi-finished product to reduce the temperature until it can use to next process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00820 ;
+    skos:exactMatch lpobo:LPBFO_00820 ;
     mds:hasStudyStage "Recipe",
         "Synthesis" ;
     mds:inDomain mdsdom:LPBF .
@@ -180,7 +166,7 @@ mds:CoolingWaterConnection a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Connection for cooling water as infrastructure equipment for the additive manufacturing system."@en ;
-    skos:exactMatch lpbfo:LPBFO_00061 ;
+    skos:exactMatch lpobo:LPBFO_00061 ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -190,7 +176,7 @@ mds:D10 a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The portion of particles with diameters smaller than this value is 10%."@en ;
-    skos:exactMatch lpbfo:LPBFO_00065 ;
+    skos:exactMatch lpobo:LPBFO_00065 ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -200,7 +186,7 @@ mds:D50 a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The portions of particles with diameters smaller and larger than this value are 50%. Also known as the median diameter."@en ;
-    skos:exactMatch lpbfo:LPBFO_00066 ;
+    skos:exactMatch lpobo:LPBFO_00066 ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -210,7 +196,7 @@ mds:D90 a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The portion of particles with diameters below this value is 90%."@en ;
-    skos:exactMatch lpbfo:LPBFO_00067 ;
+    skos:exactMatch lpobo:LPBFO_00067 ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -242,7 +228,7 @@ mds:ExhaustAir a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The exhaust (air) is an output produced in a process, which can not use again. The quantity of exhaust (air) is assumed the same as compressed air at the input of the same process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00814 ;
+    skos:exactMatch lpobo:LPBFO_00814 ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -252,7 +238,7 @@ mds:ExhaustInertGas a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The exhaust (inert gas) is an output produced in a process, which can not use again. The quantity of exhaust (inert gas) is assumed the same as inert gas at the input of the same process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00815 ;
+    skos:exactMatch lpobo:LPBFO_00815 ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -268,7 +254,7 @@ Martin.Huschka@EMI.Fraunhofer.de"""@en,
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Order of exposure by the laser in an additive manufacturing process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00031 ;
+    skos:exactMatch lpobo:LPBFO_00031 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -278,7 +264,7 @@ mds:ExposureOrderFile a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "A file that contains the knowledge about the additive manufacturing process to be performed. It includes process information and parameters, such as admissible grain fraction, ranges for the beam diameter, laser power, layer thickness and scanning speed depending on the material and the different areas (contour, up-, down-skin, reduced quenching volume). This information might be stored as a process diagram."@en ;
-    skos:exactMatch lpbfo:LPBFO_00708 ;
+    skos:exactMatch lpobo:LPBFO_00708 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -288,7 +274,7 @@ mds:ExposureOrderOnScanVectors a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "This process describes the application of the stored exposure strategy, which also contains rules for up- and down-skin areas and contours, to the scan vectors. For each scan vector, the affiliation to the different areas is determined beforehand so that the rules can be applied. Output of this process is the CNCExposureOrderFile."@en ;
-    skos:exactMatch lpbfo:LPBFO_00706 ;
+    skos:exactMatch lpobo:LPBFO_00706 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -299,7 +285,7 @@ mds:ExposureStrategy a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Contains the instruction in which order, with which power and at which speed the scan vectors are to be processed."@en ;
-    skos:exactMatch lpbfo:LPBFO_00754 ;
+    skos:exactMatch lpobo:LPBFO_00754 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -307,9 +293,9 @@ mds:FileURI a owl:Class ;
     rdfs:label "FileURI"@en ;
     rdfs:comment "This term is reused from https://gitlab.cc-asp.fraunhofer.de/EMI_datamanagement/LPBFO/-/blob/master/LPBFO_merged.ttl."@en ;
     rdfs:subClassOf obo:BFO_0000001 ;
-    skos:altLabel "File ID" ;
+    skos:altLabel "FileID" ;
     skos:definition "The unique URI to the location of the file on a hard drive or server."@en ;
-    skos:exactMatch lpbfo:LPBFO_00017 ;
+    skos:exactMatch lpobo:LPBFO_00017 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -319,7 +305,7 @@ mds:FlowDirectionOfShieldingGas a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Main flow direction of the shielding gas in relation to the platform coodinate system."@en ;
-    skos:exactMatch lpbfo:LPBFO_00731 ;
+    skos:exactMatch lpobo:LPBFO_00731 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -340,7 +326,7 @@ mds:FlowRateOfShieldingGas a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Adjustable flow rate of inert gas in L/min."@en ;
-    skos:exactMatch lpbfo:LPBFO_00730 ;
+    skos:exactMatch lpobo:LPBFO_00730 ;
     mds:hasStudyStage "MaterialsProcessing",
         "Recipe" ;
     mds:inDomain mdsdom:LPBF .
@@ -351,7 +337,7 @@ mds:Flowability a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Flowability is an umbrella term describing the complex behaviour of powder when it is mobilized. Flowability is not one comprehensive property of bulk powder.  The term 'flowability' always must relate to equipment and the way in which it was tested. One example of such a test is the so-called avalanche test which allows a statistical analysis and extraction of distribution characteristics of quite a number of different parameters like avalanche angle, surface fractal, volume expansion rate and many more."@en ;
-    skos:exactMatch lpbfo:LPBFO_00718 ;
+    skos:exactMatch lpobo:LPBFO_00718 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -361,7 +347,7 @@ mds:GasConnection a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Connection for inert gas as infrastructure equipment for the additive manufacturing system."@en ;
-    skos:exactMatch lpbfo:LPBFO_00505 ;
+    skos:exactMatch lpobo:LPBFO_00505 ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -371,7 +357,7 @@ mds:GasGuidanceSystem a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The gas guidance system ist part of the LPBF system and has adjustment options regarding a flow rate of the inert gas at a given pressure. The extracted gas must be filtered because of the splashes it carries. The filter must be therefore be maitained."@en ;
-    skos:exactMatch lpbfo:LPBFO_00729 ;
+    skos:exactMatch lpobo:LPBFO_00729 ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -384,7 +370,7 @@ mds:HatchDistance a owl:Class ;
     skos:altLabel " " ;
     skos:broader mds:Recipe ;
     skos:definition "Distance between the scan vectors during the additive manufacturing process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00504 ;
+    skos:exactMatch lpobo:LPBFO_00504 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF,
         mdsdom:Pyrometry .
@@ -407,7 +393,7 @@ mds:HeatTreatment a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Any kind of heat treatment process as defined by DIN 8580 that changes the property of a material. Where changing a property of a material is definded by: Manufacture by changing the properties of the material from which a workpiece is made; this happens by changes in the submicroscopic or atomic range, e.g. B. by diffusion of atoms, generation and movement of dislocations in the atomic lattice, chemical reactions. Unavoidable changes in shape are not part of the nature of these processes."@en ;
-    skos:exactMatch lpbfo:LPBFO_00048 ;
+    skos:exactMatch lpobo:LPBFO_00048 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -417,7 +403,7 @@ mds:HighspeedPyrometer a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "A device that from a distance determines the temperature of a surface from the amount of the thermal radiation it emits, measured with high image acquisition rate."@en ;
-    skos:exactMatch lpbfo:LPBFO_00511 ;
+    skos:exactMatch lpobo:LPBFO_00511 ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -427,7 +413,7 @@ mds:HydrogenContent a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Content of hydrogen in AM material or part as weight fraction in percent."@en ;
-    skos:exactMatch lpbfo:LPBFO_00509 ;
+    skos:exactMatch lpobo:LPBFO_00509 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -437,7 +423,7 @@ mds:ImageAcquisitionRate a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Frequency of the image acquisition e.g. of a camera or pyrometer."@en ;
-    skos:exactMatch lpbfo:LPBFO_00512 ;
+    skos:exactMatch lpobo:LPBFO_00512 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -447,7 +433,7 @@ mds:IncrementLayerNumber a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Count variable for the current layer of the sliced part."@en ;
-    skos:exactMatch lpbfo:LPBFO_00727 ;
+    skos:exactMatch lpobo:LPBFO_00727 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -457,7 +443,7 @@ mds:InertGas a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Inert gases such as argon and nitrogen create an environment which is inert, i.e. chemically inactive, which allows parts to be additively manufactured which meet the exacting standards required for metal parts used in the aerospace and automotive industries."@en ;
-    skos:exactMatch lpbfo:LPBFO_00020 ;
+    skos:exactMatch lpobo:LPBFO_00020 ;
     mds:hasStudyStage "Recipe",
         "Synthesis" ;
     mds:inDomain mdsdom:LPBF .
@@ -495,9 +481,9 @@ mds:LPBFLocalTrackWidthMeasurement a owl:Class ;
 mds:LPBFSampleHolder a owl:Class ;
     rdfs:label "LPBFSampleHolder" ;
     rdfs:subClassOf cco:ont00001042 ;
-    skos:altLabel "LPBF Sample Bar"@en,
-        "LPBF Specimen Bar"@en,
-        "LPBF Specimen Holder"@en ;
+    skos:altLabel "LPBFSampleBar"@en,
+        "LPBFSpecimenBar"@en,
+        "LPBFSpecimenHolder"@en ;
     skos:definition "A material artifact designed to support and spatially position one or more samples during a laser powder bed fusion build."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
@@ -505,9 +491,9 @@ mds:LPBFSampleHolder a owl:Class ;
 mds:LPBFSampleHolderBuildOrientation a owl:Class ;
     rdfs:label "LPBFSampleHolderBuildOrientation"@en ;
     rdfs:subClassOf cco:ont00000119 ;
-    skos:altLabel "LPBF Sample Bar Build Orientation"@en,
-        "LPBF Specimen Bar  Build Orientation"@en,
-        "LPBF Specimen Holder  Build Orientation"@en ;
+    skos:altLabel "LPBFSampleBarBuildOrientation"@en,
+        "LPBFSpecimenBarBuildOrientation"@en,
+        "LPBFSpecimenHolderBuildOrientation"@en ;
     skos:definition "A spatial orientation of an LPBF sample holder relative to the build platform or the build-system coordinate system during a laser-based powder bed fusion build."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
@@ -523,7 +509,7 @@ mds:LPBFSampleHolderInterSampleGap a owl:Class ;
 mds:LPBFTrackCompletenessClassification a owl:Class ;
     rdfs:label "LPBFTrackCompleteness"@en ;
     rdfs:subClassOf cco:ont00000293 ;
-    skos:altLabel "LPBF Track Completeness Label"@en ;
+    skos:altLabel "LPBFTrackCompletenessLabel"@en ;
     skos:definition "A binary nominal classification indicating whether an LPBF track satisfies the dimensional criterion used to classify the track as complete."@en ;
     skos:scopeNote "A value of true or 1 indicates that the track is classified as complete. A value of false or 0 indicates that the track is classified as incomplete."@en ;
     mds:hasStudyStage "Result" ;
@@ -543,7 +529,7 @@ mds:LaserBeam a owl:Class ;
     rdfs:subClassOf obo:BFO_0000011 ;
     skos:altLabel " " ;
     skos:definition "Laser Beam represents the spatially resolved normalised power density distribution of laser radiation along the beam direction. The normalisation implies that the integral over the power density distribution in any plane perpendicular to the beam axis yields to 1W. The power density distribution effective in the process zone then results as the product of the normalised power density distribution with th set laser power."@en ;
-    skos:exactMatch lpbfo:LPBFO_00735 ;
+    skos:exactMatch lpobo:LPBFO_00735 ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -553,7 +539,7 @@ mds:LaserFocusShift a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "That is the offset of the beam focus relative to the process plane. Depending on the material and process regime, it is preferable to position the focus above or below the process plane."@en ;
-    skos:exactMatch lpbfo:LPBFO_00742 ;
+    skos:exactMatch lpobo:LPBFO_00742 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -563,7 +549,7 @@ mds:LaserIntensity a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Spatially resolved laser beam characterization in plane."@en ;
-    skos:exactMatch lpbfo:LPBFO_00741 ;
+    skos:exactMatch lpobo:LPBFO_00741 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -573,7 +559,7 @@ mds:LaserMode a owl:Class ;
     rdfs:subClassOf obo:BFO_0000019 ;
     skos:altLabel " " ;
     skos:definition "Laser mode used for AM wehere the distribution of the phase position of the waves perpendicular to the direction of propagation is called transverse modes. E.g. With a cylindrical cross-section of the laser, the beam intensity ideally has a Gaussian profile; this mode is known as TEM00 mode."@en ;
-    skos:exactMatch lpbfo:LPBFO_00024 ;
+    skos:exactMatch lpobo:LPBFO_00024 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -598,14 +584,14 @@ mds:LaserPowderBedFusion a owl:Class ;
             owl:someValuesFrom mds:TrackOverlap ],
         [ a owl:Restriction ;
             owl:onProperty mds:hasProcessingParameter ;
-            owl:someValuesFrom mds:Wavelength ],
+            owl:someValuesFrom cco:ont00000313 ],
         mds:MaterialsProcessing ;
     skos:altLabel "DMLS",
-        "Direct Metal Laser Sintering",
+        "DirectMetalLaserSintering",
         "L-PBF",
         "LPBF",
         "SLM",
-        "Selective Laser Melting" ;
+        "SelectiveLaserMelting" ;
     skos:definition "An additive manufacturing process in which thermal energy selectively fuses regions of a powder bed using a laser beam. The process builds parts layer by layer from metal or polymer powders."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
@@ -616,7 +602,7 @@ mds:LaserPower a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Chosen power of the laser used for the additive manufacturing process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00502 ;
+    skos:exactMatch lpobo:LPBFO_00502 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -626,7 +612,7 @@ mds:LaserPulseTemporalProfile a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Time-resolved profile of the laser power output for a pulsed laser system."@en ;
-    skos:exactMatch lpbfo:LPBFO_00723 ;
+    skos:exactMatch lpobo:LPBFO_00723 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -636,7 +622,7 @@ mds:LaserSpeed a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Chosen laser velocity used for the additive manufacturing process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00503 ;
+    skos:exactMatch lpobo:LPBFO_00503 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -646,7 +632,7 @@ mds:LaserSpotSize a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Diameter of the laser beam used for additive manufacturing."@en ;
-    skos:exactMatch lpbfo:LPBFO_00506 ;
+    skos:exactMatch lpobo:LPBFO_00506 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -656,7 +642,7 @@ mds:LaserType a owl:Class ;
     rdfs:subClassOf obo:BFO_0000019 ;
     skos:altLabel " " ;
     skos:definition "Type of the laser unit used for AM, e.g. CW- or pulse Laser."@en ;
-    skos:exactMatch lpbfo:LPBFO_00027 ;
+    skos:exactMatch lpobo:LPBFO_00027 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -666,7 +652,7 @@ mds:LaserUnit a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The engineering object as part of the AMSystem that produces the energy to melt the powder in the AM process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00021 ;
+    skos:exactMatch lpobo:LPBFO_00021 ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -676,15 +662,15 @@ mds:LayerFusionProcessDataSet a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The Layer Fusion Process Data Set refers to the data extracted from the building process. This includes, for example, the data recorded with the pyrometers and high-resolution images of the powder layer."@en ;
-    skos:exactMatch lpbfo:LPBFO_00753 ;
+    skos:exactMatch lpobo:LPBFO_00753 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
 mds:LotID a owl:Class ;
     rdfs:label "LotID" ;
     rdfs:subClassOf cco:ont00000457 ;
-    skos:altLabel "Batch Number",
-        "Lot Number" ;
+    skos:altLabel "BatchNumber",
+        "LotNumber" ;
     skos:definition " " ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
@@ -697,7 +683,7 @@ mds:MachineDesignParameter a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Design parameters of the additive machine that influence the manufacturing process and are set by default and cannot be changed by the operator. Examples are as the direction and velocity of the recoater, the main flow direction and the flow rate of the shielding gas, or the type of preheating system etc."@en ;
-    skos:exactMatch lpbfo:LPBFO_00705 ;
+    skos:exactMatch lpobo:LPBFO_00705 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -708,7 +694,7 @@ mds:MaterialSupplier a owl:Class ;
     rdfs:subClassOf obo:BFO_0000023 ;
     skos:altLabel " " ;
     skos:definition "Suppliers of materials / base materials that are to be processed in the additive manufacturing system."@en ;
-    skos:exactMatch lpbfo:LPBFO_00016 ;
+    skos:exactMatch lpobo:LPBFO_00016 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -718,7 +704,7 @@ mds:MetalPowder a owl:Class ;
     rdfs:subClassOf obo:BFO_0000027 ;
     skos:altLabel " " ;
     skos:definition "Metal powder that is supplied to an AM machine as a starting material or that leaves the construction cycle as unused powder." ;
-    skos:exactMatch lpbfo:LPBFO_00001 ;
+    skos:exactMatch lpobo:LPBFO_00001 ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -728,7 +714,7 @@ mds:MixedPowder a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "A mixed powder is a powder that is composed of primary powder and secondary powder." ;
-    skos:exactMatch lpbfo:LPBFO_00750 ;
+    skos:exactMatch lpobo:LPBFO_00750 ;
     mds:hasStudyStage "Formulation" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -742,7 +728,7 @@ mds:MoistureContent a owl:Class ;
     skos:altLabel "",
         " " ;
     skos:definition "Moisture content designates the percentage of water present in the mixture of formulation and it affects cure and final properties"@en ;
-    skos:exactMatch lpbfo:LPBFO_00717 ;
+    skos:exactMatch lpobo:LPBFO_00717 ;
     skos:scopeNote "This property is a measured result for an uncured polymer"@en ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:Formulation,
@@ -754,7 +740,7 @@ mds:OnOffProfile a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The time resolved on/off profile of a cw-laser which is relevant for the on the fly strategy which means that the laser is switched off at turning point of hatch vectors."@en ;
-    skos:exactMatch lpbfo:LPBFO_00738 ;
+    skos:exactMatch lpobo:LPBFO_00738 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -764,7 +750,7 @@ mds:OxygenContent a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Content of oxygen in AM material or part as weight fraction in percent."@en ;
-    skos:exactMatch lpbfo:LPBFO_00508 ;
+    skos:exactMatch lpobo:LPBFO_00508 ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -774,24 +760,9 @@ mds:PartBuildingInLayers a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "This means the process which itself includes three sub-processes per layer, lowering of the plate, preparation of the powder layer and layer fusion."@en ;
-    skos:exactMatch lpbfo:LPBFO_00755 ;
+    skos:exactMatch lpobo:LPBFO_00755 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
-
-mds:PartID a owl:Class ;
-    rdfs:label "PartID" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001808 ;
-            owl:someValuesFrom mds:Part ],
-        [ a owl:Restriction ;
-            owl:onProperty cco:ont00001808 ;
-            owl:someValuesFrom mds:Part ],
-        cco:ont00000292 ;
-    skos:altLabel " " ;
-    skos:definition "A Designative Information Content Entity that uniquely identifies a part produced by an additive manufacturing process." ;
-    mds:hasStudyStage "Sample" ;
-    mds:inDomain mdsdom:DIW,
-        mdsdom:LPBF .
 
 mds:PartOrientationOptimizationCriteria a owl:Class ;
     rdfs:label "PartOrientationOptimizationCriteria"@en ;
@@ -799,7 +770,7 @@ mds:PartOrientationOptimizationCriteria a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Criteria to be taken into account when optimising the part orientation with regard to building time, expected delay, required support structure an utilisation of the building platform. A decision is finally made by weighting the various criteria."@en ;
-    skos:exactMatch lpbfo:LPBFO_0015 ;
+    skos:exactMatch lpobo:LPBFO_0015 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -810,7 +781,7 @@ mds:PartPostProcessing a owl:Class ;
     rdfs:subClassOf obo:BFO_0000015 ;
     skos:altLabel " " ;
     skos:definition "One or more process steps that are undertaken after completion of an additive manufacturing construction cycle in order to achieve the desired properties in the end product."@en ;
-    skos:exactMatch lpbfo:LPBFO_00046 ;
+    skos:exactMatch lpobo:LPBFO_00046 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -820,7 +791,7 @@ mds:PartType a owl:Class ;
     rdfs:subClassOf obo:BFO_0000019 ;
     skos:altLabel " " ;
     skos:definition "Type of part produced in additive manufacturing that describes the geometry of the part (e.g. 'Testteil', 'Stäbe', 'Bauteil' etc.)."@en ;
-    skos:exactMatch lpbfo:LPBFO_00501 ;
+    skos:exactMatch lpobo:LPBFO_00501 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -830,7 +801,7 @@ mds:ParticleMorphology a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Characterization of the geometric shape of the particles in a representative way. Their geometric shape can vary from irregular to almost fully spherical with or without satellites. The particle morphology is relevant for the flowability. The particle morphology is relevant for the floability and thus for the homogeneity of the powder layer."@en ;
-    skos:exactMatch lpbfo:LPBFO_00716 ;
+    skos:exactMatch lpobo:LPBFO_00716 ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -842,7 +813,7 @@ mds:ParticleSizeDistribution a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The particle-size distribution (PSD) of a powder, or granular material, or particles dispersed in fluid, is a list of values or a mathematical function that defines the relative amount, typically by mass, of particles present according to size."@en ;
-    skos:exactMatch lpbfo:LPBFO_00004 ;
+    skos:exactMatch lpobo:LPBFO_00004 ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -852,7 +823,7 @@ mds:PlatformLowering a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Sub-process regarding the lowering the building platform by a predetermined layer height in preparation for the recoating process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00721 ;
+    skos:exactMatch lpobo:LPBFO_00721 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -862,7 +833,7 @@ mds:PortionOf304LMaterial a owl:Class ;
     rdfs:subClassOf mds:PortionOfMetal ;
     skos:altLabel "1.4307",
         "18/8",
-        "Portion Of 304L Material" ;
+        "PortionOf304LMaterial" ;
     skos:definition "Portion of a specific metallic alloy of stainless steel that is austenitic and contains nickel and molybdenum, which make it corrosion resistant"@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
@@ -872,8 +843,8 @@ mds:PortionOf5130 a owl:Class ;
     rdfs:comment "UNS G51300" ;
     rdfs:subClassOf cco:ont00000457 ;
     skos:altLabel "5130",
-        "Portion Of 5130",
-        "SSAG AM Engineering" ;
+        "PortionOf5130",
+        "SSAGAMEngineering" ;
     skos:definition " " ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
@@ -882,9 +853,9 @@ mds:PortionOfAlSi10mg a owl:Class ;
     rdfs:label "PortionOfAlSi10mg" ;
     rdfs:comment "PowderRange AlSi10Mg" ;
     rdfs:subClassOf cco:ont00000457 ;
-    skos:altLabel "ASTM F3318",
+    skos:altLabel "ASTMF3318",
         "AlSi10mg",
-        "Portion Of AlSi 10mg" ;
+        "PortionOfAlSi10mg" ;
     skos:definition " " ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
@@ -892,7 +863,7 @@ mds:PortionOfAlSi10mg a owl:Class ;
 mds:PortionOfCCMMC a owl:Class ;
     rdfs:label "PortionOfCCMMC" ;
     rdfs:subClassOf mds:PortionOfCo ;
-    skos:altLabel "Portion Of CCM-MC" ;
+    skos:altLabel "PortionOfCCM-MC" ;
     skos:definition " " ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:LPBF .
@@ -902,8 +873,8 @@ mds:PortionOfInconel718Material a owl:Class ;
     rdfs:comment "UNS N07718" ;
     rdfs:subClassOf mds:PortionOfNickelAlloy ;
     skos:altLabel "2.4375",
-        "Portion of Inconel 718",
-        "Powder Range 718" ;
+        "PortionOfInconel718",
+        "PowderRange718" ;
     skos:definition "Portion of nickel-based base material that is an age-hardenable super alloy that possesses high strength, corrosion resistance, and high-temperature phase stability"@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
@@ -911,7 +882,7 @@ mds:PortionOfInconel718Material a owl:Class ;
 mds:PortionOfIron a owl:Class ;
     rdfs:label "PortionOfIron" ;
     rdfs:subClassOf obo:BFO_0000040 ;
-    skos:altLabel "Portion Of Iron" ;
+    skos:altLabel "PortionOfIron" ;
     skos:definition " " ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
@@ -921,8 +892,8 @@ mds:PortionOfMaraging300Material a owl:Class ;
     rdfs:comment "UNS K92890" ;
     rdfs:subClassOf mds:PortionOfToolSteel ;
     skos:altLabel "1.2709",
-        "Portion Of Maraging 300",
-        "PowderRange M300" ;
+        "PortionOfMaraging300",
+        "PowderRangeM300" ;
     skos:definition "Portion of a specific metallic alloy of stainless steel that is martensitic and contains nickel, cobolt and molybdenum, which make it tough and workable"@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
@@ -932,7 +903,7 @@ mds:PortionOfTi64 a owl:Class ;
     rdfs:comment "PowerRangeTi64 , UNS R56400" ;
     rdfs:subClassOf mds:PortionOfTiAlloy ;
     skos:altLabel "3.7165",
-        "Portion Of Ti64",
+        "PortionOfTi64",
         "Ti-6Al-4v" ;
     skos:definition "Titanium alloy with a high specific strength and excellent corrosion resistance"@en ;
     mds:hasStudyStage "Sample" ;
@@ -947,7 +918,7 @@ mds:PowderBedFusionLaserBeamMetalMachine a owl:Class ;
             owl:intersectionOf ( <https://w3id.org/ODE_AM/AMAO#AdditiveManufacturingMachine> [ a owl:Restriction ;
                         owl:onProperty <http://www.ontologyrepository.com/CommonCoreOntologies/is_input_of> ;
                         owl:someValuesFrom pbfa:ActOfPowderBedFusionLaserBeamMetal ] ) ] ;
-    skos:altLabel "PBF-LB/M machine"@en ;
+    skos:altLabel "PBF-LB/MMachine"@en ;
     skos:definition "Machine that uses a high-powered laser to selectively melt and fuse metal powder particles layer by layer to build complex parts and components"@en ;
     skos:exactMatch pbfa:PowderBedFusionLaserBeamMetalMachine ;
     mds:hasStudyStage " General" ;
@@ -959,7 +930,7 @@ mds:PowderLoss a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The powder loss is the quantity of powder lost (such as when collecting the powder) or exciting somewhere else (such as a filter, a vacuum cleaner)."@en ;
-    skos:exactMatch lpbfo:LPBFO_00816 ;
+    skos:exactMatch lpobo:LPBFO_00816 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -967,10 +938,10 @@ mds:PrimaryPowder a owl:Class ;
     rdfs:label "PrimaryPowder"@en ;
     rdfs:comment "This term is reused from https://gitlab.cc-asp.fraunhofer.de/EMI_datamanagement/LPBFO/-/blob/master/LPBFO_merged.ttl."@en ;
     rdfs:subClassOf obo:BFO_0000001 ;
-    owl:disjointWith lpbfo:LPBFO_00809 ;
+    owl:disjointWith lpobo:LPBFO_00809 ;
     skos:altLabel " " ;
     skos:definition "The primary powder is a new metal powder used for a metal metallurgy process such as the LPBF process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00808 ;
+    skos:exactMatch lpobo:LPBFO_00808 ;
     mds:hasStudyStage "Formulation" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -980,7 +951,7 @@ mds:ProcessMonitoringEquipment a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Any kind of equipment to monitor the additive manufacturing process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00510 ;
+    skos:exactMatch lpobo:LPBFO_00510 ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -990,7 +961,7 @@ mds:ProcessOfUnpacking a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "A process of removing the specimen from the powder bed in LPBF process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00817 ;
+    skos:exactMatch lpobo:LPBFO_00817 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1000,7 +971,7 @@ mds:ProcessParameters a owl:Class ;
     rdfs:isDefinedBy " ISO/ASTM 52900"@en ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel "" ;
-    skos:closeMatch lpbfo:LPBFO_00003 ;
+    skos:closeMatch lpobo:LPBFO_00003 ;
     skos:definition "A set of operating parameters and system settings used to control a material or manufacturing process."@en ;
     skos:scopeNote "Originally defined narrowly as 'set of operating parameters and system settings used during a construction cycle in additive manufacturing' (per LPBFO reuse); broadened here for shared use across process domains."@en ;
     mds:hasStudyStage "Recipe" ;
@@ -1013,7 +984,7 @@ mds:ProtectiveGlass a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The protective glass protects the f_Theta optic from splashes and smoke. Depending on the degree of contamination, the laser power behind the glass is reduced and the beaam is widened."@en ;
-    skos:exactMatch lpbfo:LPBFO_00740 ;
+    skos:exactMatch lpobo:LPBFO_00740 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1023,7 +994,7 @@ mds:Recoater a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "A horizontal bar that spreads and smooths liquid polymer in vat photopolymerization or powder for powder bed fusion and binder jet processes to create a uniform and flat layer before the build material is solidified, sintered, melted, or bonded."@en ;
-    skos:exactMatch lpbfo:LPBFO_00022 ;
+    skos:exactMatch lpobo:LPBFO_00022 ;
     mds:hasStudyStage "MaterialsProcessing",
         "Tool" ;
     mds:inDomain mdsdom:LPBF .
@@ -1034,7 +1005,7 @@ mds:RecoaterDirection a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The direction in which the recoater moves over the platform given in the coordinate system of the build platform."@en ;
-    skos:exactMatch lpbfo:LPBFO_00747 ;
+    skos:exactMatch lpobo:LPBFO_00747 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1044,7 +1015,7 @@ mds:RecoaterSystem a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "A set of horizontal bars that spreads and smooths liquid polymer in vat photopolymerization or powder for powder bed fusion and binder jet processes to create a uniform and flat layer before the build material is solidified, sintered, melted, or bonded. A recoater system can be composed of several coaters (blades), e.g. in a two-blade system."@en ;
-    skos:exactMatch lpbfo:LPBFO_00023 ;
+    skos:exactMatch lpobo:LPBFO_00023 ;
     mds:hasStudyStage "MaterialsProcessing",
         "Tool" ;
     mds:inDomain mdsdom:LPBF .
@@ -1055,7 +1026,7 @@ mds:Recoating a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The sub-process per layer in which a new owder layer is applied with a slider."@en ;
-    skos:exactMatch lpbfo:LPBFO_0719 ;
+    skos:exactMatch lpobo:LPBFO_0719 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1075,9 +1046,9 @@ mds:RecoatingSpeedParameter a owl:Class ;
 mds:SamplePositionIndexOnLPBFSampleHolder a owl:Class ;
     rdfs:label "SamplePositionIndexonLPBFSampleHolder"@en ;
     rdfs:subClassOf cco:ont00001041 ;
-    skos:altLabel "Sample Position on LPBF Sample Bar"@en,
-        "Sample Position on LPBF Sample Holder"@en,
-        "Specimen Position on LPBF Sample Holder"@en ;
+    skos:altLabel "SamplePositionOnLPBFSampleBar"@en,
+        "SamplePositionOnLPBFSampleHolder"@en,
+        "SpecimenPositionOnLPBFSampleHolder"@en ;
     skos:definition "A sequence position ordinality that specifies the position of a sample within an ordered arrangement of samples on an LPBF sample holder."@en ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
@@ -1088,7 +1059,7 @@ mds:ScanStrategy a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The scan strategy is a set of rules according to which the areas bounded by the cut lines per layer are filled with hatch and contour vectors. The set of rules also concerns the order an direction of the vectors, in particular an antiparallel alignment to the protective gas flow. The rules also specify the overlap between the exposure areas and a possible offset of the contour paths to the cut lines."@en ;
-    skos:exactMatch lpbfo:LPBFO_00711 ;
+    skos:exactMatch lpobo:LPBFO_00711 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1098,7 +1069,7 @@ mds:ScanVectorsPerLayer a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "All scan vectors (hatch, contour) per layer and their Order."@en ;
-    skos:exactMatch lpbfo:LPBFO_00710 ;
+    skos:exactMatch lpobo:LPBFO_00710 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1108,7 +1079,7 @@ mds:SecondaryPowder a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The secondary powder is a kind of recycled metal powder used for metal metallurgy process such as LPBF process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00809 ;
+    skos:exactMatch lpobo:LPBFO_00809 ;
     mds:hasStudyStage "Formulation" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1119,7 +1090,7 @@ mds:SelectiveLaserMelting a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "According to ISO/ASTM 52900, the Selective Laser Melting process is now commonly called LaserPowderBedFusion (L-PBF). Additive manufacturing process, in which thermal energy provided by a laser specifically melts areas of a powder bed."@en ;
-    skos:exactMatch lpbfo:LPBFO_00005 ;
+    skos:exactMatch lpobo:LPBFO_00005 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1136,10 +1107,10 @@ mds:SliceLayerInterfaceFile a owl:Class ;
     rdfs:label "SliceLayerInterfaceFile"@en ;
     rdfs:comment "This term is reused from https://gitlab.cc-asp.fraunhofer.de/EMI_datamanagement/LPBFO/-/blob/master/LPBFO_merged.ttl."@en ;
     rdfs:subClassOf obo:BFO_0000001 ;
-    owl:disjointWith lpbfo:LPBFO_00746 ;
+    owl:disjointWith lpobo:LPBFO_00746 ;
     skos:altLabel " " ;
     skos:definition "A file of suffix .sli / -cli that contains geometric information about slice layers, i.e. scan vectors, for the additive manufacturing process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00032 ;
+    skos:exactMatch lpobo:LPBFO_00032 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1149,7 +1120,7 @@ mds:SliceLinesPerLayerFile a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "File that contains slice lines per layer."@en ;
-    skos:exactMatch lpbfo:LPBFO_00746 ;
+    skos:exactMatch lpobo:LPBFO_00746 ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1160,7 +1131,7 @@ mds:SurfaceTreatment a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Range of processes that alter the surface of an item to achieve a certain property."@en ;
-    skos:exactMatch lpbfo:LPBFO_00825 ;
+    skos:exactMatch lpobo:LPBFO_00825 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1192,7 +1163,7 @@ mds:Turning a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Turning is a form of machining, a material removal process, which is used to create rotational parts by cutting away unwanted material."@en ;
-    skos:exactMatch lpbfo:LPBFO_00047 ;
+    skos:exactMatch lpobo:LPBFO_00047 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1211,7 +1182,7 @@ mds:Waste a owl:Class ;
     rdfs:subClassOf obo:BFO_0000030 ;
     skos:altLabel " " ;
     skos:definition " " ;
-    skos:exactMatch lpbfo:LPBFO_00800 ;
+    skos:exactMatch lpobo:LPBFO_00800 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1221,7 +1192,7 @@ mds:WasteAbrasiveMaterial a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The waste abrasive material is a material that can not be recycled or may have residual left elsewhere in the abrasive blasting process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00827 ;
+    skos:exactMatch lpobo:LPBFO_00827 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1231,7 +1202,7 @@ mds:WasteCoolant a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "A waste coolant is a coolant from an output of a process, which can not be used anymore. It is assumed that the quantity of the waste coolant has the same amount as the coolant input in the same process."@en ;
-    skos:exactMatch lpbfo:LPBFO_00810 ;
+    skos:exactMatch lpobo:LPBFO_00810 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1241,7 +1212,7 @@ mds:WasteInfrastructureSet a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The waste infrastructure set is an output produced in a process, which can not use again. The quantity of waste infrastructure is assumed the same as the input of the same process (infrastructure)."@en ;
-    skos:exactMatch lpbfo:LPBFO_00812 ;
+    skos:exactMatch lpobo:LPBFO_00812 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1252,7 +1223,7 @@ mds:WasteMetalSwarf a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Metal swarf are pieces of metal that are the debris or waste resulting from machining (e.g. turning, milling and drilling) or similar subtractive (material-removing) manufacturing processes."@en ;
-    skos:exactMatch lpbfo:LPBFO_00824 ;
+    skos:exactMatch lpobo:LPBFO_00824 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1262,7 +1233,7 @@ mds:WasteSupportStructure a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Waste support structures is the waste material which is generated by removing the support structures from the main specimen, and it can not use again."@en ;
-    skos:exactMatch lpbfo:LPBFO_00821 ;
+    skos:exactMatch lpobo:LPBFO_00821 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1273,7 +1244,7 @@ mds:WasteThermalEnergy a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Thermal enegy is defined as a energy which is produced by a machine, or other process that uses energy, as a byproduct of doing work. All such processes give off some waste heat as a fundamental result of the laws of thermodynamics."@en ;
-    skos:exactMatch lpbfo:LPBFO_00813 ;
+    skos:exactMatch lpobo:LPBFO_00813 ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1307,7 +1278,7 @@ cco:ont00000288 a owl:Class ;
 cco:ont00000419 a owl:Class ;
     rdfs:label "PartNumber"@en ;
     rdfs:subClassOf cco:ont00000077 ;
-    skos:altLabel "Sample Number" ;
+    skos:altLabel "SampleNumber" ;
     skos:definition "A Code Identifier that designates a type of part whose instances are designed to be part of some Artifact."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF ;
@@ -1331,12 +1302,12 @@ cco:ont00000569 a owl:Class ;
     cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1059883466"^^xsd:anyURI ;
     cco:ont00001760 "https://www.commoncoreontologies.org/ArtifactOntology"^^xsd:anyURI .
 
-afm:AFM_0000884 a owl:Class ;
+obo:AFM_0000884 a owl:Class ;
     rdfs:label "electricalenergy"@en ;
     rdfs:comment "This term is reused from Allotrope Foundation Material Ontology"@en ;
     rdfs:isDefinedBy "<http://purl.allotrope.org/ontologies/material#>" ;
     rdfs:subClassOf cco:ont00000503 ;
-    skos:exactMatch afm:AFM_0000884 ;
+    skos:exactMatch obo:AFM_0000884 ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:LPBF .
 
@@ -1364,23 +1335,34 @@ mds:LayerThickness a owl:Class ;
     rdfs:comment "This term is reused from https://gitlab.cc-asp.fraunhofer.de/EMI_datamanagement/LPBFO"@en ;
     rdfs:subClassOf obo:BFO_0000001,
         mds:ProcessParameter ;
-    skos:altLabel "Build Layer Thickness",
-        "Layer Height",
-        "Additive Manufacturing Layer Thickness"@en ;
-    skos:definition "Layer thickness in 3D printing is a measure of the layer height of each successive addition of material in the additive manufacturing or 3D printing process in which layers are stacked."@en,
-        "The thickness of each individual layer deposited or processed in an additive manufacturing or layered processing operation."@en ;
-    skos:exactMatch lpbfo:LPBFO_00009 ;
+    skos:altLabel "BuildLayerThickness",
+        "LayerHeight",
+        "AdditiveManufacturingLayerThickness"@en ;
+    skos:definition "The thickness of each individual layer deposited or processed in an additive manufacturing or layered processing operation."@en ;
+    skos:exactMatch lpobo:LPBFO_00009 ;
     mds:hasStudyStage "MaterialsProcessing",
         "Recipe" ;
     mds:inDomain mdsdom:LPBF,
         mdsdom:MaterialsProcessing .
 
+mds:PartID a owl:Class ;
+    rdfs:label "PartID" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom mds:Part ],
+        cco:ont00000292 ;
+    skos:altLabel " " ;
+    skos:definition "A Designative Information Content Entity that uniquely identifies a part produced by an additive manufacturing process." ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:LPBF .
+
 mds:PortionOfNickelAlloy a owl:Class ;
     rdfs:label "PortionOfNickelAlloy" ;
     rdfs:subClassOf mds:PortionOfMetal ;
     skos:altLabel "Ni",
-        "Portion Of Nickel Alloy",
-        "nickel-base alloy" ;
+        "Nickel-baseAlloy",
+        "PortionOfNickelAlloy" ;
     skos:definition "Material that conforms to a speciﬁcation that requires by mass percent more nickel than any other element [ASTM A 941]"@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:LPBF ;
@@ -1421,17 +1403,21 @@ mds:LayerFusion a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "The sub-process of moving the laser focus along the hatch and contour vectors for that layer according to the specified scanning speed, laser power and focus position."@en ;
-    skos:exactMatch lpbfo:LPBFO_720 ;
+    skos:exactMatch lpobo:LPBFO_720 ;
     mds:hasStudyStage "MaterialsProcessing" ;
     mds:inDomain mdsdom:LPBF .
 
 mds:Part a owl:Class ;
     rdfs:label "Part"@en ;
     rdfs:comment "This term is reused from https://gitlab.cc-asp.fraunhofer.de/EMI_datamanagement/LPBFO/-/blob/master/LPBFO_merged.ttl."@en ;
-    rdfs:subClassOf obo:BFO_0000001 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass mds:PartID ;
+            owl:onProperty cco:ont00001879 ],
+        obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Additive manufactured part where a part is a connected material that forms a functional element that can represent an entire product or a section of an intended product."@en ;
-    skos:exactMatch lpbfo:LPBFO_00500 ;
+    skos:exactMatch lpobo:LPBFO_00500 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:DIW,
         mdsdom:LPBF .

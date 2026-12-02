@@ -747,8 +747,7 @@ mds:ChemicalFormula a owl:Class ;
     rdfs:subClassOf obo:BFO_0000019,
         cco:ont00000686 ;
     skos:altLabel "MolecularFormula" ;
-    skos:definition "A chemical formula is a set of chemical symbols showing the elements present in a compound and their relative proportions.",
-        "Represents the types and relative numbers of atoms in a chemical substance. Ex: H2O, NaCl" ;
+    skos:definition "A chemical formula is a set of chemical symbols showing the elements present in a compound and their relative proportions." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat,
         mdsdom:Formulation,
@@ -804,10 +803,9 @@ mds:DataLabel a owl:Class ;
 mds:DecompositionTemperature a owl:Class ;
     rdfs:label "Thermaldecomposition" ;
     rdfs:subClassOf cco:ont00000441 ;
-    skos:altLabel "Thermal Decomposition ",
+    skos:altLabel "ThermalDecomposition",
         "Thermolysis" ;
-    skos:definition "The decomposition temperature of a substance is the temperature at which the substance chemically decomposes.",
-        "The substrate temperature during a deposition process."@en ;
+    skos:definition "The decomposition temperature of a substance is the temperature at which the substance chemically decomposes." ;
     skos:exactMatch mds:DepositionTemperature ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
@@ -1134,13 +1132,6 @@ mds:GasVolume a owl:Class ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
 
-mds:GibbsFreeEnergy a owl:Class ;
-    rdfs:label "GibbsFreeEnergy"@en ;
-    rdfs:subClassOf mds:ThermodynamicProperty ;
-    skos:definition "Gibbs free energy (G) is a thermodynamic potential that measures the maximum reversible non-expansion work a closed system can perform at constant temperature and pressure. It predicts whether a chemical or physical process occurs spontaneously."@en ;
-    mds:inDomain mdsdom:Characterization,
-        mdsdom:EnerMat .
-
 mds:Grit a owl:Class ;
     rdfs:label "Grit"@en ;
     rdfs:subClassOf cco:ont00000908 ;
@@ -1165,10 +1156,14 @@ mds:HOMOLUMOGap a owl:Class ;
 mds:HeatOfCombustion a owl:Class ;
     rdfs:label "HeatOfCombustion" ;
     rdfs:subClassOf mds:ThermalProperty ;
-    skos:altLabel "Heat of Combustion",
-        "calorific value",
-        "energy value",
-        "heating value" ;
+    skos:altLabel "CalorificValue",
+        "EnergyValue",
+        "HeatOfCombustion",
+        "HeatingValue",
+        "HeatofCombustion",
+        "calorificvalue",
+        "energyValue",
+        "heatingValue" ;
     skos:definition "Amount of heat released during the combustion of a specified amount of it.(Wikipedia)" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
@@ -1970,7 +1965,7 @@ mds:OxygenAfterWaterFormation a owl:Class ;
 mds:OxygenBalanceCalculated a owl:Class ;
     rdfs:label "OxygenBalanceCalculated" ;
     rdfs:subClassOf mds:OxygenBalance ;
-    skos:altLabel "Oxygen Content"@en ;
+    skos:altLabel "OxygenContent"@en ;
     skos:definition "Oxygen balance measured via a calculation" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
@@ -2128,7 +2123,7 @@ mds:RelativeMolecularMass a owl:Class ;
     rdfs:label "RelativeMolecularMass" ;
     rdfs:subClassOf mds:PhysicalProperty,
         cco:ont00000614 ;
-    skos:altLabel "Relative Molecular Mass"@en ;
+    skos:altLabel "RelativeMolecularMass"@en ;
     skos:definition "Ratio of the mass of a molecule to the unified atomic mass unit.(IUPAC) " ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
@@ -2393,7 +2388,7 @@ mds:UnsaturatedOxygenCount a owl:Class ;
 mds:VaporPressure a owl:Class ;
     rdfs:label "VaporPressure" ;
     rdfs:subClassOf mds:PhysicochemicalProperties ;
-    skos:altLabel "Equilibrium Vapor Pressure @en" ;
+    skos:altLabel "EquilibriumVaporPressure@En" ;
     skos:definition "Pressure exerted by a vapor in thermodynamic equilibrium with its condensed phases (Wikipedia)" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
@@ -2440,6 +2435,14 @@ mds:AtomizationEnergy a owl:Class ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
 
+mds:BoilingTemperature a owl:Class ;
+    rdfs:label "BoilingTemperature" ;
+    rdfs:subClassOf cco:ont00000441 ;
+    skos:altLabel "BoilingPoint"@en ;
+    skos:definition "Temperature at which the vapor pressure of a liquid equals the pressure surrounding the liquid and the liquid changes into a vapor(Wikipedia)" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:EnerMat .
+
 mds:CompoundName a owl:Class ;
     rdfs:label "CompoundName"@en ;
     rdfs:subClassOf mds:SampleName ;
@@ -2453,7 +2456,7 @@ mds:CompoundName a owl:Class ;
 mds:DipoleMoment a owl:Class ;
     rdfs:label "DipoleMoment" ;
     rdfs:subClassOf mds:PhysicochemicalProperties ;
-    skos:altLabel "Electric Dipole Moment"@en ;
+    skos:altLabel "ElectricDipoleMoment"@en ;
     skos:definition "Vector quantity equal to the torque in a homogeneous field.(IUPAC) " ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
@@ -2471,6 +2474,20 @@ mds:Entropy a owl:Class ;
     skos:definition "Quantity change equal to heat brought to the system divided by temperature.(IUPAC) " ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
+
+mds:GlassTransitionTemperature a owl:Class ;
+    rdfs:label "GlassTransitionTemperature" ;
+    rdfs:subClassOf mds:AnalyticalResult,
+        mds:PhysicalProperty,
+        cco:ont00000441 ;
+    skos:altLabel "",
+        "Glass-liquidTransition",
+        "Glass-liquidTransitionTemperature" ;
+    skos:definition "Temperature at which an amorphous material transitions from a hard, glassy state to a soft, rubbery state"@en ;
+    skos:scopeNote "This property is a measured result for a cured polymer"@en ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:EnerMat,
+        mdsdom:Formulation .
 
 mds:HydrogenBondAcceptor a owl:Class ;
     rdfs:label "HydrogenBondAcceptor"@en ;
@@ -2529,6 +2546,12 @@ mds:PerformanceIndex a owl:Class ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
 
+mds:PhaseTransitionTemperature a owl:Class ;
+    rdfs:label "PhaseTransitionTemperature" ;
+    rdfs:subClassOf cco:ont00000441 ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:EnerMat .
+
 mds:PiChain a owl:Class ;
     rdfs:label "PiChain"@en ;
     rdfs:subClassOf mds:MaterialComposition ;
@@ -2541,6 +2564,15 @@ mds:RotorCount a owl:Class ;
     rdfs:label "RotorCount"@en ;
     rdfs:subClassOf cco:ont00001163 ;
     skos:definition "Quantification of flexibility of a molecule by its internal degrees of freedom" ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:EnerMat .
+
+mds:SpecificHeat a owl:Class ;
+    rdfs:label "SpecificHeat",
+        "SpecificHeatCapatcity" ;
+    rdfs:subClassOf mds:HeatCapacity ;
+    skos:altLabel "SpecificHeatCapacity" ;
+    skos:definition "Heat capacity divided by mass.(IUPAC)" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
 
@@ -2568,22 +2600,14 @@ mds:TotalEnergy a owl:Class ;
 cco:ont00000077 a owl:Class ;
     rdfs:label "CodeIdentifier"@en ;
     rdfs:subClassOf cco:ont00000649 ;
-    skos:altLabel "Code ID"@en,
+    skos:altLabel "CodeID"@en,
         "CodeIdentifier"@en,
-        "ID Code"@en,
-        "Identifier Code"@en ;
+        "IDCode"@en,
+        "IdentifierCode"@en ;
     skos:definition "A Non-Name Identifier that consists of a string of characters that was created and assigned according to an encoding system such that metadata can be derived from the identifier."@en ;
     skos:exactMatch cco:ont00000077 ;
     mds:inDomain mdsdom:EnerMat,
         mdsdom:Reactions .
-
-mds:BoilingTemperature a owl:Class ;
-    rdfs:label "BoilingTemperature" ;
-    rdfs:subClassOf cco:ont00000441 ;
-    skos:altLabel "Boiling Point"@en ;
-    skos:definition "Temperature at which the vapor pressure of a liquid equals the pressure surrounding the liquid and the liquid changes into a vapor(Wikipedia)" ;
-    mds:hasStudyStage "Sample" ;
-    mds:inDomain mdsdom:EnerMat .
 
 mds:CarbonCount a owl:Class ;
     rdfs:label "CarbonCount"@en ;
@@ -2614,21 +2638,12 @@ mds:EnergyContent a owl:Class ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
 
-mds:GlassTransitionTemperature a owl:Class ;
-    rdfs:label "GlassTransitionTemperature" ;
-    rdfs:subClassOf mds:AnalyticalResult,
-        mds:PhysicalProperty,
-        cco:ont00000441 ;
-    skos:altLabel "",
-        "Glass-liquid transition",
-        "Glass-liquid transition temperature" ;
-    skos:definition "Represents the glass transition temperature of a material",
-        "The temperature at which the viscosity of the glass is.(IUPAC)",
-        "Temperature at which an amorphous material transitions from a hard, glassy state to a soft, rubbery state"@en ;
-    skos:scopeNote "This property is a measured result for a cured polymer"@en ;
+mds:HeatCapacity a owl:Class ;
+    rdfs:label "HeatCapacity" ;
+    rdfs:subClassOf mds:ThermalProperty ;
+    skos:definition " Heat brought to a system to increase its temperature divided by that temperature increase.(IUPAC)" ;
     mds:hasStudyStage "Sample" ;
-    mds:inDomain mdsdom:EnerMat,
-        mdsdom:Formulation .
+    mds:inDomain mdsdom:EnerMat .
 
 mds:HeatOfDetonation a owl:Class ;
     rdfs:label "HeatOfDetonation"@en ;
@@ -2643,6 +2658,19 @@ mds:HeatOfFormationCalculated a owl:Class ;
     skos:definition "Heat of formation of compound in its most stable state through a calculated measurement" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
+
+mds:MeltTemperature a owl:Class ;
+    rdfs:label "MeltTemperature"@en ;
+    qudt:applicableUnit unit:DEG_C ;
+    rdfs:subClassOf mds:ProcessingTemperature,
+        mds:ThermalProperty,
+        cco:ont00000441 ;
+    skos:definition "Temperature at which the last trace of crystallinity disappears upon heating. (IUPAC)" ;
+    skos:exactMatch mds:MeltTemperature ;
+    mds:hasStudyStage "Process",
+        "Sample" ;
+    mds:inDomain mdsdom:EnerMat,
+        mdsdom:MaterialsProcessing .
 
 mds:NitrogenCount a owl:Class ;
     rdfs:label "NitrogenCount"@en ;
@@ -2666,25 +2694,10 @@ mds:OxygenCount a owl:Class ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
 
-mds:PhaseTransitionTemperature a owl:Class ;
-    rdfs:label "PhaseTransitionTemperature" ;
-    rdfs:subClassOf cco:ont00000441 ;
-    mds:hasStudyStage "Sample" ;
-    mds:inDomain mdsdom:EnerMat .
-
 mds:Polarizability a owl:Class ;
     rdfs:label "Polarizability"@en ;
     rdfs:subClassOf mds:ElectricalProperty ;
     skos:definition "The tendency of molecules to generate induced electric dipole moments when subjected to an electric field [LibreTextsChem]" ;
-    mds:hasStudyStage "Sample" ;
-    mds:inDomain mdsdom:EnerMat .
-
-mds:SpecificHeat a owl:Class ;
-    rdfs:label "SpecificHeat",
-        "SpecificHeatCapatcity" ;
-    rdfs:subClassOf mds:HeatCapacity ;
-    skos:altLabel "SpecificHeatCapacity" ;
-    skos:definition "Heat capacity divided by mass.(IUPAC)" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
 
@@ -2714,33 +2727,12 @@ mds:FunctionalGroup a owl:Class ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
 
-mds:HeatCapacity a owl:Class ;
-    rdfs:label "HeatCapacity" ;
-    rdfs:subClassOf mds:ThermalProperty ;
-    skos:definition " Heat brought to a system to increase its temperature divided by that temperature increase.(IUPAC)" ;
-    mds:hasStudyStage "Sample" ;
-    mds:inDomain mdsdom:EnerMat .
-
 mds:HeatOfExplosion a owl:Class ;
     rdfs:label "HeatOfExplosion"@en ;
     rdfs:subClassOf mds:EnergeticProperties ;
     skos:definition "Amount of energy released during explosive decomposition" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
-
-mds:MeltTemperature a owl:Class ;
-    rdfs:label "MeltTemperature"@en ;
-    qudt:applicableUnit unit:DEG_C ;
-    rdfs:subClassOf mds:ProcessingTemperature,
-        mds:ThermalProperty,
-        cco:ont00000441 ;
-    skos:definition "Temperature at which the last trace of crystallinity disappears upon heating. (IUPAC)",
-        "The temperature of molten material during processing."@en ;
-    skos:exactMatch mds:MeltTemperature ;
-    mds:hasStudyStage "Process",
-        "Sample" ;
-    mds:inDomain mdsdom:EnerMat,
-        mdsdom:MaterialsProcessing .
 
 mds:ExplosiveEnergy a owl:Class ;
     rdfs:label "ExplosiveEnergy"@en ;
@@ -2773,7 +2765,7 @@ mds:DetonationVelocity a owl:Class ;
     rdfs:label "DetonationVelocity" ;
     rdfs:subClassOf mds:EnergeticProperties,
         cco:ont00000763 ;
-    skos:altLabel "Velocity of Detonation"@en ;
+    skos:altLabel "VelocityOfDetonation"@en ;
     skos:definition "Velocity at which the shock wave front travels through a detonated explosive.(Wikipedia) " ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
@@ -2785,20 +2777,6 @@ mds:ImpactSensitivity a owl:Class ;
     skos:definition "A measure of the probability of an energetic material to initiate in response to a mechanical shock.(Klapotke)" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
-
-mds:Sensitivity a owl:Class ;
-    rdfs:label "Sensitivity" ;
-    rdfs:subClassOf obo:BFO_0000019 ;
-    skos:altLabel " " ;
-    skos:definition "The detector's ability to accurately measure and respond to small amounts of infrared radiation.",
-        "The detector's ability to accurately measure and respond to small amounts of infrared radiation. The slope of the calibration curve. If the curve is in fact a 'curve', rather than a straight line, then of course sensitivity will be a function of analyte concentration or amount. If sensitivity is to be a unique performance characteristic, it must depend only on the chemical measurement process, not upon scale factors.( IUPAC)",
-        "The slope of the calibration curve. If the curve is in fact a 'curve', rather than a straight line, then of course sensitivity will be a function of analyte concentration or amount. If sensitivity is to be a unique performance characteristic, it must depend only on the chemical measurement process, not upon scale factors. ( IUPAC)" ;
-    skos:exactMatch mds:Sensitivity ;
-    mds:hasStudyStage " General",
-        "Characterization",
-        "Sample" ;
-    mds:inDomain mdsdom:EnerMat,
-        mdsdom:General .
 
 mds:ThermodynamicProperty a owl:Class ;
     rdfs:label "ThermodynamicProperty" ;
@@ -2813,23 +2791,31 @@ mds:HeatOfFormation a owl:Class ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
 
+mds:Sensitivity a owl:Class ;
+    rdfs:label "Sensitivity" ;
+    rdfs:subClassOf obo:BFO_0000019 ;
+    skos:altLabel " " ;
+    skos:definition "The slope of the calibration curve. If the curve is in fact a 'curve', rather than a straight line, then of course sensitivity will be a function of analyte concentration or amount. If sensitivity is to be a unique performance characteristic, it must depend only on the chemical measurement process, not upon scale factors. ( IUPAC)" ;
+    skos:exactMatch mds:Sensitivity ;
+    mds:hasStudyStage " General",
+        "Characterization",
+        "Sample" ;
+    mds:inDomain mdsdom:EnerMat,
+        mdsdom:General .
+
 mds:ThermalProperty a owl:Class,
         owl:ObjectProperty ;
     rdfs:label "ThermalProperty" ;
     rdfs:domain mds:ThermalProperty ;
     rdfs:range [ a owl:Class ;
-            owl:unionOf ( mds:SpecificHeat mds:HeatCapacity mds:HeatOfFormation mds:HeatofCombustion mds:BoilingTemperature mds:MeltTemperature mds:GlassTransitionTemperature mds:PhaseTransitionTemperature ) ],
-        [ a owl:Class ;
             owl:unionOf ( mds:SpecificHeat mds:HeatCapacity mds:HeatOfFormation mds:HeatofCombustion mds:BoilingTemperature mds:MeltTemperature mds:GlassTransitionTemperature mds:PhaseTransitionTemperature ) ] ;
     rdfs:subClassOf obo:BFO_0000019,
         mds:MaterialProperty ;
     skos:altLabel " " ;
-    skos:definition "A Material Property that measures the relation between the quantity of heat or quantity of heat per u nit  amount of material transferred to the material and the magnitude of the response of the constituent atoms in the material.",
-        "A Material Property that measures the relation between the quantity of heat or quantity of heat per unit amount of material transferred to the material and the magnitude of the response of the constituent atoms in the material." ;
+    skos:definition "A Material Property that measures the relation between the quantity of heat or quantity of heat per unit amount of material transferred to the material and the magnitude of the response of the constituent atoms in the material." ;
     skos:exactMatch mds:ThermalProperty ;
     mds:hasStudyStage "Sample" ;
-    mds:inDomain mdsdom:EnerMat,
-        mdsdom:PlaceHolder .
+    mds:inDomain mdsdom:EnerMat .
 
 mds:RingCount a owl:Class ;
     rdfs:label "RingCount"@en ;
@@ -2871,8 +2857,7 @@ mds:EnergeticProperties a owl:Class ;
     rdfs:label "EnergeticProperties"@en ;
     rdfs:subClassOf obo:BFO_0000019,
         mds:MaterialProperty ;
-    skos:definition " A substance that contains metastable components capable of undergoing very rapid and highly exothermic reactions.(Klapotke)",
-        "Properties held by an energetic material" ;
+    skos:definition "Properties held by an energetic material" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat .
 

@@ -14,11 +14,9 @@ mds:AcceleratingVoltage a owl:Class ;
     rdfs:subClassOf mds:ImagingParameter,
         mds:ProcessingParameter ;
     skos:altLabel "",
-        "Acceleration Voltage",
-        "Beam Voltage" ;
-    skos:definition "An imaging parameter describing the electrical potential difference used to accelerate electrons toward a sample."@en,
-        "An imaging parameter describing the electrical potential difference used to accelerate electrons toward a sample. The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en,
-        "The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en ;
+        "AccelerationVoltage",
+        "BeamVoltage" ;
+    skos:definition "The voltage used to accelerate charged particles in an electron beam or ion beam processing system."@en ;
     mds:hasStudyStage "Process",
         "Tool" ;
     mds:inDomain mdsdom:EDS,
@@ -63,10 +61,9 @@ mds:BeamCurrent a owl:Class ;
     rdfs:subClassOf mds:ImagingParameter,
         mds:ProcessingParameter ;
     skos:altLabel "",
-        "E-Beam Current",
-        "Electron Beam Current" ;
-    skos:definition "An imaging parameter describing the amount of electrical current carried by the electron beam."@en,
-        "The electric current of an electron beam used in electron beam-based processing operations."@en ;
+        "E-BeamCurrent",
+        "ElectronBeamCurrent" ;
+    skos:definition "An imaging parameter describing the amount of electrical current carried by the electron beam."@en ;
     mds:hasStudyStage "Process",
         "Tool" ;
     mds:inDomain mdsdom:EDS,
@@ -100,7 +97,7 @@ mds:DetectorSolidAngle a owl:Class ;
 mds:EDSmeasurement a owl:Class ;
     rdfs:label "EDSmeasurement" ;
     rdfs:subClassOf mds:Measurement ;
-    skos:altLabel "Energy Dispersive Xray Spectroscopy Measurement" ;
+    skos:altLabel "EnergyDispersiveXraySpectroscopyMeasurement" ;
     skos:definition "A materials characterization process that uses energy dispersive spectroscopy to determine the elemental composition of a material." ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:EDS .
@@ -141,7 +138,7 @@ mds:FrequencyDistribution a owl:Class ;
 mds:ImageStitching a owl:Class ;
     rdfs:label "ImageStitching"@en ;
     rdfs:subClassOf mds:ImageProcessing ;
-    skos:altLabel "Image Alignment" ;
+    skos:altLabel "ImageAlignment" ;
     skos:definition ""@en ;
     mds:hasStudyStage "DataProcessing" ;
     mds:inDomain mdsdom:EDS,
@@ -193,8 +190,7 @@ mds:PeakArea a owl:Class ;
         cco:ont00000958,
         cco:ont00001065 ;
     skos:altLabel "" ;
-    skos:definition "Area under a peak of a spectrum over specified wavelength/wavenumbers",
-        "The integrated area beneath an X-ray peak used to estimate elemental abundance."@en ;
+    skos:definition "Area under a peak of a spectrum over specified wavelength/wavenumbers" ;
     mds:hasStudyStage "DataProcessing",
         "Result" ;
     mds:inDomain mdsdom:EDS,
@@ -278,8 +274,7 @@ mds:WeightPercent a owl:Class ;
     rdfs:subClassOf mds:ElementalComposition,
         cco:ont00000633 ;
     skos:altLabel "" ;
-    skos:definition "Proportion of constituent's mass to the total mass."@en,
-        "The proportion of an element expressed as a percentage of the total specimen mass."@en ;
+    skos:definition "Proportion of constituent's mass to the total mass."@en ;
     mds:hasStudyStage "Result",
         "Sample" ;
     mds:inDomain mdsdom:EDS,
@@ -329,7 +324,7 @@ mds:CharacteristicXRaySignal a owl:Class ;
 mds:EDSDetector a owl:Class ;
     rdfs:label "EDSDetector" ;
     rdfs:subClassOf mds:Detector ;
-    skos:altLabel "Energy Dispersive Xray Spectroscopy Detector" ;
+    skos:altLabel "EnergyDispersiveXraySpectroscopyDetector" ;
     skos:definition "A detector designed to measure X-rays emitted from a material during energy dispersive spectroscopy." ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:EDS .
@@ -367,8 +362,7 @@ mds:PeakIntensity a owl:Class ;
     skos:altLabel "",
         "MaxIntensity",
         "MaximumIntensity" ;
-    skos:definition "Maximum peak intensity of a spectral peak at a given wavelength/wavenumber",
-        "The measured intensity of an X-ray peak within an EDS spectrum"@en ;
+    skos:definition "Maximum peak intensity of a spectral peak at a given wavelength/wavenumber" ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:EDS,
         mdsdom:FTIR .

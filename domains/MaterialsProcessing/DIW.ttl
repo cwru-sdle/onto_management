@@ -1,20 +1,505 @@
 @prefix cco: <https://www.commoncoreontologies.org/> .
-@prefix lpbfo: <https://www.emi.fraunhofer.de/ontologies/LPBFO#> .
+@prefix lpobo: <https://www.emi.fraunhofer.de/ontologies/LPBFO#> .
 @prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
 @prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mds:BuildabilityLabel a owl:Class ;
+    rdfs:label "BuildabilityLabel"@en ;
+    rdfs:subClassOf mds:PrintabilityLabel ;
+    skos:altLabel "ShapeFidelityLabel" ;
+    skos:definition "A Printability Label that classifies whether stacked layers retain their shape without collapsing."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:CornerRadius a owl:Class ;
+    rdfs:label "CornerRadius"@en ;
+    rdfs:subClassOf cco:ont00001367 ;
+    skos:definition "A One Dimensional Extent that is the radius of curvature of a deposited filament at a change in print direction."@en ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:CurlingGeometricDefect a owl:Class ;
+    rdfs:label "CurlingGeometricDefect"@en ;
+    rdfs:subClassOf mds:GeometricDefect ;
+    skos:altLabel "Curling" ;
+    skos:definition "A Geometric Defect in which edges or corners of a printed part lift and bend upward away from the build substrate."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:DelaminationDefect a owl:Class ;
+    rdfs:label "DelaminationDefect"@en ;
+    rdfs:subClassOf mds:CrackDefect ;
+    skos:altLabel "Delamination",
+        "InterlayerSeparation" ;
+    skos:definition "A Crack Defect that is a separation between adjacent deposited layers of a printed part, resulting from insufficient interlayer bonding."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:DieSwellRatio a owl:Class ;
+    rdfs:label "DieSwellRatio"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass mds:DieSwell ;
+            owl:onProperty cco:ont00001983 ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        cco:ont00001022 ;
+    skos:altLabel "SwellRatio" ;
+    skos:definition "A Ratio Measurement Information Content Entity whose value is the ratio of the extruded strand diameter (or width) to the nozzle diameter."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:DimensionMeasurement a owl:Class ;
+    rdfs:label "DimensionMeasurement"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom mds:Part ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom cco:ont00001163 ],
+        mds:ActOfCharacterizing ;
+    skos:altLabel "DimensionalInspection" ;
+    skos:definition "An Act of Characterizing that measures the geometric dimensions of a printed part, such as strand width, gap width or overall size."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:DimensionalDeviation a owl:Class ;
+    rdfs:label "DimensionalDeviation"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom mds:Part ],
+        cco:ont00000853 ;
+    skos:altLabel "DimensionalError" ;
+    skos:definition "A Descriptive Information Content Entity that describes the difference between a measured dimension of a part and the corresponding dimension prescribed by its design."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:EquipmentInducedDefect a owl:Class ;
+    rdfs:label "EquipmentInducedDefect"@en ;
+    rdfs:subClassOf mds:PrintDefect ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( mds:PrintDefect [ a owl:Restriction ;
+                        owl:onProperty cco:ont00001801 ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:intersectionOf ( mds:DefectCauseAssessment [ a owl:Restriction ;
+                                            owl:onProperty cco:ont00001808 ;
+                                            owl:someValuesFrom [ a owl:Class ;
+                                                    owl:unionOf ( mds:DirectInkWritePrinter mds:Dispenser mds:BuildPlatform mds:PositioningStage cco:ont00000252 mds:CuringOven mds:UVCuringDevice ) ] ] ) ] ] ) ] ;
+    skos:altLabel "Machine-inducedDefect" ;
+    skos:definition "A Print Defect for which some Defect Cause Assessment names, as a causal factor, a piece of printing or curing equipment or one of its components."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:ExtrudabilityLabel a owl:Class ;
+    rdfs:label "ExtrudabilityLabel"@en ;
+    rdfs:subClassOf mds:PrintabilityLabel ;
+    skos:definition "A Printability Label that classifies whether the Formulation extrudes evenly and continuously through the nozzle."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:ExtrusionPressure a owl:Class ;
+    rdfs:label "ExtrusionPressure"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001942 ;
+            owl:someValuesFrom cco:ont00000380 ],
+        mds:ProcessParameter ;
+    skos:altLabel "DispensingPressure",
+        "PrintPressure" ;
+    skos:closeMatch mds:PressureSetpoint ;
+    skos:definition "A Process Parameter that prescribes the pressure applied to the ink reservoir to drive extrusion through the nozzle."@en ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:ExtrusionPressureMeasurement a owl:Class ;
+    rdfs:label "ExtrusionPressureMeasurement"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001966 ;
+            owl:someValuesFrom cco:ont00000380 ],
+        cco:ont00001163 ;
+    skos:altLabel "MeasuredExtrusionPressure",
+        "PressureMonitoringReading" ;
+    skos:definition "A Measurement Information Content Entity that describes the sensor-measured pressure driving ink through the nozzle during deposition."@en ;
+    skos:scopeNote "Actual value; the set-point is mds:ExtrusionPressure. Pressure spikes can indicate nozzle clogging."@en ;
+    mds:hasStudyStage "Process" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:FeedstockInducedDefect a owl:Class ;
+    rdfs:label "FeedstockInducedDefect"@en ;
+    rdfs:subClassOf mds:PrintDefect ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( mds:PrintDefect [ a owl:Restriction ;
+                        owl:onProperty cco:ont00001801 ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:intersectionOf ( mds:DefectCauseAssessment [ a owl:Restriction ;
+                                            owl:onProperty cco:ont00001808 ;
+                                            owl:someValuesFrom [ a owl:Class ;
+                                                    owl:unionOf ( mds:Formulation mds:FormulationConstituent [ a owl:Restriction ;
+                                                                owl:onProperty obo:BFO_0000197 ;
+                                                                owl:someValuesFrom [ a owl:Class ;
+                                                                        owl:unionOf ( mds:Formulation mds:FormulationConstituent ) ] ] ) ] ] ) ] ] ) ] ;
+    skos:altLabel "Formulation-inducedDefect",
+        "Ink-inducedDefect" ;
+    skos:definition "A Print Defect for which some Defect Cause Assessment names, as a causal factor, a Formulation, a Formulation Constituent, or a property that inheres in one."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:FilamentCollapseTest a owl:Class ;
+    rdfs:label "FilamentCollapseTest"@en ;
+    rdfs:subClassOf mds:PrintabilityTest ;
+    skos:definition "A Printability Test in which a filament is deposited across pillars of increasing gap distance to measure its deflection over unsupported spans."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:FilamentFusionTest a owl:Class ;
+    rdfs:label "FilamentFusionTest"@en ;
+    rdfs:subClassOf mds:PrintabilityTest ;
+    skos:definition "A Printability Test in which filaments are printed at progressively decreasing spacing to find the spacing at which adjacent filaments fuse."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:GCodeFileName a owl:Class ;
+    rdfs:label "G-CodeFileName"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass mds:GCode ;
+            owl:onProperty cco:ont00001916 ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        cco:ont00000003 ;
+    skos:altLabel "GCodeFileName",
+        "ToolpathFileName" ;
+    skos:definition "A Designative Name that is the file name of the G-Code used for a print."@en ;
+    skos:scopeNote "Each print is associated with one G-Code file; the same file may be reused across prints."@en ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:GapWidth a owl:Class ;
+    rdfs:label "GapWidth"@en ;
+    rdfs:subClassOf cco:ont00000324 ;
+    skos:altLabel "PoreSize(printedlattice)" ;
+    skos:definition "A Width of an intended open space between adjacent deposited filaments of a printed part."@en ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:GreenPart a owl:Class ;
+    rdfs:label "GreenPart"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001816 ;
+            owl:someValuesFrom mds:DirectInkWrite ],
+        mds:Part ;
+    owl:disjointWith mds:CuredPart ;
+    skos:altLabel "As-printedPart",
+        "UncuredPart" ;
+    skos:definition "A Part that is the as-printed, uncured output of a Direct Ink Write process."@en ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:HardnessTest a owl:Class ;
+    rdfs:label "HardnessTest"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom mds:Part ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom cco:ont00001163 ],
+        mds:ActOfCharacterizing ;
+    skos:altLabel "DurometerTest" ;
+    skos:definition "An Act of Characterizing that measures a material's resistance to indentation to determine its hardness."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:PistonDispenser a owl:Class ;
+    rdfs:label "PistonDispenser"@en ;
+    rdfs:subClassOf mds:Dispenser ;
+    skos:definition "A Dispenser that drives ink by mechanically displacing a piston or plunger in the ink reservoir at a controlled rate."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
+
+mds:PlanarAccuracyLabel a owl:Class ;
+    rdfs:label "PlanarAccuracyLabel"@en ;
+    rdfs:subClassOf mds:PrintabilityLabel ;
+    skos:definition "A Printability Label that classifies whether the in-layer pattern (bends, corners, gaps) is reproduced as prescribed."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:PneumaticDispenser a owl:Class ;
+    rdfs:label "PneumaticDispenser"@en ;
+    rdfs:subClassOf mds:Dispenser ;
+    skos:definition "A Dispenser that drives ink by applying regulated air pressure to the ink reservoir."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
+
+mds:Porosity a owl:Class ;
+    rdfs:label "Porosity"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom mds:Part ],
+        mds:MaterialProperty ;
+    skos:altLabel "VoidFraction" ;
+    skos:definition "A Material Property of a part that is the fraction of its enclosing volume occupied by pores or voids."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:PrescribedFlowRate a owl:Class ;
+    rdfs:label "PrescribedFlowRate"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001942 ;
+            owl:someValuesFrom mds:FlowRate ],
+        mds:ProcessParameter ;
+    skos:altLabel "ExtrusionRate",
+        "FlowRateSet-point" ;
+    skos:definition "A Process Parameter that prescribes the volumetric rate at which ink is dispensed through the nozzle."@en ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:PrintDurationMeasurement a owl:Class ;
+    rdfs:label "PrintDurationMeasurement" ;
+    qudt:applicableUnit unit:SEC ;
+    rdfs:subClassOf cco:ont00001163 ;
+    skos:altLabel "PrintTime" ;
+    skos:definition "A Measurement Information Content Entity that describes the temporal duration of a direct ink write process." ;
+    mds:hasStudyStage "Process" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:MaterialsProcessing .
+
+mds:PrintJobName a owl:Class ;
+    rdfs:label "PrintJobName"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass mds:DirectInkWrite ;
+            owl:onProperty cco:ont00001916 ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        cco:ont00000003 ;
+    skos:altLabel "JobSessionName",
+        "PrintID",
+        "PrintRunName" ;
+    skos:definition "A Designative Name that designates one print run (an instance of Direct Ink Write) as recorded in the printer's job session."@en ;
+    mds:hasStudyStage "Materials Processing" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:PrinterID a owl:Class ;
+    rdfs:label "PrinterID"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass mds:DirectInkWritePrinter ;
+            owl:onProperty cco:ont00001916 ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        cco:ont00000292,
+        cco:ont00000649 ;
+    skos:altLabel "PrinterIdentifier" ;
+    skos:closeMatch mds:ToolID ;
+    skos:definition "A Non-Name Identifier that designates one Direct Ink Write Printer, distinguishing it from the other printers used."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
+
+mds:PrinterPressureLimit a owl:Class ;
+    rdfs:label "PrinterPressureLimit"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom mds:DirectInkWritePrinter ],
+        cco:ont00000127 ;
+    skos:altLabel "MaximumExtrusionPressure",
+        "RatedPressure" ;
+    skos:definition "A Performance Specification that prescribes the maximum extrusion pressure a direct ink write printer can apply."@en ;
+    skos:scopeNote "A rated value (e.g. from the manufacturer or dispenser). The extrudable pressure range of an ink is compared with this limit."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:ProcessInducedDefect a owl:Class ;
+    rdfs:label "ProcessInducedDefect"@en ;
+    rdfs:subClassOf mds:PrintDefect ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( mds:PrintDefect [ a owl:Restriction ;
+                        owl:onProperty cco:ont00001801 ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:intersectionOf ( mds:DefectCauseAssessment [ a owl:Restriction ;
+                                            owl:onProperty cco:ont00001808 ;
+                                            owl:someValuesFrom [ a owl:Class ;
+                                                    owl:unionOf ( mds:ProcessParameter mds:ProcessingParameter mds:CureSchedule mds:MachineInstructionCode ) ] ] ) ] ] ) ] ;
+    skos:altLabel "Parameter-inducedDefect" ;
+    skos:definition "A Print Defect for which some Defect Cause Assessment names, as a causal factor, a process set-point, an actual processing condition, a cure schedule or machine instructions."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:ScrewDispenser a owl:Class ;
+    rdfs:label "ScrewDispenser"@en ;
+    rdfs:subClassOf mds:Dispenser ;
+    skos:definition "A Dispenser that drives ink by rotating a screw or auger that conveys the ink toward the nozzle."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
+
+mds:SerpentineTest a owl:Class ;
+    rdfs:label "SerpentineTest"@en ;
+    rdfs:subClassOf mds:PrintabilityTest ;
+    skos:definition "A Printability Test in which a serpentine (meander) path with decreasing gap widths and turns is printed to assess filament and planar accuracy."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:ShrinkageGeometricDefect a owl:Class ;
+    rdfs:label "ShrinkageGeometricDefect"@en ;
+    rdfs:subClassOf mds:GeometricDefect ;
+    skos:altLabel "ExcessShrinkage" ;
+    skos:definition "A Geometric Defect in which the dimensions of a printed part are smaller than designed, beyond tolerance, due to volume loss during drying, curing, debinding or sintering."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:SingleFilamentAccuracyLabel a owl:Class ;
+    rdfs:label "SingleFilamentAccuracyLabel"@en ;
+    rdfs:subClassOf mds:PrintabilityLabel ;
+    skos:definition "A Printability Label that classifies whether a deposited filament keeps its prescribed cross-section."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:StandoffDistance a owl:Class ;
+    rdfs:label "StandoffDistance"@en ;
+    rdfs:subClassOf mds:ProcessParameter ;
+    skos:altLabel "Nozzle-to-SubstrateDistance",
+        "NozzleHeight",
+        "PrintGap" ;
+    skos:definition "A Process Parameter that prescribes the distance between the nozzle tip and the build platform or the previously deposited layer during deposition."@en ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:StrandSpacing a owl:Class ;
+    rdfs:label "StrandSpacing"@en ;
+    rdfs:subClassOf mds:ProcessParameter ;
+    skos:altLabel "FilamentSpacing",
+        "LineSpacing",
+        "RoadSpacing" ;
+    skos:closeMatch mds:HatchSpacing ;
+    skos:definition "A Process Parameter that prescribes the centre-to-centre distance between adjacent filaments deposited in the same layer."@en ;
+    skos:scopeNote "Compare with mds:StrandWidth and mds:GapWidth to assess filament fusion or gaps."@en ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:StrandWidth a owl:Class ;
+    rdfs:label "StrandWidth"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom mds:Part ],
+        cco:ont00000324 ;
+    skos:altLabel "FilamentWidth",
+        "LineWidth" ;
+    skos:definition "A Width that inheres in a deposited filament of a printed part and is its extent transverse to the print path."@en ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:SuperelevatedEdgesGeometricDefect a owl:Class ;
+    rdfs:label "SuperelevatedEdgesGeometricDefect"@en ;
+    rdfs:subClassOf mds:GeometricDefect ;
+    skos:altLabel "RaisedEdges" ;
+    skos:definition "A Geometric Defect in which the edges of a printed layer or part stand higher than its interior, e.g. from material accumulation at path turns and boundaries."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:SuspendedStructureLabel a owl:Class ;
+    rdfs:label "SuspendedStructureLabel"@en ;
+    rdfs:subClassOf mds:PrintabilityLabel ;
+    skos:altLabel "BridgingLabel" ;
+    skos:definition "A Printability Label that classifies whether a deposited filament can bridge an unsupported span without excessive sagging."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:TensileTest a owl:Class ;
+    rdfs:label "TensileTest"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom mds:Part ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom cco:ont00001163 ],
+        mds:ActOfCharacterizing ;
+    skos:altLabel "TensionTest" ;
+    skos:definition "An Act of Characterizing that determines a material's response to tensile load, measuring tensile strength, elongation at break and modulus."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:WarpingGeometricDefect a owl:Class ;
+    rdfs:label "WarpingGeometricDefect"@en ;
+    rdfs:subClassOf mds:GeometricDefect,
+        mds:Warpage ;
+    skos:altLabel "Warping" ;
+    skos:definition "A Geometric Defect in which a printed part is distorted out of its intended plane, typically caused by non-uniform shrinkage during drying or curing."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:CureSchedule a owl:Class ;
+    rdfs:label "CureSchedule"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001942 ;
+            owl:someValuesFrom mds:Curing ],
+        cco:ont00000965 ;
+    skos:altLabel "CureCycle",
+        "CureProfile" ;
+    skos:definition "A Prescriptive Information Content Entity that prescribes the sequence of conditions (temperatures, times, ramp rates or radiation dose) of a Curing process."@en ;
+    skos:scopeNote "The set-point plan for a cure run. It prescribes the Curing and has one Prescriptive ICE as continuant part per set-point; each part is about its parameter class (e.g. mds:CuringTemperature, mds:CuringTime) and its value + QUDT unit sit on an Information Bearing Entity. Actual values, when recorded, are Measurement ICEs that are a measurement of the Curing and are about the same parameter class."@en ;
+    mds:hasStudyStage "Recipe" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
+
+mds:CuredPart a owl:Class ;
+    rdfs:label "CuredPart"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001816 ;
+            owl:someValuesFrom mds:Curing ],
+        mds:Part ;
+    skos:altLabel "Post-processedPart" ;
+    skos:definition "A Part that is the output of a Curing process applied to a Green Part."@en ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:CuringOven a owl:Class ;
+    rdfs:label "CuringOven"@en ;
+    rdfs:subClassOf cco:ont00000995 ;
+    skos:altLabel " " ;
+    skos:definition "A Material Artifact designed to hold parts at controlled elevated temperature to carry out thermal curing."@en ;
+    skos:scopeNote "Linked to a Curing run with has participant (BFO_0000057)."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
+
+mds:DieSwell a owl:Class ;
+    rdfs:label "DieSwell"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000132 ;
+            owl:someValuesFrom mds:DirectInkWrite ],
+        obo:BFO_0000015 ;
+    skos:definition "A Process in which an extruded viscoelastic ink expands in cross-section on leaving the nozzle, due to recovery of elastic strain stored in the ink."@en ;
+    mds:hasStudyStage "Materials Processing" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:FilamentFusion a owl:Class ;
+    rdfs:label "FilamentFusion"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000132 ;
+            owl:someValuesFrom mds:DirectInkWrite ],
+        obo:BFO_0000015 ;
+    skos:altLabel "StrandMerging" ;
+    skos:definition "A process during a Direct Ink Write process in which adjacent deposited filaments in the same layer flow into each other before solidifying, closing gaps intended by the design."@en ;
+    mds:hasStudyStage "Process" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:NozzleClog a owl:Class ;
+    rdfs:label "NozzleClog"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000132 ;
+            owl:someValuesFrom mds:DirectInkWrite ],
+        obo:BFO_0000015 ;
+    skos:altLabel "Clogging",
+        "NozzleBlockage" ;
+    skos:definition "A process during a Direct Ink Write process in which flow through the nozzle is partially or completely obstructed, e.g. by particle aggregates, premature curing or entrapped debris."@en ;
+    mds:hasStudyStage "Process" ;
+    mds:inDomain mdsdom:DIW .
 
 mds:PartID a owl:Class ;
     rdfs:label "PartID" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001808 ;
-            owl:someValuesFrom mds:Part ],
-        [ a owl:Restriction ;
             owl:onProperty cco:ont00001808 ;
             owl:someValuesFrom mds:Part ],
         cco:ont00000292 ;
@@ -24,23 +509,169 @@ mds:PartID a owl:Class ;
     mds:inDomain mdsdom:DIW,
         mdsdom:LPBF .
 
-mds:PrintDurationMeasurement a owl:Class ;
-    rdfs:label "PrintDurationMeasurement" ;
-    qudt:applicableUnit unit:SEC ;
-    rdfs:subClassOf cco:ont00001163 ;
-    skos:altLabel "Print Time" ;
-    skos:definition "A Measurement Information Content Entity that describes the temporal duration of a direct ink write process." ;
+mds:PhaseSeparation a owl:Class ;
+    rdfs:label "PhaseSeparation"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000132 ;
+            owl:someValuesFrom mds:DirectInkWrite ],
+        obo:BFO_0000015 ;
+    skos:altLabel "LiquidPhaseMigration" ;
+    skos:definition "A process during a Direct Ink Write process in which the liquid phase of a particle-filled formulation is extruded preferentially over the solid particles, so the deposited material differs in composition from the formulation."@en ;
     mds:hasStudyStage "Process" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:PorosityDefect a owl:Class ;
+    rdfs:label "PorosityDefect"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000171 ;
+            owl:someValuesFrom mds:Part ],
+        obo:BFO_0000029 ;
+    skos:altLabel "Void" ;
+    skos:definition "A Site located in a printed part that is an unintended cavity within it, such as an interstrand or interlayer void or an entrapped air bubble."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:Slumping a owl:Class ;
+    rdfs:label "Slumping"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000132 ;
+            owl:someValuesFrom mds:DirectInkWrite ],
+        obo:BFO_0000015 ;
+    skos:altLabel "FilamentCollapse",
+        "Sagging" ;
+    skos:definition "A process during a Direct Ink Write process in which deposited filaments or layers flow or sag under their own weight or the weight of subsequent layers, reducing height and shape fidelity."@en ;
+    mds:hasStudyStage "Process" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:SurfaceRoughnessDefect a owl:Class ;
+    rdfs:label "SurfaceRoughnessDefect"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom mds:Part ],
+        obo:BFO_0000019 ;
+    skos:altLabel " " ;
+    skos:definition "A Quality that inheres in a printed part and is an unintended irregularity of its surface texture exceeding the specified roughness."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:UVCuringDevice a owl:Class ;
+    rdfs:label "UVCuringDevice"@en ;
+    rdfs:subClassOf cco:ont00000995 ;
+    skos:altLabel " " ;
+    skos:definition "A Material Artifact designed to expose parts to ultraviolet radiation to carry out UV curing."@en ;
+    skos:scopeNote "Linked to a Curing run with has participant (BFO_0000057)."@en ;
+    mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:DIW,
-        mdsdom:MaterialsProcessing .
+        mdsdom:General .
+
+mds:Warpage a owl:Class ;
+    rdfs:label "Warpage"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom mds:Part ],
+        cco:ont00001059 ;
+    skos:altLabel "FlatnessDeviation",
+        "Out-of-planeDistortion" ;
+    skos:definition "A Shape Quality that inheres in a part and is the extent to which the part departs from its intended plane, quantified as its maximum out-of-plane deviation."@en ;
+    mds:hasStudyStage "Sample" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:CrackDefect a owl:Class ;
+    rdfs:label "CrackDefect"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000171 ;
+            owl:someValuesFrom mds:Part ],
+        obo:BFO_0000029 ;
+    skos:altLabel "Crack" ;
+    skos:definition "A Site located in a printed part that is a narrow separation within its material, formed when local stresses (e.g. drying, curing shrinkage or thermal gradients) exceed the material's strength."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:DefectCauseAssessment a owl:Class ;
+    rdfs:label "DefectCauseAssessment"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom mds:PrintDefect ],
+        cco:ont00000853 ;
+    skos:altLabel "DefectCauseAttribution",
+        "RootCauseAssessment" ;
+    skos:definition "A Descriptive Information Content Entity that is about a Print Defect and about one or more entities judged to be causal factors of it (a property of the formulation or its constituents, a process set-point or condition, or a piece of equipment)."@en ;
+    skos:scopeNote "Typically the conclusion of an engineer's root-cause analysis; a free-text rationale can be carried with cco:ont00001765 has text value. Must not be made a continuant part of another Descriptive ICE (CCO describes-condition chain)."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:PrintabilityTest a owl:Class ;
+    rdfs:label "PrintabilityTest"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom mds:Formulation ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom mds:PrintabilityLabel ],
+        mds:ActOfCharacterizing ;
+    skos:definition "An Act of Characterizing in which a Formulation is printed in a standard pattern and the result is assessed to determine its printability."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:Dispenser a owl:Class ;
+    rdfs:label "Dispenser"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom mds:DirectInkWritePrinter ],
+        cco:ont00000256 ;
+    skos:altLabel "DepositionHead",
+        "ExtrusionSystem" ;
+    skos:definition "A Fluid Control Artifact that is a component of a direct ink write printer designed to drive ink from a reservoir through the nozzle."@en ;
+    mds:hasStudyStage "Tool" ;
+    mds:inDomain mdsdom:DIW,
+        mdsdom:General .
+
+mds:GeometricDefect a owl:Class ;
+    rdfs:label "GeometricDefect"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom mds:Part ],
+        cco:ont00001059 ;
+    skos:altLabel " " ;
+    skos:definition "A Shape Quality that inheres in a printed part and is an unintended deviation of the part's form or dimensions from its design geometry."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:PrintabilityLabel a owl:Class ;
+    rdfs:label "PrintabilityLabel"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass mds:DirectInkWrite ;
+            owl:onProperty cco:ont00001868 ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        cco:ont00000293 ;
+    skos:altLabel "PrintabilityOutcome" ;
+    skos:definition "A Nominal Measurement Information Content Entity that classifies whether a Formulation printed under given process parameters met a printability criterion (e.g. pass / fail)."@en ;
+    skos:scopeNote "Value recorded as text (\"pass\" / \"fail\") with cco:ont00001765 has text value on the Information Bearing Entity that carries the label."@en ;
+    mds:hasStudyStage "Analysis" ;
+    mds:inDomain mdsdom:DIW .
+
+mds:PrintDefect a owl:Class ;
+    rdfs:label "PrintDefect"@en ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( mds:PorosityDefect mds:CrackDefect mds:GeometricDefect mds:SurfaceRoughnessDefect mds:NozzleClog mds:PhaseSeparation mds:FilamentFusion mds:Slumping ) ] ;
+    skos:altLabel "DIWDefect",
+        "ManufacturingDefect" ;
+    skos:definition "An unintended feature of a printed part, or an unintended event during its printing, that causes the part to deviate from its design or intended performance."@en ;
+    mds:hasStudyStage "Result" ;
+    mds:inDomain mdsdom:DIW .
 
 mds:Part a owl:Class ;
     rdfs:label "Part"@en ;
     rdfs:comment "This term is reused from https://gitlab.cc-asp.fraunhofer.de/EMI_datamanagement/LPBFO/-/blob/master/LPBFO_merged.ttl."@en ;
-    rdfs:subClassOf obo:BFO_0000001 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass mds:PartID ;
+            owl:onProperty cco:ont00001879 ],
+        obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:definition "Additive manufactured part where a part is a connected material that forms a functional element that can represent an entire product or a section of an intended product."@en ;
-    skos:exactMatch lpbfo:LPBFO_00500 ;
+    skos:exactMatch lpobo:LPBFO_00500 ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:DIW,
         mdsdom:LPBF .

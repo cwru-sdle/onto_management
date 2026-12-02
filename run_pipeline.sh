@@ -56,7 +56,10 @@ cmd_build() {
     echo -e "${BLUE}Step 3: Running Global SHACL Validation (shapes.ttl)                ${NC}"
     echo -e "${BLUE}====================================================================${NC}"
     if [[ -f "shapes.ttl" ]]; then
-        pyshacl -s shapes.ttl -m -f table MDS_Onto.ttl
+        # -f json-ld serializes the report as JSON-LD
+        # -o writes the output directly to the specified file path
+        pyshacl -s shapes.ttl -m -f json-ld -o reports/shacl_report.json MDS_Onto.ttl
+        # pyshacl -s shapes.ttl -m -f table MDS_Onto.ttl
         echo -e "${GREEN}✓ SHACL validation conforms to all shape rules.${NC}\n"
     else
         echo -e "${YELLOW}Notice: shapes.ttl not found. Skipping SHACL validation.${NC}\n"

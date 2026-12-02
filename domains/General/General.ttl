@@ -48,13 +48,6 @@ obo:MS1000042 a owl:Class ;
     skos:exactMatch cco:ont00001760 ;
     mds:hasStudyStage "DataProcessing" .
 
-obo:PROCO_0000069 a owl:Class ;
-    rdfs:label "CrystallineState"@en ;
-    rdfs:subClassOf mds:entity ;
-    skos:definition "A physical quality indicating the structural order of a solid in which its atoms or molecules are arranged in a regular, periodic manner.[wikipedia]" ;
-    skos:exactMatch cco:ont00001760 ;
-    mds:hasStudyStage "Sample" .
-
 obo:RO_0000085 a owl:ObjectProperty ;
     rdfs:label "hasfunction"@en ;
     obo:IAO_0000112 "this enzyme has function this catalysis function (more colloquially: this enzyme has this catalysis function)"@en ;
@@ -152,7 +145,7 @@ mds:CopperWire a owl:Class ;
             owl:onProperty obo:BFO_0000051 ;
             owl:someValuesFrom mds:PortionOfCopper ],
         mds:ElectricalWire ;
-    skos:altLabel "Copper Cable, Copper Electrical Wire"@en ;
+    skos:altLabel "CopperCable, CopperElectricalWire"@en ;
     skos:definition "A Electrical Wire made primarily of elemental copper." .
 
 mds:DataProcessing a owl:Class ;
@@ -259,7 +252,7 @@ mds:RelativeHumidityMeasurementArtifactFunction a owl:Class ;
 mds:RelativeHumiditySensor a owl:Class ;
     rdfs:label "RelativeHumiditySensor"@en ;
     rdfs:subClassOf cco:ont00000569 ;
-    skos:altLabel "RH Sensor"@en ;
+    skos:altLabel "RHSensor"@en ;
     skos:definition "A Sensor which measures the relative humidity of air."@en ;
     mds:hasStudyStage "Tool"@en ;
     mds:hasSubDomain "" .
@@ -306,7 +299,7 @@ mds:TypeKThermocouple a owl:Class ;
 mds:Width a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "Width" ;
-    skos:altLabel "Specimen Width",
+    skos:altLabel "SpecimenWidth",
         "Width",
         "X-dimension" ;
     skos:definition "The linear dimension of the sample measured along the X-axis" ;
@@ -456,8 +449,7 @@ mds:hasBrand a owl:ObjectProperty ;
     rdfs:range [ a owl:Class ;
             owl:unionOf ( mds:ModuleBrand mds:InvertedBrand ) ],
         mds:Brand ;
-    skos:definition "Brand of the Material"@en,
-        "The commercial name, trademark, or manufacturer associated with a specific product."@en .
+    skos:definition "The commercial name, trademark, or manufacturer associated with a specific product."@en .
 
 mds:hasCapacity a owl:ObjectProperty ;
     rdfs:label "hasCapacity"@en ;
@@ -497,8 +489,7 @@ mds:hasCrystallineAttribution a owl:ObjectProperty ;
     rdfs:domain mds:Sample ;
     rdfs:range mds:CrystallineAttribution,
         mds:RamanIntensity ;
-    skos:definition "identifies the Raman band of a sample that is said to have crystalline attribution",
-        "identifies the Raman band of a sample that is said to have crystalline attribution"@en .
+    skos:definition "identifies the Raman band of a sample that is said to have crystalline attribution"@en .
 
 mds:hasCurrent a owl:ObjectProperty ;
     rdfs:range [ a owl:Class ;
@@ -621,8 +612,7 @@ mds:hasExposureStep a owl:ObjectProperty ;
     rdfs:domain mds:Sample ;
     rdfs:range [ a owl:Class ;
             owl:oneOf ( mds:Step1 mds:Step2 mds:Step3 mds:Step4 mds:Step5 mds:Step6 mds:Step7 mds:Step8 ) ] ;
-    skos:definition "Exposure Step in which the sample was removed for characterization"@en,
-        "Exposure Step in which the sample was removed for characterization "@en .
+    skos:definition "Exposure Step in which the sample was removed for characterization "@en .
 
 mds:hasExposureStress a owl:ObjectProperty ;
     rdfs:label "hasExposureStress" ;
@@ -809,8 +799,7 @@ mds:hasMaximumLatitude a owl:DatatypeProperty,
     rdfs:domain mds:GeospatialRegionBoundingBox ;
     rdfs:range xsd:decimal,
         mds:Latitude ;
-    skos:definition "Denotes the maximum latitudinal value of a geospatial region bounding box.",
-        "Denotes the maximum latitudinal value of a geospatial region bounding box."@en ;
+    skos:definition "Denotes the maximum latitudinal value of a geospatial region bounding box." ;
     mds:hasStudyStage " General" .
 
 mds:hasMaximumLongitude a owl:DatatypeProperty,
@@ -820,15 +809,7 @@ mds:hasMaximumLongitude a owl:DatatypeProperty,
     rdfs:domain mds:GeospatialRegionBoundingBox ;
     rdfs:range xsd:decimal,
         mds:Longitude ;
-    skos:definition "Denotes the maximum longitudinal value of a geospatial region bounding box.",
-        "Denotes the maximum longitudinal value of a geospatial region bounding box."@en ;
-    mds:hasStudyStage " General" .
-
-mds:hasMaximumWavelength a owl:DatatypeProperty ;
-    rdfs:label "hasMaximumWavelength" ;
-    rdfs:domain mds:WavelengthRange ;
-    rdfs:range xsd:decimal ;
-    skos:definition "Denotes the maximum value of the wavelength range." ;
+    skos:definition "Denotes the maximum longitudinal value of a geospatial region bounding box." ;
     mds:hasStudyStage " General" .
 
 mds:hasMeanAbsoluteError a owl:ObjectProperty ;
@@ -869,8 +850,7 @@ mds:hasMinimumLatitude a owl:DatatypeProperty,
     rdfs:domain mds:GeospatialRegionBoundingBox ;
     rdfs:range xsd:decimal,
         mds:Latitude ;
-    skos:definition "Denotes the minimum latitudinal value of a geospatial region bounding box.",
-        "Denotes the minimum latitudinal value of a geospatial region bounding box."@en ;
+    skos:definition "Denotes the minimum latitudinal value of a geospatial region bounding box." ;
     mds:hasStudyStage " General" .
 
 mds:hasMinimumLongitude a owl:DatatypeProperty,
@@ -880,8 +860,7 @@ mds:hasMinimumLongitude a owl:DatatypeProperty,
     rdfs:domain mds:GeospatialRegionBoundingBox ;
     rdfs:range xsd:decimal,
         mds:Longitude ;
-    skos:definition "Denotes the minimum longitudinal value of a geospatial region bounding box.",
-        "Denotes the minimum longitudinal value of a geospatial region bounding box."@en ;
+    skos:definition "Denotes the minimum longitudinal value of a geospatial region bounding box." ;
     mds:hasStudyStage " General" .
 
 mds:hasMinimumWavelength a owl:DatatypeProperty ;
@@ -908,8 +887,7 @@ mds:hasModel a owl:ObjectProperty ;
     rdfs:range [ a owl:Class ;
             owl:unionOf ( mds:ArrayModel mds:InvertedModel ) ],
         mds:Model ;
-    skos:definition "A mathematical, physics or data-driven model to represent a system, concept of phenomenon"@en,
-        "The specific product designation, version, or hardware number assigned by a manufacturer."@en .
+    skos:definition "A mathematical, physics or data-driven model to represent a system, concept of phenomenon"@en .
 
 mds:hasModelInput a owl:ObjectProperty ;
     rdfs:label "hasModeInput" ;
@@ -1307,8 +1285,7 @@ mds:hasTemperature a owl:ObjectProperty ;
     rdfs:range [ a owl:Class ;
             owl:unionOf ( mds:ModuleTemperature mds:AmbientTemperature ) ],
         mds:BatteryBankTemperature ;
-    skos:definition "The measured internal operating temperature or thermal state of a system or device."@en,
-        "The thermal measurement of a specific component or its surrounding ambient environment."@en .
+    skos:definition "The thermal measurement of a specific component or its surrounding ambient environment."@en .
 
 mds:hasTemperatureCoefficient a owl:ObjectProperty ;
     rdfs:label "hasTemperatureCoefficient" ;
@@ -1343,7 +1320,7 @@ mds:hasTotalSurfaceRemovalDepth a owl:DatatypeProperty ;
 mds:hasTreatment a owl:DatatypeProperty ;
     rdfs:label "hasTreatment"@en ;
     rdfs:range xsd:boolean ;
-    skos:altLabel "has treatment"@en .
+    skos:altLabel "hasTreatment"@en .
 
 mds:hasTrendCoefficient a owl:ObjectProperty ;
     rdfs:label "hasTrendCoefficient"@en ;
@@ -1527,7 +1504,7 @@ mds:launchedOn a owl:ObjectProperty ;
 mds:meetsTargetSpecification a owl:DatatypeProperty ;
     rdfs:label "meetsTargetSpecification"@en ;
     rdfs:range xsd:boolean ;
-    skos:altLabel "meets target specification"@en .
+    skos:altLabel "meetsTargetSpecification"@en .
 
 mds:monitorAsset a owl:ObjectProperty ;
     rdfs:label "monitorasset"@en ;
@@ -1551,7 +1528,7 @@ mds:mountedOn a owl:ObjectProperty ;
     mds:hasStudyStage " General" .
 
 mds:numberOfObservations a owl:DatatypeProperty ;
-    rdfs:label "number of observations"@en ;
+    rdfs:label "numberOfObservations"@en ;
     dcterms:description "The total count of individual observations or sample data points contained in the resource."@en ;
     dcterms:title "Number of Observations"@en ;
     rdfs:domain mds:NetSEMModel ;
@@ -1577,8 +1554,7 @@ mds:ownedByAgency a owl:ObjectProperty ;
     rdfs:domain mds:Satellite,
         mds:Sensor ;
     rdfs:range mds:Agency ;
-    skos:definition "Indicates the agency that owns the object.",
-        "Indicates the agency that owns the satellite or sensor instrument." ;
+    skos:definition "Indicates the agency that owns the object." ;
     mds:hasStudyStage " General" .
 
 mds:precedes a owl:ObjectProperty,
@@ -1817,7 +1793,7 @@ cco:ont00000117 a owl:Class ;
 cco:ont00000160 a owl:Class ;
     rdfs:label "ManualTool"@en ;
     rdfs:subClassOf cco:ont00000581 ;
-    skos:altLabel "Hand Tool"@en ;
+    skos:altLabel "HandTool"@en ;
     skos:definition "A Tool that is designed to be powered by manual labor rather than by an engine."@en ;
     cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Hand_tool&oldid=1060741381"^^xsd:anyURI ;
     cco:ont00001760 "https://www.commoncoreontologies.org/ArtifactOntology"^^xsd:anyURI .
@@ -1849,24 +1825,6 @@ cco:ont00000270 a owl:Class ;
     skos:definition "A Facility that is designed for facilitating learning, or the acquisition of knowledge, skills, values, beliefs, and habits."@en ;
     cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Education&oldid=1064011752"^^xsd:anyURI ;
     cco:ont00001760 "https://www.commoncoreontologies.org/FacilityOntology"^^xsd:anyURI .
-
-cco:ont00000293 a owl:Class ;
-    rdfs:label "NominalMeasurementInformationContentEntity"@en ;
-    rdfs:comment "Four of the subtypes of measurements used here (Interval, Nominal, Ordinal, and Ratio) were originally defined by S.S. Stevens in the article \"On the Theory of Scales of Measurement\" in Science, Vol. 103 No. 2684 on June 7, 1946. For an introductory article with links to additional content including criticisms and alternate classifications of measurements see https://en.wikipedia.org/wiki/Level_of_measurement"@en ;
-    rdfs:subClassOf cco:ont00001163 ;
-    owl:disjointWith cco:ont00001010,
-        cco:ont00001022,
-        cco:ont00001364 ;
-    owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( cco:ont00001163 [ a owl:Restriction ;
-                        owl:onProperty cco:ont00001868 ;
-                        owl:someValuesFrom obo:BFO_0000001 ] ) ] ;
-    skos:definition "A Measurement Information Content Entity that consists of a symbol that classifies Entities according to some shared, possibly arbitrary, characteristic."@en ;
-    skos:example "a measurement that classifies automobiles as sedans, coupes, hatchbacks, or convertibles",
-        "a measurement that classifies military intelligence as strategic, operational, or tactical",
-        "a measurement that classifies rocks as igneous, sedimentary, or metamorphic",
-        "The sentence \"January 20, 1985 was a cold day in Chicago, IL\" is the carrier of a nominal measurement."@en ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 cco:ont00000327 a owl:Class ;
     rdfs:label "Texture"@en ;
@@ -1970,9 +1928,9 @@ cco:ont00000592 a owl:Class ;
     rdfs:comment "'Deviation Measurement Information Content Entity' and 'Veracity Measurement Information Content Entity' are complementary notions. Deviation is a measure of whether reality conforms to an ICE (e.g., a plan or prediction), whereas Veracity is a measure of whether a Descriptive ICE conforms to reality."@en,
         "Note, the term 'accuracy' is avoided due to its ambiguity between: correctness-of-performance (see: 'Reliability Measurement Information Content Entity'), correctness-of-information ('Veracity Measurement Information Content Entity'), and adherance-to-expectations (see: 'Deviation Measurement Information Content Entity')."@en ;
     rdfs:subClassOf cco:ont00001163 ;
-    skos:altLabel "Accuracy of Information"@en,
-        "Trueness Measurement"@en,
-        "Veracity Measurement"@en ;
+    skos:altLabel "AccuracyOfInformation"@en,
+        "TruenessMeasurement"@en,
+        "VeracityMeasurement"@en ;
     skos:definition "A Measurement Information Content Entity that is a measurement of the extent to which a description conforms to the reality it describes."@en ;
     mds:hasStudyStage "Result" ;
     cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
@@ -2297,8 +2255,8 @@ cco:ont00001218 a owl:Class ;
 cco:ont00001222 a owl:Class ;
     rdfs:label "SolarPanelSystem"@en ;
     rdfs:subClassOf cco:ont00001049 ;
-    skos:altLabel "Photovoltaic System"@en,
-        "Solar Array"@en ;
+    skos:altLabel "PhotovoltaicSystem"@en,
+        "SolarArray"@en ;
     skos:definition "An Electrical Power Source that consists in part of one or more Solar Panels, a power inverter, electrical wiring between the components, a mounting and support structure, and may also include a battery and/or a solar tracking system and is the bearer of functions realized in processes of deriving, transferring, and storing electrical energy derived from light energy."@en ;
     mds:hasStudyStage "Tool" ;
     cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Photovoltaic_system&oldid=1063366598"^^xsd:anyURI ;
@@ -2370,13 +2328,13 @@ cco:ont00001360 a owl:Class ;
 cco:ont00001376 a owl:Class ;
     rdfs:label "Torque"@en ;
     rdfs:subClassOf cco:ont00000570 ;
-    skos:altLabel "Moment of Force"@en ;
+    skos:altLabel "MomentOfForce"@en ;
     skos:definition "A Force that is applied to an object in a direction that would tend to cause the object to rotate around an Axis of Rotation and is the rate of change of an object's Angular Momentum."@en ;
     cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Torque&oldid=1063339484"^^xsd:anyURI ;
     cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
 
 cco:ont00001769 a owl:DatatypeProperty ;
-    rdfs:label "has decimal value"@en ;
+    rdfs:label "hasDecimalValue"@en ;
     rdfs:domain cco:ont00000253 ;
     rdfs:range xsd:decimal ;
     owl:deprecated true ;
@@ -2394,7 +2352,7 @@ cco:ont00001816 a owl:ObjectProperty ;
     cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
 
 cco:ont00001841 a owl:ObjectProperty ;
-    rdfs:label "is input of"@en ;
+    rdfs:label "isInputOf"@en ;
     rdfs:domain [ a owl:Class ;
             owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
                         owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
@@ -2433,12 +2391,8 @@ cco:ont00001951 a owl:ObjectProperty ;
     skos:definition "For all x,y,t: x has subordinate role y at t iff: x is an instance of Role at time t, and y is an instance of Role at time t, and there is some z such that x is realized by z and z is an instance of Process which creates, modifies, transfers, or eliminates some u such that u is a Process Regulation at time t, and u is addressed to the bearer of y."@en ;
     cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
 
-cco:ont00001982 a owl:ObjectProperty ;
-    rdfs:label "describes"@en ;
-    owl:inverseOf cco:ont00001917 .
-
 cco:ont00001983 a owl:ObjectProperty ;
-    rdfs:label "is a ratio measurement of"@en ;
+    rdfs:label "isARatioMeasurementOf"@en ;
     rdfs:domain cco:ont00001022 ;
     rdfs:range obo:BFO_0000001 ;
     rdfs:subPropertyOf cco:ont00001966 ;
@@ -2470,6 +2424,15 @@ obo:BFO_0000084 a owl:ObjectProperty ;
 
 obo:BFO_0000117 a owl:ObjectProperty ;
     rdfs:label "hasoccurentpart"@en .
+
+obo:BFO_0000132 a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "occurrent part of"@en ;
+    dc:identifier "003-BFO" ;
+    rdfs:domain obo:BFO_0000003 ;
+    rdfs:range obo:BFO_0000003 ;
+    skos:definition "(Elucidation) occurrent part of is a relation between occurrents b and c when b is part of c"@en ;
+    skos:example "Mary's 5th birthday is an occurrent part of Mary's life; the first set of the tennis match is an occurrent part of the tennis match"@en .
 
 obo:BFO_0000148 a owl:Class ;
     rdfs:label "zero-dimensionaltemporalregion"@en ;
@@ -2512,7 +2475,7 @@ mds:DigitalObjectIdentifier a owl:Class ;
 mds:ElectricalWire a owl:Class ;
     rdfs:label "ElectricalWire"@en ;
     rdfs:subClassOf mds:ElectricalConductor ;
-    skos:altLabel "Electrical Cable"@en ;
+    skos:altLabel "ElectricalCable"@en ;
     skos:definition "An Electrical Conductor intended to carry charge from one location to another." .
 
 mds:HotQUV a owl:Class ;
@@ -2525,7 +2488,7 @@ mds:HotQUV a owl:Class ;
 mds:PortionOfCopper a owl:Class ;
     rdfs:label "PortionofCopper"@en ;
     rdfs:subClassOf mds:PortionOfMetal ;
-    skos:altLabel "Portion Of Cu"@en ;
+    skos:altLabel "PortionOfCu"@en ;
     skos:definition "A Portion of Material of which the majority consists of elemental copper." .
 
 mds:QSUN a owl:Class ;
@@ -2573,8 +2536,7 @@ mds:hasProductModel a owl:DatatypeProperty,
     rdfs:range xsd:string ;
     rdfs:seeAlso mds:ModelName,
         mds:hasProductModel ;
-    skos:definition "The manufacturer model designation of a system component (e.g., 'GVFX3648', 'FLEXmax FM-80', 'SW 240 poly')."@en,
-        "Version/configuration of a product"@en .
+    skos:definition "Version/configuration of a product"@en .
 
 mds:isLocatedAt a owl:ObjectProperty ;
     rdfs:label "isLocatedAt" ;
@@ -2597,17 +2559,6 @@ cco:ont00000020 a owl:Class ;
     skos:definition "A Material Artifact that is designed to contain (wholly or partially) some material entity."@en ;
     mds:hasStudyStage "Tool" ;
     cco:ont00001760 "https://www.commoncoreontologies.org/ArtifactOntology"^^xsd:anyURI .
-
-cco:ont00000127 a owl:Class ;
-    rdfs:label "PerformanceSpecification"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001980 ;
-            owl:someValuesFrom obo:BFO_0000001 ],
-        cco:ont00000965 ;
-    skos:definition "A Directive Information Content Entity that prescribes some aspect of the behavior of a participant in a Process given one or more operating conditions."@en ;
-    skos:example "Maximum Speed at high altitude; Rate of Ascent at 10 degrees celsius with nominal payload." ;
-    mds:hasStudyStage "Recipe" ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 cco:ont00000132 a owl:Class ;
     rdfs:label "RecordingDevice"@en ;
@@ -2750,6 +2701,12 @@ cco:ont00001047 a owl:Class ;
     skos:exactMatch cco:ont00001047 ;
     mds:hasStudyStage "Result" .
 
+cco:ont00001059 a owl:Class ;
+    rdfs:label "Shape Quality"@en ;
+    rdfs:subClassOf obo:BFO_0000019 ;
+    skos:definition "A Quality that inheres in a bearer in virtue of the ratios between dimensions of external features of that bearer."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/QualityOntology"^^xsd:anyURI .
+
 cco:ont00001084 a owl:Class ;
     rdfs:label "PortionofProcessedMaterial"@en ;
     rdfs:subClassOf cco:ont00000995 ;
@@ -2806,10 +2763,6 @@ cco:ont00001803 a owl:ObjectProperty ;
     skos:definition "x is_cause_of y iff x and y are instances of Occurrent, and y is a consequence of x."@en ;
     cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
 
-cco:ont00001808 a owl:ObjectProperty ;
-    rdfs:label "isabout"@en ;
-    owl:inverseOf cco:ont00001801 .
-
 cco:ont00001833 a owl:ObjectProperty ;
     rdfs:label "hasagent"@en ;
     owl:inverseOf cco:ont00001787 ;
@@ -2846,6 +2799,15 @@ cco:ont00001863 a owl:ObjectProperty ;
     skos:definition "y uses_measurement_unit x iff y is an instance of Information Bearing Entity and x is an instance of Measurement Unit, such that x describes the magnitude of measured physical quantity mentioned in y."@en ;
     cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
+cco:ont00001868 a owl:ObjectProperty ;
+    rdfs:label "is a nominal measurement of"@en ;
+    rdfs:domain cco:ont00000293 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf cco:ont00001966 ;
+    owl:inverseOf cco:ont00001914 ;
+    skos:definition "x is_a_nominal_measurement_of y iff x is an instance of Nominal Measurement Information Content Entity and y is an instance of Entity, such that x classifies y relative to some set of shared, possibly arbitrary, characteristics."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
 cco:ont00001874 a owl:ObjectProperty ;
     rdfs:label "istemporalregionof"@en ;
     rdfs:domain obo:BFO_0000008 ;
@@ -2868,6 +2830,14 @@ cco:ont00001884 a owl:ObjectProperty ;
 cco:ont00001913 a owl:ObjectProperty ;
     rdfs:label "usesgeospatialcoordinatereferencesystem"@en ;
     skos:exactMatch cco:ont00001913 .
+
+cco:ont00001914 a owl:ObjectProperty ;
+    rdfs:label "is measured by nominal"@en ;
+    rdfs:domain obo:BFO_0000001 ;
+    rdfs:range cco:ont00000293 ;
+    rdfs:subPropertyOf cco:ont00001904 ;
+    skos:definition "x is measured by nominal y =Def y is a nominal measurement of x."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 cco:ont00001918 a owl:ObjectProperty ;
     rdfs:label "occursat"@en ;
@@ -2894,9 +2864,9 @@ cco:ont00001964 a owl:ObjectProperty ;
     rdfs:label "ismeasuredbyinterval"@en ;
     skos:exactMatch cco:ont00001964 .
 
-cco:ont00001966 a owl:ObjectProperty ;
-    rdfs:label "isameasurementof"@en ;
-    owl:inverseOf cco:ont00001904 .
+cco:ont00001982 a owl:ObjectProperty ;
+    rdfs:label "describes"@en ;
+    owl:inverseOf cco:ont00001917 .
 
 cco:ont00001991 a owl:ObjectProperty ;
     rdfs:label "ismadeof"@en ;
@@ -2921,24 +2891,6 @@ obo:BFO_0000129 a owl:ObjectProperty ;
 obo:BFO_0000171 a owl:ObjectProperty ;
     rdfs:label "locatedin"@en ;
     skos:exactMatch obo:BFO_0000171 .
-
-obo:BFO_0000176 a owl:ObjectProperty ;
-    rdfs:label "continuantpartof"@en ;
-    dc:identifier "221-BFO" ;
-    rdfs:domain obo:BFO_0000002 ;
-    rdfs:range obo:BFO_0000002 ;
-    owl:inverseOf obo:BFO_0000178 ;
-    skos:definition "b continuant part of c =Def b and c are continuants & there is some time t such that b and c exist at t & b continuant part of c at t"@en ;
-    skos:example "Milk teeth continuant part of human; surgically removed tumour continuant part of organism"@en ;
-    skos:scopeNote "Users that require more sophisticated representations of time are encouraged to import a temporal extension of BFO-Core provided by the BFO development team. See documentation for guidance: <https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/profiles/temporal%20extensions>"@en .
-
-obo:BFO_0000178 a owl:ObjectProperty ;
-    rdfs:label "hascontinuantpart"@en ;
-    dc:identifier "271-BFO" ;
-    rdfs:domain obo:BFO_0000002 ;
-    rdfs:range obo:BFO_0000002 ;
-    skos:definition "b has continuant part c =Def c continuant part of b"@en ;
-    skos:scopeNote "Users that require more sophisticated representations of time are encouraged to import a temporal extension of BFO-Core provided by the BFO development team. See documentation for guidance: <https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/profiles/temporal%20extensions>"@en .
 
 obo:BFO_0000183 a owl:ObjectProperty ;
     rdfs:label "environs"@en ;
@@ -2969,6 +2921,22 @@ cco:ont00000120 a owl:Class ;
     cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Unit_of_measurement&oldid=1061038125"^^xsd:anyURI ;
     cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
+cco:ont00000127 a owl:Class ;
+    rdfs:label "Performance Specification"@en,
+        "PerformanceSpecification"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001980 ;
+            owl:someValuesFrom obo:BFO_0000001 ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001980 ;
+            owl:someValuesFrom obo:BFO_0000001 ],
+        cco:ont00000965 ;
+    skos:definition "A Directive Information Content Entity that prescribes some aspect of the behavior of a participant in a Process given one or more operating conditions."@en,
+        "A Prescriptive Information Content Entity that prescribes some aspect of the behavior of a participant in a Process given one or more operating conditions."@en ;
+    skos:example "Maximum Speed at high altitude; Rate of Ascent at 10 degrees celsius with nominal payload." ;
+    mds:hasStudyStage "Recipe" ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
 cco:ont00000192 a owl:Class ;
     rdfs:label "Facility"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
@@ -2992,6 +2960,24 @@ cco:ont00000275 a owl:Class ;
     rdfs:subClassOf cco:ont00000275,
         cco:ont00000469 ;
     skos:exactMatch cco:ont00000275 .
+
+cco:ont00000293 a owl:Class ;
+    rdfs:label "NominalMeasurementInformationContentEntity"@en ;
+    rdfs:comment "Four of the subtypes of measurements used here (Interval, Nominal, Ordinal, and Ratio) were originally defined by S.S. Stevens in the article \"On the Theory of Scales of Measurement\" in Science, Vol. 103 No. 2684 on June 7, 1946. For an introductory article with links to additional content including criticisms and alternate classifications of measurements see https://en.wikipedia.org/wiki/Level_of_measurement"@en ;
+    rdfs:subClassOf cco:ont00001163 ;
+    owl:disjointWith cco:ont00001010,
+        cco:ont00001022,
+        cco:ont00001364 ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( cco:ont00001163 [ a owl:Restriction ;
+                        owl:onProperty cco:ont00001868 ;
+                        owl:someValuesFrom obo:BFO_0000001 ] ) ] ;
+    skos:definition "A Measurement Information Content Entity that consists of a symbol that classifies Entities according to some shared, possibly arbitrary, characteristic."@en ;
+    skos:example "a measurement that classifies automobiles as sedans, coupes, hatchbacks, or convertibles",
+        "a measurement that classifies military intelligence as strategic, operational, or tactical",
+        "a measurement that classifies rocks as igneous, sedimentary, or metamorphic",
+        "The sentence \"January 20, 1985 was a cold day in Chicago, IL\" is the carrier of a nominal measurement."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 cco:ont00000304 a owl:Class ;
     rdfs:label "Microscope"@en ;
@@ -3020,7 +3006,7 @@ cco:ont00000853 a owl:Class ;
     rdfs:label "DescriptiveInformationContentEntity"@en ;
     rdfs:subClassOf cco:ont00000958 ;
     owl:disjointWith cco:ont00000965 ;
-    skos:altLabel "Descriptive ICE"@en ;
+    skos:altLabel "DescriptiveICE"@en ;
     skos:definition "An Information Content Entity that consists of a set of propositions that describe some Entity."@en ;
     skos:exactMatch cco:ont00000853 ;
     mds:hasStudyStage "Result" ;
@@ -3064,16 +3050,22 @@ cco:ont00001777 a owl:ObjectProperty ;
     skos:definition "x has_process_part y iff x and y are instances of Process, such that y occurs during the temporal interval of x, and y either provides an input to x or receives an output of x, or both."@en ;
     cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
 
+cco:ont00001808 a owl:ObjectProperty ;
+    rdfs:label "is about"@en,
+        "isabout"@en ;
+    rdfs:domain cco:ont00000958 ;
+    rdfs:range obo:BFO_0000001 ;
+    owl:inverseOf cco:ont00001801 ;
+    skos:definition "x is_about y is a primitive relationship between an instance of Information Content Entity x and an instance of Entity y."@en ;
+    cco:ont00001754 "http://purl.obolibrary.org/obo/IAO_0000136" ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
 cco:ont00001819 a owl:ObjectProperty ;
     rdfs:label "causedby"@en ;
     rdfs:domain obo:BFO_0000003 ;
     rdfs:range obo:BFO_0000003 ;
     skos:definition "x caused_by y iff x and y are instances of Occurrent, and x is a consequence of y."@en ;
     cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
-
-cco:ont00001904 a owl:ObjectProperty ;
-    rdfs:label "ismeasuredby"@en ;
-    skos:exactMatch cco:ont00001904 .
 
 cco:ont00001921 a owl:ObjectProperty ;
     rdfs:label "hasinput"@en ;
@@ -3084,13 +3076,39 @@ cco:ont00001921 a owl:ObjectProperty ;
     skos:exactMatch cco:ont00001921 ;
     cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
 
-cco:ont00001980 a owl:ObjectProperty ;
-    rdfs:label "describescondition"@en ;
-    owl:inverseOf cco:ont00001884 .
+cco:ont00001966 a owl:ObjectProperty ;
+    rdfs:label "isameasurementof"@en ;
+    owl:inverseOf cco:ont00001904 .
 
 obo:BFO_0000008 a owl:Class ;
     rdfs:label "temporalregion"@en ;
     skos:exactMatch obo:BFO_0000008 .
+
+obo:BFO_0000031 a owl:Class ;
+    rdfs:label "generically dependent continuant"@en ;
+    dc:identifier "074-BFO" ;
+    rdfs:subClassOf obo:BFO_0000002 ;
+    skos:altLabel "g-dependent continuant"@en ;
+    skos:definition "(Elucidation) A generically dependent continuant is an entity that exists in virtue of the fact that there is at least one of what may be multiple copies which is the content or the pattern that multiple copies would share"@en ;
+    skos:example "The pdf file on your laptop; the pdf file that is a copy thereof on my laptop; the sequence of this protein molecule; the sequence that is a copy thereof in that protein molecule; the content that is shared by a string of dots and dashes written on a page and the transmitted Morse code signal; the content of a sentence; an engineering blueprint"@en .
+
+obo:BFO_0000176 a owl:ObjectProperty ;
+    rdfs:label "continuantpartof"@en ;
+    dc:identifier "221-BFO" ;
+    rdfs:domain obo:BFO_0000002 ;
+    rdfs:range obo:BFO_0000002 ;
+    owl:inverseOf obo:BFO_0000178 ;
+    skos:definition "b continuant part of c =Def b and c are continuants & there is some time t such that b and c exist at t & b continuant part of c at t"@en ;
+    skos:example "Milk teeth continuant part of human; surgically removed tumour continuant part of organism"@en ;
+    skos:scopeNote "Users that require more sophisticated representations of time are encouraged to import a temporal extension of BFO-Core provided by the BFO development team. See documentation for guidance: <https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/profiles/temporal%20extensions>"@en .
+
+obo:BFO_0000178 a owl:ObjectProperty ;
+    rdfs:label "hascontinuantpart"@en ;
+    dc:identifier "271-BFO" ;
+    rdfs:domain obo:BFO_0000002 ;
+    rdfs:range obo:BFO_0000002 ;
+    skos:definition "b has continuant part c =Def c continuant part of b"@en ;
+    skos:scopeNote "Users that require more sophisticated representations of time are encouraged to import a temporal extension of BFO-Core provided by the BFO development team. See documentation for guidance: <https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/profiles/temporal%20extensions>"@en .
 
 cco:ont00000098 a owl:Class ;
     rdfs:label "ElectricalArtifactFunction"@en ;
@@ -3113,14 +3131,34 @@ cco:ont00001857 a owl:ObjectProperty ;
     skos:exactMatch cco:ont00001857 ;
     cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
 
+cco:ont00001904 a owl:ObjectProperty ;
+    rdfs:label "ismeasuredby"@en ;
+    skos:exactMatch cco:ont00001904 .
+
 cco:ont00001917 a owl:ObjectProperty ;
     rdfs:label "describedby"@en ;
     skos:exactMatch cco:ont00001917 .
 
+cco:ont00001980 a owl:ObjectProperty ;
+    rdfs:label "describes condition"@en,
+        "describescondition"@en ;
+    rdfs:domain cco:ont00000127 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf cco:ont00001808 ;
+    owl:inverseOf cco:ont00001884 ;
+    owl:propertyChainAxiom ( obo:BFO_0000178 cco:ont00001982 ) ;
+    skos:definition "p describes_condition c iff p is an instance of a Performance Specification and c is an instance of Entity and p has part d, and d is an instance of a Descriptive Information Content Entity, and p prescribes an entity s, and d describes c, and c is an entity that is causally relevant to s existing as prescribed by p."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
 cco:ont00001986 a owl:ObjectProperty ;
-    rdfs:label "has output"@en ;
+    rdfs:label "has output"@en,
+        "hasOutput"@en ;
     rdfs:domain obo:BFO_0000015 ;
     rdfs:range [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
+                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
+                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ],
+        [ a owl:Class ;
             owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
                         owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
                                     owl:complementOf obo:BFO_0000006 ] ) ] ) ] ;
@@ -3129,6 +3167,16 @@ cco:ont00001986 a owl:ObjectProperty ;
     cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=IPO_model&oldid=1024398398"^^xsd:anyURI ;
     cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
 
+obo:BFO_0000006 a owl:Class ;
+    rdfs:label "spatial region"@en ;
+    dc:identifier "035-BFO" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom obo:BFO_0000006 ;
+            owl:onProperty obo:BFO_0000176 ],
+        obo:BFO_0000141 ;
+    skos:definition "(Elucidation) A spatial region is a continuant entity that is a continuant part of the spatial projection of a portion of spacetime at a given time"@en ;
+    skos:example "As for zero-dimensional spatial region, one-dimensional spatial region, two-dimensional spatial region, three-dimensional spatial region"@en .
+
 obo:BFO_0000056 a owl:ObjectProperty ;
     rdfs:label "participatesin"@en ;
     skos:exactMatch obo:BFO_0000056 .
@@ -3136,7 +3184,7 @@ obo:BFO_0000056 a owl:ObjectProperty ;
 cco:ont00000228 a owl:Class ;
     rdfs:label "PlannedAct"@en ;
     rdfs:subClassOf cco:ont00000005 ;
-    skos:altLabel "Intentional Act"@en ;
+    skos:altLabel "IntentionalAct"@en ;
     skos:definition "An Act in which at least one Agent plays a causative role and which is prescribed by some Directive Information Content Entity held by at least one of the Agents."@en ;
     mds:hasStudyStage "Recipe" ;
     cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
@@ -3162,7 +3210,7 @@ obo:BFO_0000023 a owl:Class ;
     rdfs:label "role"@en ;
     dc:identifier "061-BFO" ;
     rdfs:subClassOf obo:BFO_0000017 ;
-    skos:altLabel "externally-grounded realizable entity"@en ;
+    skos:altLabel "Externally-groundedRealizableEntity"@en ;
     skos:definition "(Elucidation) A role b is a realizable entity such that b exists because there is some single bearer that is in some special physical, social, or institutional set of circumstances in which this bearer does not have to be & b is not such that, if it ceases to exist, then the physical make-up of the bearer is thereby changed"@en ;
     skos:example "The priest role; the student role; the role of subject in a clinical trial; the role of a stone in marking a property boundary; the role of a boundary to demarcate two neighbouring administrative territories; the role of a building in serving as a military target"@en .
 
@@ -3213,7 +3261,7 @@ cco:ont00000965 a owl:Class ;
             owl:intersectionOf ( cco:ont00000958 [ a owl:Restriction ;
                         owl:onProperty cco:ont00001942 ;
                         owl:someValuesFrom obo:BFO_0000001 ] ) ] ;
-    skos:altLabel "Directive ICE"@en ;
+    skos:altLabel "DirectiveICE"@en ;
     skos:definition "An Information Content Entity that consists of a set of propositions or images (as in the case of a blueprint) that prescribe some Entity."@en ;
     cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 

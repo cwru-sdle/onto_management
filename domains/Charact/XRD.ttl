@@ -3,10 +3,8 @@
 @prefix mdsdom: <https://cwrusdle.bitbucket.io/mdsdom/> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 mds:2theta a owl:Class ;
@@ -310,7 +308,6 @@ mds:CompressionStageZ a owl:Class ;
 mds:CrystallineAlloy a owl:Class ;
     rdfs:label "CrystallineAlloy" ;
     rdfs:subClassOf obo:BFO_0000001 ;
-    owl:equivalentClass [ ] ;
     skos:altLabel " " ;
     skos:definition "Alloy material possessing a crystalline atomic structure."@en ;
     mds:hasStudyStage "Sample" ;
@@ -320,7 +317,6 @@ mds:CrystallineCeramicMaterial a owl:Class ;
     rdfs:label "CrystallineCeramicMaterial" ;
     rdfs:subClassOf obo:BFO_0000001 ;
     owl:disjointWith mds:Glass ;
-    owl:equivalentClass [ ] ;
     skos:altLabel " " ;
     skos:definition "A ceramic material which contains only crystalline phases." ;
     mds:hasStudyStage "Sample" ;
@@ -329,7 +325,6 @@ mds:CrystallineCeramicMaterial a owl:Class ;
 mds:CrystallinePhase a owl:Class ;
     rdfs:label "CrystallinePhase" ;
     rdfs:subClassOf obo:BFO_0000001 ;
-    owl:equivalentClass [ ] ;
     skos:altLabel " " ;
     skos:definition "A Phase that exhibits long-range order, with repeatable units of atomic arrangement extending across large length scale." ;
     mds:hasStudyStage "Sample" ;
@@ -499,8 +494,7 @@ mds:EnergyRange a owl:Class ;
     rdfs:label "EnergyRange" ;
     rdfs:subClassOf obo:BFO_0000019 ;
     skos:altLabel " " ;
-    skos:definition "The energy range the detector can operate in.",
-        "The energy range the particular beamline can cover." ;
+    skos:definition "The energy range the detector can operate in." ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:XRD .
 
@@ -929,7 +923,6 @@ mds:PONIFile a owl:Class ;
 mds:PartiallyCrystallineMetallicAlloy a owl:Class ;
     rdfs:label "PartiallyCrystallineMetallicAlloy" ;
     rdfs:subClassOf obo:BFO_0000001 ;
-    owl:equivalentClass [ ] ;
     skos:altLabel " " ;
     skos:definition "a metal alloy composed of both ordered and disordered atomic structures."@en ;
     mds:hasStudyStage "Sample" ;
@@ -1731,7 +1724,7 @@ mds:walleXMAP_VortexME4_1 a owl:Class ;
     mds:inDomain mdsdom:XRD .
 
 cco:ont00000784 a owl:Class ;
-    rdfs:label "Optical Property"@en ;
+    rdfs:label "OpticalProperty"@en ;
     rdfs:subClassOf cco:ont00000628 ;
     skos:altLabel "" ;
     skos:definition "A Disposition to Interact with Electromagnetic Radiation that is realized when its bearer interacts with electromagnetic waves within the visible light spectrum."@en ;
@@ -1816,8 +1809,7 @@ mds:OpticalProperty a owl:Class ;
     rdfs:subClassOf obo:BFO_0000019,
         mds:MaterialProperty ;
     skos:altLabel " " ;
-    skos:definition "A Material Property that measures the relation between some quantitative property of an electromagnetic radiation and the change in some property of that incident radiation due to interaction with the material.",
-        "The optical properties of a material define how it interacts with light. " ;
+    skos:definition "A Material Property that measures the relation between some quantitative property of an electromagnetic radiation and the change in some property of that incident radiation due to interaction with the material." ;
     skos:exactMatch mds:OpticalProperty ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:XRD .
@@ -1867,34 +1859,10 @@ mds:XraySample a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001,
         cco:ont00000995 ;
     skos:altLabel "Sample" ;
-    skos:definition "A smaller, representative portion of a material taken for anlysis or characterizations. A tangible piece of material",
-        "A specimen used for X-ray based experiments." ;
+    skos:definition "A smaller, representative portion of a material taken for anlysis or characterizations. A tangible piece of material" ;
     skos:exactMatch mds:XraySample ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:XRD .
-
-cco:ont00000313 a owl:Class ;
-    rdfs:label "Wavelength"@en ;
-    qudt:applicableUnit unit:NanoM ;
-    rdfs:comment "Assuming a non-dispersive media, the Wavelength will be the inverse of the Frequency."@en ;
-    rdfs:subClassOf mds:ProcessingParameter,
-        cco:ont00000752 ;
-    skos:altLabel "Laser Wavelength",
-        "Radiation Wavelength" ;
-    skos:definition "A Wave Process Profile that is the distance the Wave Process traverses during one Wave Cycle. The wavelength of electromagnetic radiation (laser, UV, or other light source) used in a processing operation."@en ;
-    skos:exactMatch cco:ont00000313 ;
-    mds:hasStudyStage " General",
-        "Process",
-        "Recipe" ;
-    mds:inDomain mdsdom:FTIR,
-        mdsdom:MaterialsProcessing,
-        mdsdom:PlaceHolder,
-        mdsdom:Profilometry,
-        mdsdom:UV-Vis,
-        mdsdom:XRD ;
-    mds:unit qudt:ANGSTROM ;
-    mds:value xsd:float ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
 
 cco:ont00000324 a owl:Class ;
     rdfs:label "Width"@en ;
@@ -1912,8 +1880,7 @@ mds:Correction a owl:Class ;
     rdfs:label "Correction" ;
     rdfs:subClassOf cco:ont00001158 ;
     skos:altLabel " " ;
-    skos:definition "The process of adjusting the spectral data to account for any instrumental factor like baseline correction.",
-        "The process of adjusting the spectral data to account for any instrumental factor like baseline correction."@en ;
+    skos:definition "The process of adjusting the spectral data to account for any instrumental factor like baseline correction." ;
     skos:exactMatch mds:Correction ;
     mds:hasStudyStage "Analysis",
         "DataProcessing" ;

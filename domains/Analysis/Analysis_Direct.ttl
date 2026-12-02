@@ -19,9 +19,9 @@ mds:AkaikeInformationCriterion a owl:Class ;
 mds:AnalysisDataset a owl:Class ;
     rdfs:label "AnalysisDataset"@en ;
     rdfs:subClassOf mds:Dataset ;
-    skos:altLabel "Analysis Data"@en,
-        "Analysis Dataset"@en,
-        "Resolution Dataset"@en ;
+    skos:altLabel "AnalysisData"@en,
+        "AnalysisDataset"@en,
+        "ResolutionDataset"@en ;
     skos:definition "An information content entity containing data used as input to, or generated during, a computational analysis."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:Analysis,
@@ -39,7 +39,7 @@ mds:AverageTrainingTime a owl:Class ;
 mds:BatchSize a owl:Class ;
     rdfs:label "BatchSize"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Mini-batch Size" ;
+    skos:altLabel "Mini-batchSize" ;
     skos:definition "The number of training samples processed in a single optimization step during model training."@en ;
     mds:hasStudyStage "Modeling" ;
     mds:inDomain mdsdom:Analysis,
@@ -98,7 +98,7 @@ mds:Deviance a owl:Class ;
 mds:EmbeddingDimension a owl:Class ;
     rdfs:label "EmbeddingDimension"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Latent Dimension" ;
+    skos:altLabel "LatentDimension" ;
     skos:definition "The dimensionality of the learned feature embedding produced by a feature learning process."@en ;
     mds:hasStudyStage "Modeling" ;
     mds:inDomain mdsdom:Analysis,
@@ -111,8 +111,7 @@ mds:ExposureStepTime a owl:Class ;
         mds:ExposureTime ;
     skos:altLabel " ",
         "ExposureStepTime" ;
-    skos:definition "Exposure step time in hours.",
-        "Number of hours have been exposed to an accelerated exposure chamber" ;
+    skos:definition "Exposure step time in hours." ;
     mds:hasStudyStage " Modeling",
         "Recipe" ;
     mds:inDomain mdsdom:Accelerated,
@@ -180,7 +179,7 @@ mds:IndividualModelString a owl:Class ;
 mds:KernelName a owl:Class ;
     rdfs:label "KernelName"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Kernel Identifier"@en ;
+    skos:altLabel "KernelIdentifier"@en ;
     skos:definition "The name of a kernel function used by a kernel-using analysis process."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:Analysis,
@@ -189,7 +188,7 @@ mds:KernelName a owl:Class ;
 mds:LearningRate a owl:Class ;
     rdfs:label "LearningRate"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Step Size" ;
+    skos:altLabel "StepSize" ;
     skos:definition "The optimization step size used during model training."@en ;
     mds:hasStudyStage "Modeling" ;
     mds:inDomain mdsdom:Analysis,
@@ -206,7 +205,7 @@ mds:LogLikelihood a owl:Class ;
 mds:LowerBound a owl:Class ;
     rdfs:label "LowerBound"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Prediction Interval Lower Bound" ;
+    skos:altLabel "PredictionIntervalLowerBound" ;
     skos:definition "The lower bound of a prediction interval."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Analysis,
@@ -293,7 +292,7 @@ mds:NoiseVariance a owl:Class ;
 mds:NumberOfEpochs a owl:Class ;
     rdfs:label "NumberofEpochs"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Training Epochs" ;
+    skos:altLabel "TrainingEpochs" ;
     skos:definition "The number of training epochs used during model training."@en ;
     mds:hasStudyStage "Modeling" ;
     mds:inDomain mdsdom:Analysis,
@@ -310,7 +309,7 @@ mds:NumberOfObservations a owl:Class ;
 mds:NumberOfPrincipalComponents a owl:Class ;
     rdfs:label "NumberofPrincipalComponents"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Retained Principal Components" ;
+    skos:altLabel "RetainedPrincipalComponents" ;
     skos:definition "The number of principal components retained after principal component analysis."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:Analysis,
@@ -335,7 +334,7 @@ mds:PathModelString a owl:Class ;
 mds:PredictionMean a owl:Class ;
     rdfs:label "PredictionMean"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Predictive Mean" ;
+    skos:altLabel "PredictiveMean" ;
     skos:definition "The mean of the predictive distribution produced by a probabilistic model."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Analysis,
@@ -344,7 +343,7 @@ mds:PredictionMean a owl:Class ;
 mds:PredictionVariance a owl:Class ;
     rdfs:label "PredictionVariance"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Predictive Variance" ;
+    skos:altLabel "PredictiveVariance" ;
     skos:definition "The variance of the predictive distribution produced by a probabilistic model."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Analysis,
@@ -434,7 +433,7 @@ mds:TrendCoefficient a owl:Class ;
 mds:UpperBound a owl:Class ;
     rdfs:label "UpperBound"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Prediction Interval Upper Bound" ;
+    skos:altLabel "PredictionIntervalUpperBound" ;
     skos:definition "The upper bound of a prediction interval."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Analysis,
@@ -443,7 +442,7 @@ mds:UpperBound a owl:Class ;
 mds:VarianceExplainedThreshold a owl:Class ;
     rdfs:label "VarianceExplainedThreshold"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Explained Variance Threshold" ;
+    skos:altLabel "ExplainedVarianceThreshold" ;
     skos:definition "The cumulative proportion of variance that must be explained by the retained principal components."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:Analysis,
@@ -452,7 +451,7 @@ mds:VarianceExplainedThreshold a owl:Class ;
 mds:WeightDecay a owl:Class ;
     rdfs:label "WeightDecay"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "L2 Regularization" ;
+    skos:altLabel "L2Regularization" ;
     skos:definition "The weight decay regularization parameter used during model training."@en ;
     mds:hasStudyStage "Modeling" ;
     mds:inDomain mdsdom:Analysis,

@@ -178,8 +178,7 @@ mds:ExposureStepTime a owl:Class ;
         mds:ExposureTime ;
     skos:altLabel " ",
         "ExposureStepTime" ;
-    skos:definition "Exposure step time in hours.",
-        "Number of hours have been exposed to an accelerated exposure chamber" ;
+    skos:definition "Exposure step time in hours." ;
     mds:hasStudyStage " Modeling",
         "Recipe" ;
     mds:inDomain mdsdom:Accelerated,
@@ -529,7 +528,7 @@ mds:VariableName a owl:Class ;
 mds:Model a owl:Class ;
     rdfs:label "Quadratic"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Scientific Modeling" ;
+    skos:altLabel "ScientificModeling" ;
     skos:definition " Representation of an idea, an object or even a process or a system that is used to describe and explain phenomena(wikipedia)" ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PV-Site,

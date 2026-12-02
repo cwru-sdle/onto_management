@@ -1,5 +1,4 @@
 @prefix afe: <http://purl.allotrope.org/ontologies/equipment#> .
-@prefix afm: <http://purl.allotrope.org/ontologies/material#> .
 @prefix cco: <https://www.commoncoreontologies.org/> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix mds: <https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#> .
@@ -75,7 +74,7 @@ ncit:C86968 a owl:Class ;
     mds:inDomain mdsdom:Reactions .
 
 afe:AFE_0000029 a owl:Class ;
-    rdfs:label "Well Plate"@en ;
+    rdfs:label "WellPlate"@en ;
     rdfs:subClassOf mds:ReactionVessel ;
     skos:definition "A tray with multiple \"wells\" used as small test tubes. [Wikipedia]"@en ;
     mds:hasStudyStage "Tool" ;
@@ -98,7 +97,7 @@ afe:AFE_0001703 a owl:Class ;
 afe:AFE_0002281 a owl:Class ;
     rdfs:label "NuclearMagneticResonanceTube"@en ;
     rdfs:subClassOf mds:ReactionVessel ;
-    skos:altLabel "NMR Tube"@en ;
+    skos:altLabel "NMRTube"@en ;
     skos:definition "A nuclear magnetic resonance tube is a tube that is used in an NMR experiment. [Allotrope]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions .
@@ -110,7 +109,7 @@ afe:AFR_0001856 a owl:Class ;
     skos:definition "A quality inhering in a bearer by virtue of the bearer's ability to conduct an electrical charge. [Allotrope]"@en ;
     mds:inDomain mdsdom:Reactions .
 
-afm:AFM_0001032 a owl:Class ;
+obo:AFM_0001032 a owl:Class ;
     rdfs:label "Foam"@en ;
     rdfs:subClassOf cco:ont00000327 ;
     skos:definition "A foam is a colloid where the continuous phase is a liquid and the dispersed phase is a gas. [Allotrope]"@en ;
@@ -178,7 +177,7 @@ obo:CHMO_0000328 a owl:Class ;
     rdfs:label "ElectronSpinResonanceSpectroscopy"@en ;
     rdfs:subClassOf obo:CHMO_0000743 ;
     skos:altLabel "EPR"@en,
-        "Electron Paramagnetic Resonance"@en ;
+        "ElectronParamagneticResonance"@en ;
     skos:definition "Spectroscopy where the response of an atom with an unpaired electron to a perturbing magnetic field is measured.[CHMO]"@en ;
     mds:hasStudyStage "Analysis",
         "Characterization" ;
@@ -214,8 +213,8 @@ obo:CHMO_0000524 a owl:Class ;
 obo:CHMO_0000593 a owl:Class ;
     rdfs:label "1HNuclearMagneticResonanceSpectroscopy"@en ;
     rdfs:subClassOf obo:CHMO_0000613 ;
-    skos:altLabel "1H NMR Spectroscopy"@en,
-        "Proton NMR"@en ;
+    skos:altLabel "1HNMRSpectroscopy"@en,
+        "ProtonNMR"@en ;
     skos:definition "Spectroscopy where the energy states of 1H nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them."@en ;
     mds:hasStudyStage "Analysis",
         "Characterization" ;
@@ -225,7 +224,7 @@ obo:CHMO_0000593 a owl:Class ;
 obo:CHMO_0000595 a owl:Class ;
     rdfs:label "13CNuclearMagneticResonanceSpectroscopy"@en ;
     rdfs:subClassOf obo:CHMO_0000613 ;
-    skos:altLabel "13C NMR Spectroscopy"@en ;
+    skos:altLabel "13CNMRSpectroscopy"@en ;
     skos:definition "Spectroscopy where the energy states of 13C nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them."@en ;
     mds:hasStudyStage "Analysis",
         "Characterization" ;
@@ -244,7 +243,7 @@ obo:CHMO_0000630 a owl:Class ;
 obo:CHMO_0000656 a owl:Class ;
     rdfs:label "RamanSpectroscopy"@en ;
     rdfs:subClassOf obo:CHMO_0002414 ;
-    skos:altLabel "Raman scattering spectroscopy"@en ;
+    skos:altLabel "RamanScatteringSpectroscopy"@en ;
     skos:definition "Spectroscopy where the Raman scattering of monochromatic light, usually from a laser in the visible, near infrared, or near ultraviolet range by a sample is detected."@en ;
     mds:hasStudyStage "Analysis",
         "Characterization" ;
@@ -253,7 +252,7 @@ obo:CHMO_0000656 a owl:Class ;
 obo:CHMO_0000779 a owl:Class ;
     rdfs:label "Polarimetry"@en ;
     rdfs:subClassOf obo:CHMO_0000208 ;
-    skos:altLabel "Optical Rotation Measurement"@en ;
+    skos:altLabel "OpticalRotationMeasurement"@en ;
     skos:definition "The measurement of the extent to which a sample interacts with polarized electromagnetic radiation by transmission, reflection, refraction, or diffraction.[CHMO]"@en ;
     mds:hasStudyStage "Analysis",
         "Characterization" ;
@@ -315,7 +314,7 @@ obo:CHMO_0001009 a owl:Class ;
 obo:CHMO_0001253 a owl:Class ;
     rdfs:label "UltraVioletSpectrophotometry"@en ;
     rdfs:subClassOf obo:CHMO_0000292 ;
-    skos:altLabel "UV Spectroscopy"@en ;
+    skos:altLabel "UVSpectroscopy"@en ;
     skos:definition "Spectroscopy where the sample absorbs radiation from the ultraviolet region (190–400 nm) resulting in electronic transitions within the sample. [CHMO]"@en ;
     mds:hasStudyStage "Analysis",
         "Characterization" ;
@@ -408,7 +407,7 @@ obo:CHMO_0002004 a owl:Class ;
 obo:CHMO_0002391 a owl:Class ;
     rdfs:label "SelectedIonChromatogram"@en ;
     rdfs:subClassOf obo:CHMO_0002388 ;
-    skos:altLabel "extracted ion chromatogram"@en ;
+    skos:altLabel "ExtractedIonChromatogram"@en ;
     skos:definition "A plot of ion current vs. retention time obtained from a chromatography experiment with mass detection. A small mass window is monitored such that the mass chromatogram represents detection of a very specific mass-to-charge ratio.[CHMO]"@en ;
     mds:hasStudyStage "Analysis",
         "Characterization" ;
@@ -417,7 +416,7 @@ obo:CHMO_0002391 a owl:Class ;
 obo:CHMO_0002444 a owl:Class ;
     rdfs:label "Microwave"@en ;
     rdfs:subClassOf obo:OBI_0000968 ;
-    skos:altLabel "microwave oven"@en ;
+    skos:altLabel "MicrowaveOven"@en ;
     skos:definition "A piece of apparatus, consisting of a high- voltage transformer, a cavity magnetron, a waveguide and a sample chamber, that is used to heat samples by irradiation with microwave (2 GHz) radiation.[CHMO]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions .
@@ -425,7 +424,7 @@ obo:CHMO_0002444 a owl:Class ;
 obo:CHMO_0002572 a owl:Class ;
     rdfs:label "SchlenkTube"@en ;
     rdfs:subClassOf obo:OBI_0000968 ;
-    skos:altLabel "Schlenk flask"@en ;
+    skos:altLabel "SchlenkFlask"@en ;
     skos:definition "A piece of apparatus used as a reaction vessel in air-sensitive chemistry. It is made of glass and has a side arm fitted with a PTFE or ground glass stopcock which allows the vessel to be evacuated or filled with gas (e.g. nitrogen or argon).[CHMO]"@en ;
     mds:hasStudyStage "Synthesis",
         "Tool" ;
@@ -462,7 +461,7 @@ obo:CHMO_0002787 a owl:Class ;
 obo:CHMO_0002826 a owl:Class ;
     rdfs:label "Dean-Starkapparatus"@en ;
     rdfs:subClassOf mds:ReactionVesselAttachment ;
-    skos:altLabel "Dean-Stark condenser"@en ;
+    skos:altLabel "Dean-StarkCondenser"@en ;
     skos:definition "A device used to collect and separate water from a reaction mixture by condensation. [Wikipedia]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions ;
@@ -488,8 +487,7 @@ obo:CHMO_0002858 a owl:Class ;
     rdfs:label "DiasteromericRatio"@en ;
     rdfs:subClassOf obo:BFO_0000145 ;
     skos:altLabel "DR"@en ;
-    skos:definition "The ratio of the percentage of one diastereomer in a mixture to that of the other.[CHMO]"@en,
-        "This is defined by analogy with enantiomeric ratio as the ratio of the percentage of one diastereoisomer in a mixture to that of the other [IUPAC]. "@en ;
+    skos:definition "The ratio of the percentage of one diastereomer in a mixture to that of the other.[CHMO]"@en ;
     mds:hasStudyStage "Synthesis" ;
     mds:inDomain mdsdom:Reactions ;
     cco:ont00001754 "https://doi.org/10.1351/goldbook.D01681"@en .
@@ -498,8 +496,7 @@ obo:CHMO_0002859 a owl:Class ;
     rdfs:label "EnantiomericRatio"@en ;
     rdfs:subClassOf obo:BFO_0000145 ;
     skos:altLabel "ER"@en ;
-    skos:definition "The ratio of the percentage of one enantiomer in a mixture to that of the other e.g.70(+):30(-). [IUPAC]"@en,
-        "The ratio of the percentage of one enantiomer in a mixture to that of the other.[CHMO]"@en ;
+    skos:definition "The ratio of the percentage of one enantiomer in a mixture to that of the other.[CHMO]"@en ;
     mds:hasStudyStage "Synthesis" ;
     mds:inDomain mdsdom:Reactions ;
     cco:ont00001754 "https://doi.org/10.1351/goldbook.E02075"@en .
@@ -664,7 +661,7 @@ mds:AnalyticalTechnique a owl:Class ;
 mds:AuthenticStandard a owl:Class ;
     rdfs:label "AuthenticStandard"@en ;
     rdfs:subClassOf cco:ont00000323 ;
-    skos:altLabel "Authentic Standard Artifact Function" ;
+    skos:altLabel "AuthenticStandardArtifactFunction" ;
     skos:definition "An artifact function that inheres in an analysis process in a which an artifact (a compound) is used as an authentic standard to the analysis."@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions .
@@ -701,8 +698,8 @@ mds:CASCode a owl:Class ;
     rdfs:label "CASCode" ;
     rdfs:subClassOf mds:CodeIdentifier ;
     skos:altLabel "CAS",
-        "CAS Code",
-        "Chemical Abstract Services Code" ;
+        "CASCode",
+        "ChemicalAbstractServicesCode" ;
     skos:definition "Numeric identifier assigned to a specific chemical substance by the Chemical Abstracts Services" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -713,10 +710,8 @@ mds:CASCode a owl:Class ;
 mds:CASNumber a owl:Class ;
     rdfs:label "CASNumber"@en ;
     rdfs:subClassOf cco:ont00000649 ;
-    skos:altLabel "Chemical Abstract Service Number"@en,
-        "ChemicalAbstractServiceNumber"@en ;
-    skos:definition "A unique and systematic identifier for molecules assigned and maintained by Chemical Abstracts Service (CAS)"@en,
-        "A unique and systematic identifier for molecules assigned and maintained by Chemical Abstracts Service (CAS)."@en ;
+    skos:altLabel "ChemicalAbstractServiceNumber"@en ;
+    skos:definition "A unique and systematic identifier for molecules assigned and maintained by Chemical Abstracts Service (CAS)."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:Formulation,
         mdsdom:Reactions ;
@@ -737,7 +732,7 @@ mds:CCDCID a owl:Class ;
 mds:CHMO_ID a owl:Class ;
     rdfs:label "CHMO_ID" ;
     rdfs:subClassOf cco:ont00000649 ;
-    skos:altLabel "Chemical Methods Ontology"@en ;
+    skos:altLabel "ChemicalMethodsOntology"@en ;
     skos:definition "A unique identifier for an analysis built by RSC Chemical Methods Ontology ID"@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:Reactions ;
@@ -746,8 +741,8 @@ mds:CHMO_ID a owl:Class ;
 mds:COA a owl:Class ;
     rdfs:label "COA" ;
     rdfs:subClassOf mds:Safety ;
-    skos:altLabel "Certificate of Analysis",
-        "Quality Certificate" ;
+    skos:altLabel "CertificateOfAnalysis",
+        "QualityCertificate" ;
     skos:definition "Certificate of Analysis that confirms the quality and purity of a specific batch of a chemical" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -758,8 +753,7 @@ mds:COA a owl:Class ;
 mds:CXSMILES a owl:Class ;
     rdfs:label "CXSMILES"@en ;
     rdfs:subClassOf cco:ont00000077 ;
-    skos:altLabel "ChemAxon Extended Simplified Molecular Input Line Entry System"@en,
-        "ChemAxonExtendedSimplifiedMolecularInputLineEntrySystem"@en ;
+    skos:altLabel "ChemAxonExtendedSimplifiedMolecularInputLineEntrySystem"@en ;
     skos:definition "Chemaxon Extended SMILES/SMARTS is used for storing special features of the molecules after the SMILES string."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Formulation,
@@ -798,7 +792,7 @@ mds:ChEMBLIdentifier a owl:Class ;
 mds:ChemSpiderIdentifier a owl:Class ;
     rdfs:label "ChemSpiderIdentifier"@en ;
     rdfs:subClassOf cco:ont00000649 ;
-    skos:altLabel "ChemSpider ID"@en ;
+    skos:altLabel "ChemSpiderID"@en ;
     skos:definition "a ChemSpider Identifier is a non-name identifier that the ChemSpider database used to uniquely identify compounds in the database." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:Reactions .
@@ -818,8 +812,7 @@ mds:ChemicalFormula a owl:Class ;
     rdfs:subClassOf obo:BFO_0000019,
         cco:ont00000686 ;
     skos:altLabel "MolecularFormula" ;
-    skos:definition "A chemical formula is a set of chemical symbols showing the elements present in a compound and their relative proportions.",
-        "Represents the types and relative numbers of atoms in a chemical substance. Ex: H2O, NaCl" ;
+    skos:definition "A chemical formula is a set of chemical symbols showing the elements present in a compound and their relative proportions." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:EnerMat,
         mdsdom:Formulation,
@@ -828,8 +821,8 @@ mds:ChemicalFormula a owl:Class ;
 mds:ChemicalName a owl:Class ;
     rdfs:label "ChemicalName" ;
     rdfs:subClassOf mds:MaterialName ;
-    skos:altLabel "Chemical Name",
-        "Substance Name" ;
+    skos:altLabel "ChemicalName",
+        "SubstanceName" ;
     skos:definition "Name used commonly to identify the chemical" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -853,7 +846,7 @@ mds:ChemicalSubstance a owl:Class ;
     rdfs:subClassOf obo:CHEBI_59999 ;
     owl:equivalentClass obo:CHEBI_59999 ;
     skos:altLabel "Chemical",
-        "Chemical Substance" ;
+        "ChemicalSubstance" ;
     skos:definition "Defined at https://www.ebi.ac.uk/chebi/CHEBI:59999. A chemical substance is a portion of matter of constant composition, composed of molecular entities of the same type or of different types." ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -906,9 +899,7 @@ mds:Concentration a owl:Class ;
         cco:ont00000845,
         cco:ont00000958 ;
     skos:altLabel "Concentration" ;
-    skos:definition "the abundance of a constituent divided by the total volume of a mixture",
-        "The amount of solute per unit volume or mass of a solvent."@en,
-        "the abundance of a constituent divided by the total volume of a mixture. The amount of solute per unit volume or mass of a solvent."@en ;
+    skos:definition "the abundance of a constituent divided by the total volume of a mixture. The amount of solute per unit volume or mass of a solvent."@en ;
     mds:hasStudyStage "Formulation" ;
     mds:inDomain mdsdom:Formulation,
         mdsdom:Reactions .
@@ -934,7 +925,7 @@ mds:ConstantVoltage a owl:Class ;
 mds:ContinuousFlow a owl:Class ;
     rdfs:label "ContinuousFlow"@en ;
     rdfs:subClassOf mds:ChemicalReaction ;
-    skos:altLabel "Flow Chemistry"@en ;
+    skos:altLabel "FlowChemistry"@en ;
     skos:definition "A continuous flow is a chemical reaction that runs in a continuous flowing stream rather than in batch production. [Wikipedia]"@en ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:Reactions ;
@@ -945,8 +936,7 @@ mds:ContinuousStirredTankReactor a owl:Class ;
     rdfs:subClassOf mds:ReactionVessel,
         cco:ont00000581 ;
     skos:altLabel " " ;
-    skos:definition "A continuous stirred tank reactor is a vessel where inputs flow in and products flow out simultaneously during the reaction. [Mettler Toledo]"@en,
-        "A reactor where reactants are continuously and uniformly mixed, maintaining a constant composition throughout the vessel, with inflow and outflow at steady state. [Wikipedia]"@en ;
+    skos:definition "A continuous stirred tank reactor is a vessel where inputs flow in and products flow out simultaneously during the reaction. [Mettler Toledo]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions ;
     cco:ont00001754 "https://en.wikipedia.org/wiki/Continuous_stirred-tank_reactor"@en,
@@ -955,7 +945,7 @@ mds:ContinuousStirredTankReactor a owl:Class ;
 mds:CopperTube a owl:Class ;
     rdfs:label "CopperTube"@en ;
     rdfs:subClassOf afe:AFE_0000718 ;
-    skos:altLabel "Copper Tubing"@en ;
+    skos:altLabel "CopperTubing"@en ;
     skos:definition "A tubing with a high level of corrosion resistance. [Wikipedia]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions ;
@@ -985,9 +975,9 @@ mds:Dataset a owl:Class ;
 mds:DateEntered a owl:Class ;
     rdfs:label "DateEntered" ;
     rdfs:subClassOf mds:Date ;
-    skos:altLabel "Date Entered",
-        "Entry Date",
-        "Received Date" ;
+    skos:altLabel "DateEntered",
+        "EntryDate",
+        "ReceivedDate" ;
     skos:definition "The date the material was first added to the inventory system or received by the laboratory" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1015,7 +1005,7 @@ mds:DistanceToVessel a owl:Class ;
 mds:DryAluminumPlate a owl:Class ;
     rdfs:label "DryAluminumPlate"@en ;
     rdfs:subClassOf cco:ont00000581 ;
-    skos:altLabel "Hot plate" ;
+    skos:altLabel "HotPlate" ;
     skos:definition "A dry aluminum plate is a tool used to control the temperature of a reaction mixture. " ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions .
@@ -1088,9 +1078,9 @@ mds:EmpiricalFormula a owl:Class ;
 mds:EmptyBottleDate a owl:Class ;
     rdfs:label "EmptyBottleDate" ;
     rdfs:subClassOf mds:Date ;
-    skos:altLabel "Date Emptied",
-        "Date Last Used",
-        "Empty Bottle Date" ;
+    skos:altLabel "DateEmptied",
+        "DateLastUsed",
+        "EmptyBottleDate" ;
     skos:definition "The date the container the substance is held in becomes empty or effectively empty." ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1109,8 +1099,8 @@ mds:EvacuateBackfill a owl:Class ;
 mds:ExperimentDate a owl:Class ;
     rdfs:label "ExperimentDate" ;
     rdfs:subClassOf mds:Date ;
-    skos:altLabel "Experiment Date",
-        "Run Date" ;
+    skos:altLabel "ExperimentDate",
+        "RunDate" ;
     skos:definition "The date the experiment was ran" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1133,9 +1123,9 @@ mds:Experimenter a owl:Class ;
 mds:ExpirationDate a owl:Class ;
     rdfs:label "ExpirationDate" ;
     rdfs:subClassOf mds:Date ;
-    skos:altLabel "Expiration Date",
-        "Expiry Date",
-        "Use By Date" ;
+    skos:altLabel "ExpirationDate",
+        "ExpiryDate",
+        "UseByDate" ;
     skos:definition "The date on the contained after which the chemical should not be used" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1147,9 +1137,9 @@ mds:Facility a owl:Class ;
     rdfs:label "Facility" ;
     rdfs:subClassOf cco:ont00000192 ;
     owl:equivalentClass mds:ResearchFacility ;
-    skos:altLabel "Lab Facility",
+    skos:altLabel "LabFacility",
         "Laboratory",
-        "Research Group" ;
+        "ResearchGroup" ;
     skos:definition "The specific laboratory or research group that owns the material" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1178,7 +1168,7 @@ mds:FlowRate a owl:Class ;
 mds:FluorinatedEthylenePropyleneTube a owl:Class ;
     rdfs:label "FluorinatedEthylenePropyleneTube"@en ;
     rdfs:subClassOf afe:AFE_0000718 ;
-    skos:altLabel "FEP Tubing"@en ;
+    skos:altLabel "FEPTubing"@en ;
     skos:definition "A flexible, chemically inert tubing with good optical clarity, biocompatible and ideal for low-pressure microfluidics. [Elve Flow]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions ;
@@ -1204,7 +1194,7 @@ mds:GasAdapter a owl:Class ;
 mds:GlassTube a owl:Class ;
     rdfs:label "GlassTube"@en ;
     rdfs:subClassOf afe:AFE_0000718 ;
-    skos:altLabel "Glass Tubing"@en ;
+    skos:altLabel "GlassTubing"@en ;
     skos:definition "A heat and chemical resistant tubing, used to connect lab equipment and transport fluids or gases. [Fisher Scientific]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions ;
@@ -1222,7 +1212,7 @@ mds:GloveBag a owl:Class ;
 mds:Glovebox a owl:Class ;
     rdfs:label "Glovebox"@en ;
     rdfs:subClassOf cco:ont00000453 ;
-    skos:altLabel "dry box" ;
+    skos:altLabel "DryBox" ;
     skos:definition "A glovebox is an environment control system that eliminates oxygen & moisture."@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions .
@@ -1239,8 +1229,8 @@ mds:HalogenLamp a owl:Class ;
 mds:Hazard a owl:Class ;
     rdfs:label "Hazard" ;
     rdfs:subClassOf mds:Safety ;
-    skos:altLabel "Hazard Classification",
-        "Safety Hazard" ;
+    skos:altLabel "HazardClassification",
+        "SafetyHazard" ;
     skos:definition "The hazard classification usually derived from the safety data sheet" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1260,7 +1250,7 @@ mds:HierarchicalEditingLanuageForMacromolecules a owl:Class ;
 mds:IUPACName a owl:Class ;
     rdfs:label "IUPACName"@en ;
     rdfs:subClassOf cco:ont00000003 ;
-    skos:altLabel "International Union of Pure and Applied Chemistry"@en ;
+    skos:altLabel "InternationalUnionOfPureAndAppliedChemistry"@en ;
     skos:definition "The unique and systematic chemical name for a compound maintained by the International Union of Pure and Applied Chemistry (IUPAC)"@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Reactions ;
@@ -1279,11 +1269,9 @@ mds:Illumination a owl:Class ;
 mds:InChI a owl:Class ;
     rdfs:label "InChI" ;
     rdfs:subClassOf cco:ont00000077 ;
-    skos:altLabel "International Chemical Identifiers"@en,
-        "InternationalChemicalIdentifiers"@en ;
+    skos:altLabel "InternationalChemicalIdentifiers"@en ;
     skos:definition " ",
-        " The International Chemical Identifier (InChI)is a textual identifier for chemical substances, designed to provide a standard way to encode molecular information and to facilitate the search for such information in databases and on the web. [Wikipedia]"@en,
-        "The International Chemical Identifier (InChI)is a textual identifier for chemical substances, designed to provide a standard way to encode molecular information and to facilitate the search for such information in databases and on the web. [Wikipedia]"@en ;
+        " The International Chemical Identifier (InChI)is a textual identifier for chemical substances, designed to provide a standard way to encode molecular information and to facilitate the search for such information in databases and on the web. [Wikipedia]"@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Formulation,
         mdsdom:Reactions ;
@@ -1292,10 +1280,8 @@ mds:InChI a owl:Class ;
 mds:InChIKey a owl:Class ;
     rdfs:label "InChIKey" ;
     rdfs:subClassOf cco:ont00000077 ;
-    skos:altLabel "International Chemical Identifiers Key"@en,
-        "InternationalChemicalIdentifiersKey"@en ;
-    skos:definition "The condensed, 27 character InChIKey is a hashed version of the full InChI (using the SHA-256 algorithm), designed to allow for easy web searches of chemical compounds"@en,
-        "The condensed, 27 character InChIKey is a hashed version of the full InChI (using the SHA-256 algorithm), designed to allow for easy web searches of chemical compounds."@en ;
+    skos:altLabel "InternationalChemicalIdentifiersKey"@en ;
+    skos:definition "The condensed, 27 character InChIKey is a hashed version of the full InChI (using the SHA-256 algorithm), designed to allow for easy web searches of chemical compounds."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Formulation,
         mdsdom:Reactions ;
@@ -1304,10 +1290,10 @@ mds:InChIKey a owl:Class ;
 mds:InitialVolume a owl:Class ;
     rdfs:label "InitialVolume" ;
     rdfs:subClassOf cco:ont00001294 ;
-    skos:altLabel "Initial volume of mass",
-        "Original Volume",
+    skos:altLabel "InitialVolumeOfMass",
+        "OriginalVolume",
         "Quantity",
-        "Volume Amount" ;
+        "VolumeAmount" ;
     skos:definition "The original quantity of the material when it was first received measured in some unit of volume" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1327,7 +1313,7 @@ mds:InputAddition a owl:Class ;
 mds:InternalStandard a owl:Class ;
     rdfs:label "InternalStandard"@en ;
     rdfs:subClassOf cco:ont00000323 ;
-    skos:altLabel "Internal Standard Artifact Function" ;
+    skos:altLabel "InternalStandardArtifactFunction" ;
     skos:definition "An artifact function that inheres in an analysis process in which an artifact (a compound) is used as an internal standard to the analysis."@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions .
@@ -1344,10 +1330,10 @@ mds:LightEmittingDiode a owl:Class ;
 mds:LotNumber a owl:Class ;
     rdfs:label "LotNumber" ;
     rdfs:subClassOf cco:ont00001309 ;
-    skos:altLabel "Batch Number",
-        "Lot No.",
-        "Lot Num",
-        "Lot Number" ;
+    skos:altLabel "BatchNumber",
+        "LotNo.",
+        "LotNum",
+        "LotNumber" ;
     skos:definition "The unique batch number assigned by the manufacturer" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1360,7 +1346,7 @@ mds:MSDS a owl:Class ;
     rdfs:subClassOf mds:Safety ;
     skos:altLabel "MSDS",
         "MaterialSafetyDataSheet",
-        "Safety Data Sheet" ;
+        "SafetyDataSheet" ;
     skos:definition "Material Safety Data Sheet provides comprehensive information about a hazardous chemical, focusing on safety and emergency handling" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1371,7 +1357,7 @@ mds:MSDS a owl:Class ;
 mds:MassSpectrometryMeasurement a owl:Class ;
     rdfs:label "MassSpectrometryMeasurement"@en ;
     rdfs:subClassOf mds:AnalyticalResult ;
-    skos:altLabel "MS Measurement"@en ;
+    skos:altLabel "MSMeasurement"@en ;
     skos:definition "A mass spectrometry measurement representing the mass-to-charge ratio of ions resulting from a mass spec analytical technique."@en ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:Reactions .
@@ -1379,8 +1365,8 @@ mds:MassSpectrometryMeasurement a owl:Class ;
 mds:MaterialCode a owl:Class ;
     rdfs:label "MaterialCode" ;
     rdfs:subClassOf mds:CodeIdentifier ;
-    skos:altLabel "Inventory ID",
-        "Material Code" ;
+    skos:altLabel "InventoryID",
+        "MaterialCode" ;
     skos:definition "Name to identify the material in the Live Chemical Inventory" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1476,9 +1462,8 @@ mds:ParticleSize a owl:Class ;
     rdfs:subClassOf mds:AnalysisResult,
         mds:Size ;
     skos:altLabel "",
-        "Particle Size" ;
-    skos:definition "The measured or specified size of the primary particles",
-        "An analysis result representing the characteristic dimension of a particle determined from image analysis or measurement."@en ;
+        "ParticleSize" ;
+    skos:definition "An analysis result representing the characteristic dimension of a particle determined from image analysis or measurement."@en ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
         "Result",
@@ -1498,7 +1483,7 @@ mds:PeakWavelength a owl:Class ;
 mds:PerfluoroalkoxyTube a owl:Class ;
     rdfs:label "PerfluoroalkoxyTube"@en ;
     rdfs:subClassOf afe:AFE_0000718 ;
-    skos:altLabel "PFA Tubing"@en ;
+    skos:altLabel "PFATubing"@en ;
     skos:definition "A chemically resistant tubing, durable at high temperatures, ideal for transporting corrosive chemicals without degradation or contamination. [Fluorotherm]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions ;
@@ -1507,9 +1492,9 @@ mds:PerfluoroalkoxyTube a owl:Class ;
 mds:PhysicalState a owl:Class ;
     rdfs:label "PhysicalState" ;
     rdfs:subClassOf mds:PhysicalProperty ;
-    skos:altLabel "Physical State",
+    skos:altLabel "PhysicalState",
         "State",
-        "State of Matter" ;
+        "StateOfMatter" ;
     skos:definition "The state of matter the material is being used in" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1547,7 +1532,7 @@ mds:PolyMethylMethacrylate a owl:Class ;
 mds:PolydimethylsiloxaneTube a owl:Class ;
     rdfs:label "PolydimethylsiloxaneTube"@en ;
     rdfs:subClassOf afe:AFE_0000718 ;
-    skos:altLabel "PDMS Tubing"@en ;
+    skos:altLabel "PDMSTubing"@en ;
     skos:definition "A thermally stable, chemically inert, and optically transparent material valued for its biocompatibility. [Daken Chemical]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions ;
@@ -1556,7 +1541,7 @@ mds:PolydimethylsiloxaneTube a owl:Class ;
 mds:PolytetrafluoroethyleneTube a owl:Class ;
     rdfs:label "PolytetrafluoroethyleneTube"@en ;
     rdfs:subClassOf afe:AFE_0000718 ;
-    skos:altLabel "PTFE Tubing"@en ;
+    skos:altLabel "PTFETubing"@en ;
     skos:definition "A tubing material resistant to heat and corrosion, with high dielectric strength and low surface friction. [Poly Fluro LTD]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions ;
@@ -1612,8 +1597,7 @@ mds:PressureSetpoint a owl:Class ;
         cco:ont00000544 ;
     skos:altLabel "",
         " " ;
-    skos:definition "A pressure setpoint is a desired, target, or designated pressure of a reaction that is set in a device that controls the pressure."@en,
-        "A pressure setpoint is a desired, target, or designated pressure of a system that is set in a device that controls the pressure. In a chemical reaction or synthesis, pressure is either the ambient atmospheric pressure or pre-defined. "@en ;
+    skos:definition "A pressure setpoint is a desired, target, or designated pressure of a system that is set in a device that controls the pressure. In a chemical reaction or synthesis, pressure is either the ambient atmospheric pressure or pre-defined. "@en ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:Formulation,
         mdsdom:Reactions .
@@ -1632,8 +1616,7 @@ mds:Product a owl:Class ;
     rdfs:subClassOf cco:ont00001084 ;
     skos:altLabel "",
         " " ;
-    skos:definition "A product is a portion of processed material that is formed during a chemical reaction. [IUPAC]"@en,
-        "In a chemical reaction, a product is a portion of processed material that is formed during a chemical reaction whether intentional or not. [IUPAC]"@en ;
+    skos:definition "In a chemical reaction, a product is a portion of processed material that is formed during a chemical reaction whether intentional or not. [IUPAC]"@en ;
     mds:hasStudyStage "Sample",
         "Synthesis" ;
     mds:inDomain mdsdom:Formulation,
@@ -1643,7 +1626,7 @@ mds:Product a owl:Class ;
 mds:ProteinDataBankIdentifier a owl:Class ;
     rdfs:label "ProteinDataBankIdentifier"@en ;
     rdfs:subClassOf cco:ont00000853 ;
-    skos:altLabel "PDB ID"@en ;
+    skos:altLabel "PDBID"@en ;
     skos:definition "The Protein Data Bank Identifier is a unique, four-character alphanumeric code that identifies a specific 3D molecular structure of a protein, nucleic acid, or complex within the Protein Data Bank"@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:Reactions ;
@@ -1652,7 +1635,7 @@ mds:ProteinDataBankIdentifier a owl:Class ;
 mds:PubChemCompoundIdentifier a owl:Class ;
     rdfs:label "PubChemCompoundIdentifier"@en ;
     rdfs:subClassOf cco:ont00000649 ;
-    skos:altLabel "pubChem CID"@en ;
+    skos:altLabel "PubChemCID"@en ;
     skos:definition "A PubChem Compound Identifier is an identifier used by PubChem uniquely assigned to all of the compounds and substances in the PubChem database."@en ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:Reactions .
@@ -1660,7 +1643,7 @@ mds:PubChemCompoundIdentifier a owl:Class ;
 mds:PurchaseDate a owl:Class ;
     rdfs:label "PurchaseDate" ;
     rdfs:subClassOf mds:Date ;
-    skos:altLabel "Purchase Date" ;
+    skos:altLabel "PurchaseDate" ;
     skos:definition "The date the material was purchased" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1680,7 +1663,7 @@ mds:Purge a owl:Class ;
 mds:QuartzTube a owl:Class ;
     rdfs:label "QuartzTube"@en ;
     rdfs:subClassOf afe:AFE_0000718 ;
-    skos:altLabel "Quartz Tubing"@en ;
+    skos:altLabel "QuartzTubing"@en ;
     skos:definition "A material with high thermal stability, chemical resistance, and optical clarity, ideal for diverse laboratory applications. [MRC]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions ;
@@ -1689,8 +1672,7 @@ mds:QuartzTube a owl:Class ;
 mds:RInChI a owl:Class ;
     rdfs:label "RInChI"@en ;
     rdfs:subClassOf cco:ont00000077 ;
-    skos:altLabel "Reaction International Chemical Identifiers"@en,
-        "ReactionInternationalChemicalIdentifiers"@en ;
+    skos:altLabel "ReactionInternationalChemicalIdentifiers"@en ;
     skos:definition "InChI notation for reactions. [IUPAC]"@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Formulation,
@@ -1755,8 +1737,7 @@ mds:ReactionNote a owl:Class ;
     rdfs:subClassOf cco:ont00000958 ;
     skos:altLabel "",
         " " ;
-    skos:definition "Reaction notes largely pertain to safety considerations"@en,
-        "Reaction notes largely pertain to safety considerations."@en ;
+    skos:definition "Reaction notes largely pertain to safety considerations."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Formulation,
         mdsdom:Reactions ;
@@ -1778,10 +1759,7 @@ mds:ReactionPressure a owl:Class ;
         cco:ont00000380 ;
     skos:altLabel "",
         " " ;
-    skos:definition "A reaction pressure is a pressure set within a reaction environment and glassware under a chemical reaction."@en,
-        "A reaction pressure is the pressure during a chemical reaction process inside the reaction glassware inheres by the reaction environment."@en,
-        "A reaction pressure is the pressure measured during a chemical reaction process inside the reaction glassware. It is inhered by the reaction environment. This can be the pressure maintained or set during a chemical reaction."@en,
-        "The pressure maintained during a chemical reaction."@en ;
+    skos:definition "The pressure maintained during a chemical reaction."@en ;
     mds:hasStudyStage "Process",
         "Synthesis" ;
     mds:inDomain mdsdom:Formulation,
@@ -1874,8 +1852,7 @@ mds:ReactionWorkup a owl:Class ;
 mds:Reagent a owl:Class ;
     rdfs:label "Reagent"@en ;
     rdfs:subClassOf cco:ont00000323 ;
-    skos:altLabel "Reagent Artifact Function",
-        "ReagentArtifactFunction" ;
+    skos:altLabel "ReagentArtifactFunction" ;
     skos:definition "A reagent artifact function inheres in a chemical reaction process in which an artifact (a compound) is used as a reagent."@en ;
     mds:hasStudyStage "Formulation",
         "Synthesis" ;
@@ -1904,7 +1881,7 @@ mds:RiskLevel a owl:Class ;
     rdfs:label "RiskLevel" ;
     rdfs:subClassOf mds:Safety ;
     skos:altLabel "Risk",
-        "Risk Level" ;
+        "RiskLevel" ;
     skos:definition "International assessment score of the risk posed by the material often based on the hazard, quantity, and handling procedures" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -1915,7 +1892,7 @@ mds:RiskLevel a owl:Class ;
 mds:SMILES a owl:Class ;
     rdfs:label "SMILES"@en ;
     rdfs:subClassOf cco:ont00000077 ;
-    skos:altLabel "Simplified Molecular Input Line Entry System"@en ;
+    skos:altLabel "SimplifiedMolecularInputLineEntrySystem"@en ;
     skos:definition "The simplified molecular input line entry system, or SMILES, is a line notation for molecules. SMILES strings include connectivity but do not include 2D or 3D coordinates."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Reactions ;
@@ -1978,7 +1955,7 @@ mds:SideProduct a owl:Class ;
 mds:SiliconTube a owl:Class ;
     rdfs:label "SiliconTube"@en ;
     rdfs:subClassOf afe:AFE_0000718 ;
-    skos:altLabel "Silicon Tubing"@en ;
+    skos:altLabel "SiliconTubing"@en ;
     skos:definition "A durable, chemically resistant tubing suitable for transporting fluids, gases, or powders in extreme temperatures and harsh environments. [ETOL]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions ;
@@ -2006,7 +1983,7 @@ mds:Sparging a owl:Class ;
 mds:SteelTube a owl:Class ;
     rdfs:label "SteelTube"@en ;
     rdfs:subClassOf afe:AFE_0000718 ;
-    skos:altLabel "Steel Tubing"@en ;
+    skos:altLabel "SteelTubing"@en ;
     skos:definition "A metal alloy primarily composed of iron and carbon, known for its strength, durability, and versatility. [Hydrogrand]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions ;
@@ -2023,7 +2000,7 @@ mds:StirringRate a owl:Class ;
 mds:TeflonAmorphousFluoropolymersTube a owl:Class ;
     rdfs:label "TeflonAmorphousFluoropolymersTube"@en ;
     rdfs:subClassOf afe:AFE_0000718 ;
-    skos:altLabel "Teflon AF Tubing"@en ;
+    skos:altLabel "TeflonAFTubing"@en ;
     skos:definition "A highly permeable, chemically resistant tubing with high optical clarity and low refractive index. [Biogeneral]"@en ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Reactions ;
@@ -2076,7 +2053,7 @@ mds:Thermoset a owl:Class ;
 mds:TotalIonChromatogramNegative a owl:Class ;
     rdfs:label "TotalIonChromatogramNegative"@en ;
     rdfs:subClassOf obo:CHMO_0002389 ;
-    skos:altLabel "TIC Negative"@en ;
+    skos:altLabel "TICNegative"@en ;
     skos:definition "A chromatogram representing the total ion current over time generated exclusively from ions detected in the negative ionization mode during a mass spectrometry analysis."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Reactions .
@@ -2084,7 +2061,7 @@ mds:TotalIonChromatogramNegative a owl:Class ;
 mds:TotalIonChromatogramPositive a owl:Class ;
     rdfs:label "TotalIonChromatogramPositive"@en ;
     rdfs:subClassOf obo:CHMO_0002389 ;
-    skos:altLabel "TIC Positive"@en ;
+    skos:altLabel "TICPositive"@en ;
     skos:definition "A chromatogram representing the total ion current over time generated exclusively from ions detected in the positive ionization mode during a mass spectrometry analysis."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Reactions .
@@ -2092,7 +2069,7 @@ mds:TotalIonChromatogramPositive a owl:Class ;
 mds:UniProtIdentifier a owl:Class ;
     rdfs:label "UniProtIdentifier"@en ;
     rdfs:subClassOf cco:ont00000853 ;
-    skos:altLabel "UniProt ID"@en ;
+    skos:altLabel "UniProtID"@en ;
     skos:definition "UniProt is a freely accessible database of protein sequence and functional information, many entries being derived from genome sequencing projects."@en ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:Reactions ;
@@ -2136,7 +2113,7 @@ mds:WaterBath a owl:Class ;
 mds:Workup a owl:Class ;
     rdfs:label "Workup"@en ;
     rdfs:subClassOf cco:ont00000323 ;
-    skos:altLabel "Workup Artifact Function" ;
+    skos:altLabel "WorkupArtifactFunction" ;
     skos:definition "A workup artifact function inheres in a workup process in which an artifact (a compound) is used in the workup process."@en ;
     mds:hasStudyStage "Synthesis" ;
     mds:inDomain mdsdom:Reactions .
@@ -2179,8 +2156,7 @@ cco:ont00000267 a owl:Class ;
         mdsdom:Reactions .
 
 cco:ont00000808 a owl:Class ;
-    rdfs:label "Reactant Artifact Function"@en,
-        "ReactantArtifactFunction"@en ;
+    rdfs:label "ReactantArtifactFunction"@en ;
     rdfs:subClassOf cco:ont00000791 ;
     skos:altLabel "Reactant",
         "ReactantArtifactFunction"@en ;
@@ -2268,7 +2244,7 @@ mds:Compound a owl:Class ;
 mds:LabNote a owl:Class ;
     rdfs:label "LabNote" ;
     rdfs:subClassOf cco:ont00001002 ;
-    skos:altLabel "Lab Note",
+    skos:altLabel "LabNote",
         "Observations",
         "Remarks" ;
     skos:definition "Any general remarks, specific instructions or observations about the material" ;
@@ -2282,11 +2258,9 @@ mds:LabNote a owl:Class ;
 mds:Location a owl:Class ;
     rdfs:label "Location" ;
     rdfs:subClassOf obo:BFO_0000029 ;
-    skos:altLabel "Physical Location",
-        "Storage Location" ;
-    skos:definition "Spatial position or region occupied by a Physical Entity or where a Process occurs.",
-        "Spatial position or region occupied by a Physical Entity or where a Process occurs. The precise physical location for easy retrieval and emergency response.",
-        "The precise physical location for easy retrieval and emergency response" ;
+    skos:altLabel "PhysicalLocation",
+        "StorageLocation" ;
+    skos:definition "Spatial position or region occupied by a Physical Entity or where a Process occurs." ;
     skos:exactMatch mds:Location ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -2436,9 +2410,9 @@ obo:CHMO_0000470 a owl:Class ;
 mds:Safety a owl:Class ;
     rdfs:label "Safety"@en ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Health and Safety Info",
-        "Safety Info",
-        "Safety Information" ;
+    skos:altLabel "HealthAndSafetyInfo",
+        "SafetyInfo",
+        "SafetyInformation" ;
     skos:definition "An Information Content Entity that details the potential for harm of a substance to human life and health and how to minimize the risk when working with that substance" ;
     mds:hasStudyStage "Formulation",
         "MaterialsProcessing",
@@ -2449,10 +2423,10 @@ mds:Safety a owl:Class ;
 cco:ont00000077 a owl:Class ;
     rdfs:label "CodeIdentifier"@en ;
     rdfs:subClassOf cco:ont00000649 ;
-    skos:altLabel "Code ID"@en,
+    skos:altLabel "CodeID"@en,
         "CodeIdentifier"@en,
-        "ID Code"@en,
-        "Identifier Code"@en ;
+        "IDCode"@en,
+        "IdentifierCode"@en ;
     skos:definition "A Non-Name Identifier that consists of a string of characters that was created and assigned according to an encoding system such that metadata can be derived from the identifier."@en ;
     skos:exactMatch cco:ont00000077 ;
     mds:inDomain mdsdom:EnerMat,

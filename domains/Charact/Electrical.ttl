@@ -12,14 +12,14 @@
 mds:ActOfElectronicComponentInstallation a owl:Class ;
     rdfs:label "ActOfElectronicComponentInstallation" ;
     rdfs:subClassOf mds:ActOfCircuitBoardRework ;
-    skos:altLabel "Component Installation Act" ;
+    skos:altLabel "ComponentInstallationAct" ;
     skos:definition "An Act Of Circuit Board Rework wherein an Agent uses some combination of Artifacts to add Electronic Components from a Printed Circuit Board." ;
     mds:inDomain mdsdom:Electrical .
 
 mds:ActOfElectronicComponentRemoval a owl:Class ;
     rdfs:label "ActOfElectronicComponentRemoval" ;
     rdfs:subClassOf mds:ActOfCircuitBoardRework ;
-    skos:altLabel "Component Removal Act" ;
+    skos:altLabel "ComponentRemovalAct" ;
     skos:definition "An Act Of Circuit Board Rework wherein an Agent uses some combination of Artifacts to remove Electronic Components from a Printed Circuit Board." ;
     mds:inDomain mdsdom:Electrical .
 
@@ -27,14 +27,14 @@ mds:Capacitance a owl:Class ;
     rdfs:label "Capacitance" ;
     rdfs:comment "This is an electrical analog to cco:Temperature" ;
     rdfs:subClassOf obo:BFO_0000019 ;
-    skos:altLabel "Stored Electrical Energy" ;
+    skos:altLabel "StoredElectricalEnergy" ;
     skos:definition "A Quality that inheres in a bearer in virtue of its electrical energy storage capacity." ;
     mds:inDomain mdsdom:Electrical .
 
 mds:CapacitanceStorageDisposition a owl:Class ;
     rdfs:label "CapacitanceStorageDisposition" ;
     rdfs:subClassOf mds:ElectricalDisposition ;
-    skos:altLabel "Electrical Energy Storage Disposition" ;
+    skos:altLabel "ElectricalEnergyStorageDisposition" ;
     skos:definition "An Electrical Disposition that is realized when an artifact is storing electrical energy via the electric field." ;
     mds:inDomain mdsdom:Electrical .
 
@@ -42,7 +42,7 @@ mds:CapacitorIdentifier a owl:Class ;
     rdfs:label "CapacitorIdentifier" ;
     rdfs:subClassOf cco:ont00000077,
         cco:ont00000292 ;
-    skos:altLabel "Cap ID" ;
+    skos:altLabel "CapID" ;
     skos:definition "An Artifact and Code Identifier that identifies a Capacitor under test an experiment." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:Electrical .
@@ -66,21 +66,21 @@ mds:CellReferenceConstant a owl:Class ;
 mds:CircuitBoardComponentInstallRole a owl:Class ;
     rdfs:label "CircuitBoardComponentInstallRole" ;
     rdfs:subClassOf obo:BFO_0000023 ;
-    skos:altLabel "PCB Component Install Role" ;
+    skos:altLabel "PCBComponentInstallRole" ;
     skos:definition "A Role that inheres in an Agent by virtue of that Agent's responsibilities to specifically add components to a Circuit Board." ;
     mds:inDomain mdsdom:Electrical .
 
 mds:CircuitBoardComponentRemovalRole a owl:Class ;
     rdfs:label "CircuitBoardComponentRemovalRole" ;
     rdfs:subClassOf obo:BFO_0000023 ;
-    skos:altLabel "PCB Component Removal Role" ;
+    skos:altLabel "PCBComponentRemovalRole" ;
     skos:definition "A Role that inheres in an Agent by virtue of that Agent's responsibilities to specifically remove components from a Circuit Board." ;
     mds:inDomain mdsdom:Electrical .
 
 mds:CircuitBoardReworkRole a owl:Class ;
     rdfs:label "CircuitBoardReworkRole" ;
     rdfs:subClassOf obo:BFO_0000023 ;
-    skos:altLabel "PCB Rework Role" ;
+    skos:altLabel "PCBReworkRole" ;
     skos:definition "A Role that inheres in an Agent by virtue of that Agent's responsibilities to add and remove components or otherwise alter a Circuit Board." ;
     mds:inDomain mdsdom:Electrical .
 
@@ -130,7 +130,7 @@ mds:CurrentVoltageData a owl:Class ;
 mds:CurrentVoltageMeasurment a owl:Class ;
     rdfs:label "CurrentVoltageMeasurment" ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "IV Curve",
+    skos:altLabel "IVCurve",
         "Trace" ;
     skos:definition "A current-voltage measurement is a fundamental technique used to characterize the electrical behavior of devices and materials by analyzing the relationship between the voltage applied and the resulting current flow. ." ;
     mds:hasStudyStage "Result" ;
@@ -206,7 +206,7 @@ mds:ElectricPower a owl:Class ;
     rdfs:label "ElectricPower"@en ;
     rdfs:subClassOf mds:ElectricalCharacterization ;
     skos:altLabel "Current-Voltage",
-        "Electrical Power",
+        "ElectricalPower",
         "IV" ;
     skos:definition "A characterization method for solar cells that measures the rate at which electrical energy is transferred by an electric circuit, which is directly proportional to the potential difference across a circuit (V) and the current flowing through it (I)." ;
     mds:hasStudyStage "Characterization",
@@ -379,7 +379,7 @@ mds:MultiLayerCeramicCapacitor a owl:Class ;
 mds:NumberOfCellsPerString a owl:Class ;
     rdfs:label "NumberOfCellsPerString" ;
     rdfs:subClassOf cco:ont00000581 ;
-    skos:altLabel "Segs in Ser" ;
+    skos:altLabel "SegsInSer" ;
     skos:definition "Number of cells in a group of solar panels connected in series in a module." ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:Electrical .
@@ -398,14 +398,11 @@ mds:OpenCircuitVoltage a owl:Class ;
     rdfs:subClassOf mds:AnalyticalResult,
         mds:ElectricalCharacterization,
         mds:Voltage ;
-    skos:altLabel " Voc",
-        "Suns-Voc",
+    skos:altLabel "Suns-Voc",
+        "Voc",
         "VoltageOpenCircuit",
         "voc" ;
-    skos:definition "A characterization method for solar cells that measures the open-circuit voltage (Voc) as a function of incident light intensity, expressed in suns.",
-        "A characterization method for solar cells that measures the open-circuit voltage (Voc) as a function of incident light intensity, expressed in suns. The open circuit voltage measured by a current voltage process. Voltage potential across the postive and negative terminal under irradiation when zero current flows in or out of the terminals.",
-        "The open circuit voltage measured by a current voltage process.",
-        "Voltage potential across the postive and negative terminal under irradiation when zero current flows in or out of the terminals." ;
+    skos:definition "Voltage potential across the postive and negative terminal under irradiation when zero current flows in or out of the terminals." ;
     mds:hasStudyStage "Characterization",
         "Result",
         "Sample",
@@ -417,14 +414,14 @@ mds:OpenCircuitVoltage a owl:Class ;
 mds:PhaseToGroundBreakdownDisposition a owl:Class ;
     rdfs:label "PhasetoGroundBreakdownDisposition"@en ;
     rdfs:subClassOf mds:ElectricalBreakdownDisposition ;
-    skos:altLabel "PtoG Electrical Breakdown"@en ;
+    skos:altLabel "PtoGElectricalBreakdown"@en ;
     skos:definition "An Electrical Breakdown Disposition that is realized when an electrical breakdown occurs during an electrical or electromagnetic process on an artifact which carries energy from an energized source to ground." ;
     mds:inDomain mdsdom:Electrical .
 
 mds:PhaseToPhaseBreakdownDisposition a owl:Class ;
     rdfs:label "PhasetoPhaseBreakdownDisposition"@en ;
     rdfs:subClassOf mds:ElectricalBreakdownDisposition ;
-    skos:altLabel "PtoP Electrical Breakdown"@en ;
+    skos:altLabel "PtoPElectricalBreakdown"@en ;
     skos:definition "An Electrical Breakdown Disposition that is realized when an electrical breakdown occurs during an electrical or electromagnetic process on an artifact which carries energy from an energized source to another energized source." ;
     mds:inDomain mdsdom:Electrical .
 
@@ -444,14 +441,14 @@ mds:PrintedCircuitBoardContactPad a owl:Class ;
             owl:someValuesFrom mds:SolderContactArtifactFunction ],
         obo:BFO_0000024,
         mds:ElectricalConnector ;
-    skos:altLabel "PCB Contact Pad" ;
+    skos:altLabel "PCBContactPad" ;
     skos:definition "An Electrical Connector which is a Fiat Object Part of a Printed Circuit Board that provides a contact for attaching (usually soldering) Electronic Components." ;
     mds:inDomain mdsdom:Electrical .
 
 mds:PrintedCircuitBoardContactPadLocation a owl:Class ;
     rdfs:label "PrintedCircuitBoardContactPadLocation" ;
     rdfs:subClassOf cco:ont00000591 ;
-    skos:altLabel "Contact Pat Location" ;
+    skos:altLabel "ContactPatLocation" ;
     skos:definition "An Artifact Location whose boundaries coincide with a PCB Contact Pad wherein a component is intended to be attached." ;
     mds:inDomain mdsdom:Electrical .
 
@@ -459,7 +456,7 @@ mds:PrintedCircuitBoardContactPadReference a owl:Class ;
     rdfs:label "PrintedCircuitBoardContactPadReference" ;
     rdfs:subClassOf cco:ont00000292,
         cco:ont00000649 ;
-    skos:altLabel "PCB Contact Pad ID, Contact Pad ID" ;
+    skos:altLabel "PCBContactPadID, ContactPadID" ;
     skos:definition "A Non-Name Artifact Identifier that is used to reference a Printed Circuit Board Contact Pad." ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Electrical .
@@ -468,7 +465,7 @@ mds:PrintedCircuitBoardIdentifier a owl:Class ;
     rdfs:label "PrintedCircuitBoardIdentifier" ;
     rdfs:subClassOf cco:ont00000077,
         cco:ont00000292 ;
-    skos:altLabel "PCB ID" ;
+    skos:altLabel "PCBID" ;
     skos:definition "An Artifact and Code Identifier that identifies a PCB that is utilized in an experiment." ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:Electrical .
@@ -510,7 +507,7 @@ mds:SampleResistivity a owl:Class ;
 mds:SampleTotalArea a owl:Class ;
     rdfs:label "SampleTotalArea" ;
     rdfs:subClassOf mds:Sample ;
-    skos:altLabel "Panel Area" ;
+    skos:altLabel "PanelArea" ;
     skos:definition "Total area of the module that a current voltage process is being performed on." ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:Electrical .
@@ -526,7 +523,7 @@ mds:SaturationCurrentDensity a owl:Class ;
 mds:SegmentsPerParallelString a owl:Class ;
     rdfs:label "SegmentsPerParallelString" ;
     rdfs:subClassOf mds:AnalyticalResult ;
-    skos:altLabel "Segs per Par" ;
+    skos:altLabel "SegsPerPar" ;
     skos:definition "Number of cells in a parallel string." ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:Electrical .
@@ -730,7 +727,7 @@ mds:VoltageRatingSpecification a owl:Class ;
             owl:onProperty cco:ont00001808 ;
             owl:someValuesFrom mds:ElectricPotential ],
         cco:ont00000127 ;
-    skos:altLabel "Voltage Breakdown Rating Specification" ;
+    skos:altLabel "VoltageBreakdownRatingSpecification" ;
     skos:definition "A Performance Specification that prescribes the ability of a participant to withstand under a given Electrical Process (stress)." ;
     mds:inDomain mdsdom:Electrical .
 
@@ -781,7 +778,7 @@ mds:Electrode a owl:Class ;
 mds:ElectronicComponent a owl:Class ;
     rdfs:label "ElectronicComponents" ;
     rdfs:subClassOf cco:ont00000995 ;
-    skos:altLabel "Electrical Component" ;
+    skos:altLabel "ElectricalComponent" ;
     skos:definition "A Material Artifact which represent the basic units of electronic circuits and systems." ;
     skos:example "Inductor, Capacitor, Resistor" ;
     mds:inDomain mdsdom:Electrical .
@@ -799,8 +796,7 @@ mds:Humidity a owl:Class ;
     rdfs:subClassOf obo:BFO_0000019,
         cco:Quality ;
     skos:altLabel " " ;
-    skos:definition "A Quality that inheres in an environment depending on the quantity of water vapor in the environment",
-        "A Quality that inheres in an environment depending on the quantity of water vapor in the environment. "@en ;
+    skos:definition "A Quality that inheres in an environment depending on the quantity of water vapor in the environment. "@en ;
     mds:hasStudyStage "Exposure",
         "MaterialsProcessing",
         "Result",
@@ -812,7 +808,7 @@ mds:Humidity a owl:Class ;
 mds:MicroController a owl:Class ;
     rdfs:label "MicroController"@en ;
     rdfs:subClassOf cco:ont00000781 ;
-    skos:altLabel "µC, uC"@en ;
+    skos:altLabel "µC, UC"@en ;
     skos:definition "A Control System that controls the input and output of electrical signals, pulses or flow."@en ;
     mds:hasStudyStage "Tool"@en ;
     mds:inDomain mdsdom:Electrical .
@@ -826,7 +822,7 @@ mds:PrintedCircuitBoard a owl:Class ;
             owl:onProperty obo:BFO_0000178 ;
             owl:someValuesFrom mds:PortionOfMetal ],
         cco:ont00000995 ;
-    skos:altLabel "PCB, Printed Wire Board, PC Board, PWB" ;
+    skos:altLabel "PCB, PrintedWireBoard, PCBoard, PWB" ;
     skos:definition "A Material artifact which is a laminated sandwich structure of conductive and insulating layers, each with a pattern of traces, planes and other features (similar to wires on a flat surface) etched from one or more sheet layers of conductor laminated onto or between sheet layers of a non-conductive substrate" ;
     mds:inDomain mdsdom:Electrical ;
     cco:ont00001754 "https://en.wikipedia.org/wiki/Printed_circuit_board" .
@@ -838,7 +834,7 @@ mds:PrintedCircuitBoardLayer a owl:Class ;
             owl:onProperty obo:BFO_0000176 ;
             owl:someValuesFrom mds:PrintedCircuitBoard ],
         cco:ont00000995 ;
-    skos:altLabel "PCB Layer" ;
+    skos:altLabel "PCBLayer" ;
     skos:definition "A Material Artifact which must be a constituent layer of a Printed Circuit Board." ;
     skos:example "The internal gold layer of a PCB, the top solder mask layer." ;
     mds:inDomain mdsdom:Electrical .
@@ -846,14 +842,14 @@ mds:PrintedCircuitBoardLayer a owl:Class ;
 mds:SolderContactArtifactFunction a owl:Class ;
     rdfs:label "SolderContactArtifactFunction" ;
     rdfs:subClassOf cco:ont00000323 ;
-    skos:altLabel "Solderable Contact Function" ;
+    skos:altLabel "SolderableContactFunction" ;
     skos:definition "An Artifact Function that is realized during events in which an Electronic Component is attached to a PCB Contact Pad, usually via a soldering process." ;
     mds:inDomain mdsdom:Electrical .
 
 mds:VoltageAmplifier a owl:Class ;
     rdfs:label "VoltageAmplifier"@en ;
     rdfs:subClassOf mds:Amplifier ;
-    skos:altLabel "Volt Amp"@en ;
+    skos:altLabel "VoltAmp"@en ;
     skos:definition "An Amplifier that specializes in electrical energy amplification."@en ;
     skos:example "A voltage amplifier that receives a voltage of 25V and outputs a voltage of 200V."@en ;
     mds:hasStudyStage "Tool"@en ;
@@ -868,7 +864,7 @@ mds:aixACCT a owl:Class ;
 mds:ActOfCircuitBoardRework a owl:Class ;
     rdfs:label "ActOfCircuitBoardRework" ;
     rdfs:subClassOf cco:ont00000228 ;
-    skos:altLabel "Act Of Printed Circuit Board Rework, PCB Rework" ;
+    skos:altLabel "ActOfPrintedCircuitBoardRework, PCBRework" ;
     skos:definition "An Planned Act wherein an Agent uses some combination of Artifacts to add or remove Electronic Components from a Printed Circuit Board." ;
     mds:inDomain mdsdom:Electrical .
 
@@ -908,7 +904,7 @@ mds:ElectricalConnector a owl:Class ;
             owl:intersectionOf ( mds:ElectricalConductor [ a owl:Restriction ;
                         owl:onProperty obo:RO_0000085 ;
                         owl:someValuesFrom cco:ont00000162 ] ) ] ;
-    skos:altLabel "Electrical Port, Electrical Interface"@en ;
+    skos:altLabel "ElectricalPort, ElectricalInterface"@en ;
     skos:definition "An Electrical Conductor that provides an interface for another electrical conductor."@en ;
     skos:example "USB port on a laptop, RJ45 (ethernet) port from the wall (not the respective wires)" ;
     mds:inDomain mdsdom:Electrical .

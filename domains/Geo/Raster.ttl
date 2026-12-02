@@ -10,7 +10,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 obo:BFO_0000141 a owl:Class ;
-    rdfs:label "immaterial entity"@en ;
+    rdfs:label "ImmaterialEntity"@en ;
     dc:identifier "028-BFO" ;
     rdfs:subClassOf obo:BFO_0000004 ;
     skos:altLabel "" ;
@@ -53,8 +53,7 @@ mds:containsBand a owl:ObjectProperty ;
     rdfs:domain mds:GeospatialRaster,
         mds:Sensor ;
     rdfs:range mds:Band ;
-    skos:definition "Indicates the band contained by the raster.",
-        "Indicates the band contained by the sensor." ;
+    skos:definition "Indicates the band contained by the raster." ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:Raster .
 
@@ -88,8 +87,7 @@ mds:hasGeospatialBoundingBox a owl:ObjectProperty ;
         mds:GeospatialRaster,
         mds:GeospatialVector ;
     rdfs:range mds:GeospatialRegionBoundingBox ;
-    skos:definition "Indicates the bounding box encapsulated by the geohash.",
-        "Indicates the bounding box encapsulated by the geospatial data." ;
+    skos:definition "Indicates the bounding box encapsulated by the geospatial data." ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PlaceHolder,
         mdsdom:Raster,
@@ -101,8 +99,7 @@ mds:hasOwner a owl:ObjectProperty ;
         mds:GeospatialVector,
         mds:Satellite ;
     rdfs:range mds:Owner ;
-    skos:definition "Indicates the original owner of the data.",
-        "Indicates the owner of the satellite." ;
+    skos:definition "Indicates the original owner of the data." ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:Raster,
         mdsdom:Vector .
@@ -120,8 +117,7 @@ mds:hasSpatialResolution a owl:ObjectProperty ;
     rdfs:domain mds:Band,
         mds:GeospatialRaster ;
     rdfs:range mds:SpatialResolution ;
-    skos:definition "Specifies the spatial resolution of the band.",
-        "Specifies the spatial resolution of the data." ;
+    skos:definition "Specifies the spatial resolution of the data." ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:Raster .
 
@@ -130,8 +126,7 @@ mds:hasTemporalResolution a owl:ObjectProperty ;
     rdfs:domain mds:Band,
         mds:GeospatialRaster ;
     rdfs:range mds:TemporalResolution ;
-    skos:definition "Specifies the temporal resolution of the band.",
-        "Specifies the temporal resolution of the data." ;
+    skos:definition "Specifies the temporal resolution of the data." ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:Raster .
 
@@ -178,7 +173,7 @@ mds:usesSpatialReferenceSystem a owl:ObjectProperty ;
         mdsdom:Vector .
 
 cco:ont00000628 a owl:Class ;
-    rdfs:label "Disposition to Interact with Electromagnetic Radiation"@en ;
+    rdfs:label "DispositionToInteractWithElectromagneticRadiation"@en ;
     rdfs:subClassOf obo:BFO_0000016 ;
     skos:altLabel "" ;
     skos:definition "A Disposition that inheres in a bearer in virtue of how that bearer interacts with electromagnetic radiation."@en ;
@@ -202,7 +197,7 @@ obo:BFO_0000016 a owl:Class ;
     rdfs:label "disposition"@en ;
     dc:identifier "062-BFO" ;
     rdfs:subClassOf obo:BFO_0000017 ;
-    skos:altLabel "internally-grounded realizable entity" ;
+    skos:altLabel "Internally-groundedRealizableEntity" ;
     skos:definition "(Elucidation) A disposition b is a realizable entity such that if b ceases to exist then its bearer is physically changed & b's realization occurs when and because this bearer is in some special physical circumstances & this realization occurs in virtue of the bearer's physical make-up"@en ;
     skos:example "An atom of element X has the disposition to decay to an atom of element Y; the cell wall is disposed to transport cellular material through endocytosis and exocytosis; certain people have a predisposition to colon cancer; children are innately disposed to categorize objects in certain ways"@en ;
     mds:hasStudyStage "General" ;
@@ -210,7 +205,7 @@ obo:BFO_0000016 a owl:Class ;
         mdsdom:Raster .
 
 obo:BFO_0000017 a owl:Class ;
-    rdfs:label "realizable entity"@en ;
+    rdfs:label "RealizableEntity"@en ;
     dc:identifier "058-BFO" ;
     rdfs:subClassOf obo:BFO_0000020 ;
     skos:altLabel "" ;
@@ -227,8 +222,7 @@ mds:Elevation a owl:Class ;
     skos:altLabel " ",
         "DigitalElevationModel",
         "HeightAboveSeaLevel" ;
-    skos:definition "Elevation above sea level.",
-        "Geospatial property describing the height of a land surface above sea level." ;
+    skos:definition "Elevation above sea level." ;
     skos:exactMatch mds:Elevation ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PV-Site,
@@ -251,8 +245,7 @@ mds:ProcessingAlgorithm a owl:Class ;
     skos:altLabel "AppliedAlgorithm",
         "ProcessingMethod",
         "ProcessingTechnique" ;
-    skos:definition "Processing algorithms applied to the raster",
-        "Processing algorithms applied to the vector" ;
+    skos:definition "Processing algorithms applied to the raster" ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:Raster,
         mdsdom:Vector .
@@ -260,7 +253,7 @@ mds:ProcessingAlgorithm a owl:Class ;
 mds:SpectralResolution a owl:Class ;
     rdfs:label "SpectralResolution" ;
     rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Instrument Sensitivity" ;
+    skos:altLabel "InstrumentSensitivity" ;
     skos:definition "The ability for a measuring instrument to differentiate different wavelengths or measurements of spectra" ;
     skos:exactMatch mds:SpectralResolution ;
     mds:hasStudyStage " General" ;
@@ -278,10 +271,7 @@ mds:WavelengthRange a owl:Class ;
         "SpectralRange",
         "WavebandRange" ;
     skos:broader mds:Recipe ;
-    skos:definition "The span of electromagnetic wavelengths that the instrument can measure.",
-        "The span of infrared wavelengths that the instrument can measure.",
-        "The spectral range captured by the band,",
-        "The wavelength range the particular beamline can cover." ;
+    skos:definition "The span of electromagnetic wavelengths that the instrument can measure." ;
     skos:exactMatch mds:WavelengthRange ;
     mds:hasStudyStage " General",
         "Recipe" ;
@@ -296,12 +286,8 @@ cco:ont00000529 a owl:Class ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( cco:ont00000073 [ a owl:Restriction ;
                         owl:onProperty cco:ont00001916 ;
-                        owl:someValuesFrom cco:ont00000800 ] ) ],
-        [ a owl:Class ;
-            owl:intersectionOf ( cco:ont00000073 [ a owl:Restriction ;
-                        owl:onProperty cco:ont00001916 ;
                         owl:someValuesFrom cco:ont00000800 ] ) ] ;
-    skos:altLabel "Day Identifier"@en ;
+    skos:altLabel "DayIdentifier"@en ;
     skos:definition "A Temporal Interval Identifier that designates some Day."@en ;
     skos:exactMatch cco:ont00000529 ;
     mds:hasStudyStage " General" ;
@@ -317,15 +303,14 @@ cco:ont00001908 a owl:NamedIndividual,
         cco:ont00000253 ;
     rdfs:range mds:TimeZone,
         cco:ont00000829 ;
-    skos:definition "Indicates the time zone used by the data.",
-        "x uses_time_zone_identifier y iff x is an instance of Information Bearing Entity and y is an instance of Time Zone Identifier, such that y designates the spatial region associated with the time zone mentioned in x."@en ;
+    skos:definition "x uses_time_zone_identifier y iff x is an instance of Information Bearing Entity and y is an instance of Time Zone Identifier, such that y designates the spatial region associated with the time zone mentioned in x."@en ;
     skos:exactMatch cco:ont00001908 ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:Raster,
         mdsdom:Vector .
 
 obo:BFO_0000004 a owl:Class ;
-    rdfs:label "independent continuant"@en ;
+    rdfs:label "IndependentContinuant"@en ;
     dc:identifier "017-BFO" ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom obo:BFO_0000004 ;
@@ -339,7 +324,7 @@ obo:BFO_0000004 a owl:Class ;
         mdsdom:Raster .
 
 obo:BFO_0000020 a owl:Class ;
-    rdfs:label "specifically dependent continuant"@en ;
+    rdfs:label "SpecificallyDependentContinuant"@en ;
     dc:identifier "050-BFO" ;
     rdfs:subClassOf obo:BFO_0000002 ;
     skos:altLabel "" ;
@@ -357,8 +342,7 @@ mds:SpatialResolution a owl:Class ;
     skos:altLabel " ",
         "CellResolution" ;
     skos:definition " ",
-        "The ability of an imaging system to distinguish and record small, distinct details or objects. It defines the level of spatial detail, often represented by the size of a pixel on the ground.",
-        "The dimension of the area covered on the ground and represented by a single cell in the image." ;
+        "The ability of an imaging system to distinguish and record small, distinct details or objects. It defines the level of spatial detail, often represented by the size of a pixel on the ground." ;
     skos:exactMatch mds:SpatialResolution ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PlaceHolder,
@@ -371,7 +355,6 @@ mds:TemporalResolution a owl:Class ;
     skos:altLabel "TimeInterval",
         "TimeResolution" ;
     skos:definition " ",
-        "The frequency of coverage of a geographic location by images or data.",
         "The precision of a measurement, sensor, or system with respect to time, defining how frequently data is captured or how rapidly changes can be detected." ;
     skos:exactMatch mds:TemporalResolution ;
     mds:hasStudyStage " General" ;
@@ -388,8 +371,7 @@ mds:TimeZone a owl:Class ;
         "TimeBelt",
         "TimeRegion" ;
     skos:definition " ",
-        "The timezone of the datetime associated with the data.",
-        "The timezone of the image datetime." ;
+        "The timezone of the datetime associated with the data." ;
     skos:exactMatch mds:TimeZone ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PlaceHolder,
@@ -397,7 +379,7 @@ mds:TimeZone a owl:Class ;
         mdsdom:Vector .
 
 cco:ont00000217 a owl:Class ;
-    rdfs:label "Measurement Unit of Area"@en,
+    rdfs:label "MeasurementUnitOfArea"@en,
         "MeasurementUnitofArea"@en ;
     rdfs:subClassOf cco:ont00000120 ;
     skos:definition "A Measurement Unit that is used as a standard for measurement of two-dimensional regions or Geospatial Regions."@en ;
@@ -416,9 +398,8 @@ cco:ont00000686 a owl:Class ;
             owl:intersectionOf ( cco:ont00000958 [ a owl:Restriction ;
                         owl:onProperty cco:ont00001916 ;
                         owl:someValuesFrom obo:BFO_0000001 ] ) ] ;
-    skos:altLabel "Designative ICE"@en ;
-    skos:definition "An Information Content Entity that consists of a set of symbols that denote some Entity."@en,
-        "An Information Content Entity that consists of a set of symbols that designate some Entity."@en ;
+    skos:altLabel "DesignativeICE"@en ;
+    skos:definition "An Information Content Entity that consists of a set of symbols that designate some Entity."@en ;
     skos:exactMatch cco:ont00000686 ;
     mds:hasStudyStage " General",
         "Result" ;
@@ -484,8 +465,7 @@ mds:GeospatialProperty a owl:Class ;
         "GeospatialAttribute",
         "MeasurementType" ;
     skos:definition " ",
-        "The attribute or variable represented by the data values at a given location .",
-        "The attribute or variable represented by the raster image's pixel values at a given location ." ;
+        "The attribute or variable represented by the data values at a given location ." ;
     skos:exactMatch mds:GeospatialProperty ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:PlaceHolder,

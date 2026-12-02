@@ -8,15 +8,13 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 mds:CantileverMaterial a owl:Class ;
     rdfs:label "CantileverMaterial" ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:broader cco:ont00000581 ;
-    skos:definition "The material of the instrument's cantilever",
-        "the material of the AFM cantilever" ;
+    skos:definition "The material of the instrument's cantilever" ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -25,8 +23,7 @@ mds:FieldOfView a owl:Class ;
     rdfs:label "FieldOfView" ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
-    skos:definition "The field of view of a profilometry scan",
-        "the field of view of an AFM scan" ;
+    skos:definition "The field of view of a profilometry scan" ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -56,10 +53,7 @@ mds:LightRange a owl:Class ;
     rdfs:subClassOf obo:BFO_0000019,
         cco:ont00000965 ;
     skos:altLabel "LightRange" ;
-    skos:definition "Range of light levels that can be used",
-        "Range of light levels that can be used.",
-        "The controlled UV/visible phase during the exposure",
-        "The controlled UV/visible phase during the exposure." ;
+    skos:definition "Range of light levels that can be used." ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:Accelerated,
         mdsdom:Profilometry .
@@ -88,8 +82,7 @@ mds:PiezoelectricSensorLocation a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:broader cco:ont00000581 ;
-    skos:definition "Dimension of the fluoroelastomer film",
-        "Dimension of the fluoroelastomer film." ;
+    skos:definition "Dimension of the fluoroelastomer film." ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -130,9 +123,7 @@ mds:Resolution a owl:Class ;
         " " ;
     skos:broader mds:Recipe,
         cco:ont00000581 ;
-    skos:definition "The ability of the spectrometer to distinguish between closely spaced spectral features i.e smallest difference in wavenumbers.",
-        "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en,
-        "An information content entity specifying the spatial resolution of an analysis dataset."@en ;
+    skos:definition "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en ;
     mds:hasStudyStage "DataProcessing",
         "Result",
         "Tool" ;
@@ -157,8 +148,7 @@ mds:SampleSize a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:broader mds:Sample ;
-    skos:definition "Size of samples that are within working range of a profilometer",
-        "Size of samples that are within working range of an AFM instrument" ;
+    skos:definition "Size of samples that are within working range of a profilometer" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -188,8 +178,7 @@ mds:ScanParameters a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:broader mds:Recipe ;
-    skos:definition "Size of the AFM scan along one side of the square.",
-        "Size of the profilometer scan along one side of the square." ;
+    skos:definition "Size of the AFM scan along one side of the square." ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -203,12 +192,10 @@ mds:ScanSpeed a owl:Class ;
         mds:ProcessingParameter ;
     skos:altLabel "",
         " ",
-        "Beam Velocity",
-        "Travel Speed" ;
+        "BeamVelocity",
+        "TravelSpeed" ;
     skos:broader mds:Recipe ;
-    skos:definition "The speed range in which the probe moves across a sample",
-        "An imaging parameter describing the rate at which the electron beam scans across a sample surface during image acquisition."@en,
-        "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
+    skos:definition "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
     mds:hasStudyStage "Process",
         "Recipe",
         "Tool" ;
@@ -231,8 +218,7 @@ mds:TipMaterial a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:broader cco:ont00000581 ;
-    skos:definition "The material of the AFM tip",
-        "The material of the instrument tip" ;
+    skos:definition "The material of the instrument tip" ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -241,8 +227,7 @@ mds:TipRadius a owl:Class ;
     rdfs:label "TipRadius" ;
     rdfs:subClassOf cco:ont00000581 ;
     skos:altLabel " " ;
-    skos:definition "The radius of the AFM tip",
-        "The radius of the instrument tip" ;
+    skos:definition "The radius of the instrument tip" ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -251,8 +236,7 @@ mds:XRange a owl:Class ;
     rdfs:label "XRange" ;
     rdfs:subClassOf obo:BFO_0000019 ;
     skos:altLabel " " ;
-    skos:definition "Range in the X direction of probe",
-        "Range of motion along the X-axis" ;
+    skos:definition "Range of motion along the X-axis" ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -261,8 +245,7 @@ mds:YRange a owl:Class ;
     rdfs:label "YRange" ;
     rdfs:subClassOf obo:BFO_0000019 ;
     skos:altLabel " " ;
-    skos:definition "Range in the Y direction of the probe",
-        "Range of motion along the Y-axis" ;
+    skos:definition "Range of motion along the Y-axis" ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -300,8 +283,7 @@ mds:ZStop a owl:Class ;
     rdfs:label "ZStop" ;
     rdfs:subClassOf obo:BFO_0000019 ;
     skos:altLabel " " ;
-    skos:definition "Minimum Z value",
-        "Point at which the Z-stop is set" ;
+    skos:definition "Minimum Z value" ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:Profilometry .
 
@@ -329,33 +311,9 @@ mds:ScanRate a owl:Class ;
         cco:ProcessProfile ;
     skos:altLabel " " ;
     skos:broader mds:Recipe ;
-    skos:definition "Controls the rate at which the cantilever scans the sample area.",
-        "Rate at which an instrument or sensor samples or sweeps across a range of values ." ;
+    skos:definition "Rate at which an instrument or sensor samples or sweeps across a range of values ." ;
     skos:exactMatch mds:ScanRate ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
-
-cco:ont00000313 a owl:Class ;
-    rdfs:label "Wavelength"@en ;
-    qudt:applicableUnit unit:NanoM ;
-    rdfs:comment "Assuming a non-dispersive media, the Wavelength will be the inverse of the Frequency."@en ;
-    rdfs:subClassOf mds:ProcessingParameter,
-        cco:ont00000752 ;
-    skos:altLabel "Laser Wavelength",
-        "Radiation Wavelength" ;
-    skos:definition "A Wave Process Profile that is the distance the Wave Process traverses during one Wave Cycle. The wavelength of electromagnetic radiation (laser, UV, or other light source) used in a processing operation."@en ;
-    skos:exactMatch cco:ont00000313 ;
-    mds:hasStudyStage " General",
-        "Process",
-        "Recipe" ;
-    mds:inDomain mdsdom:FTIR,
-        mdsdom:MaterialsProcessing,
-        mdsdom:PlaceHolder,
-        mdsdom:Profilometry,
-        mdsdom:UV-Vis,
-        mdsdom:XRD ;
-    mds:unit qudt:ANGSTROM ;
-    mds:value xsd:float ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
 

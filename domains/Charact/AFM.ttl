@@ -12,9 +12,9 @@ obo:CHMO_0000113 a owl:Class ;
     rdfs:label "atomicforcemicroscopy" ;
     rdfs:subClassOf obo:CHMO_0000112 ;
     skos:altLabel "AFM",
+        "AtomicForceImaging",
         "SFM",
-        "atomic force imaging",
-        "scanning force microscopy" ;
+        "ScanningForceMicroscopy" ;
     skos:definition "Microscopy which uses a sharp spike (known as a 'tip') mounted on the end of a cantilever to scan the surface of the specimen. An image of the surface is obtained by mechanically moving the probe in a raster scan of the specimen, line by line, and recording the force experienced by the tip as a function of position. A feedback loop is used to maintain a fixed relationship between the tip and surface during scanning.[CHMO]" ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:AFM .
@@ -29,8 +29,8 @@ obo:CHMO_0000951 a owl:Class ;
 obo:CHMO_0000952 a owl:Class ;
     rdfs:label "atomicforcemicroscopycantilever" ;
     rdfs:subClassOf obo:OBI_0000968 ;
-    skos:altLabel "AFM cantilever",
-        "AFM lever" ;
+    skos:altLabel "AFMCantilever",
+        "AFMLever" ;
     skos:definition "A cantilever used in atomic force microscopy to transmit force from the tip to a recording device.[CHMO]" ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:AFM .
@@ -45,9 +45,9 @@ obo:CHMO_0000954 a owl:Class ;
 obo:CHMO_0002171 a owl:Class ;
     rdfs:label "phaseatomicforcemicrograph" ;
     rdfs:subClassOf obo:CHMO_0002170 ;
-    skos:altLabel "phase AFM image",
-        "phase atomic force microscope (AFM) image",
-        "phase atomic force microscopy image" ;
+    skos:altLabel "PhaseAFMImage",
+        "PhaseAtomicForceMicroscope(AFM)Image",
+        "PhaseAtomicForceMicroscopyImage" ;
     skos:definition "An image obtained by using a sharp spike (known as a 'tip') mounted on the end of a cantilever to scan the surface of the specimen, line by line, and recording the drop in amplitude of the oscillating cantilever as a function of position.[CHMO]" ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:AFM .
@@ -55,9 +55,9 @@ obo:CHMO_0002171 a owl:Class ;
 obo:CHMO_0002173 a owl:Class ;
     rdfs:label "amplitudeatomicforcemicrograph" ;
     rdfs:subClassOf obo:CHMO_0002170 ;
-    skos:altLabel "amplitude AFM image",
-        "amplitude atomic force microscope image",
-        "amplitude atomic force microscopy images" ;
+    skos:altLabel "AmplitudeAFMImage",
+        "AmplitudeAtomicForceMicroscopeImage",
+        "AmplitudeAtomicForceMicroscopyImages" ;
     skos:definition "An image obtained by using a sharp spike (known as a 'tip') mounted on the end of a cantilever to scan the surface of the specimen, line by line, and recording the deflection of the tip as a function of position.[CHMO]" ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:AFM .
@@ -65,7 +65,7 @@ obo:CHMO_0002173 a owl:Class ;
 obo:CHMO_0002685 a owl:Class ;
     rdfs:label "atomicforcemicroscopyheightprofile" ;
     rdfs:subClassOf obo:CHMO_0000800 ;
-    skos:altLabel "AFM height profile" ;
+    skos:altLabel "AFMHeightProfile" ;
     skos:definition "A plot of vertical displacement vs. distance obtained by using a sharp spike (known as a 'tip') mounted on the end of a cantilever to scan the surface of the specimen, line by line, and recording the force experienced by the tip as a function of position.[CHMO]" ;
     mds:hasStudyStage "Analysis" ;
     mds:inDomain mdsdom:AFM .
@@ -93,8 +93,7 @@ mds:CantileverMaterial a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:broader cco:ont00000581 ;
-    skos:definition "The material of the instrument's cantilever",
-        "the material of the AFM cantilever" ;
+    skos:definition "The material of the instrument's cantilever" ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -141,8 +140,7 @@ mds:FieldOfView a owl:Class ;
     rdfs:label "FieldOfView" ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
-    skos:definition "The field of view of a profilometry scan",
-        "the field of view of an AFM scan" ;
+    skos:definition "The field of view of a profilometry scan" ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -235,8 +233,7 @@ mds:PiezoelectricSensorLocation a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:broader cco:ont00000581 ;
-    skos:definition "Dimension of the fluoroelastomer film",
-        "Dimension of the fluoroelastomer film." ;
+    skos:definition "Dimension of the fluoroelastomer film." ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -260,9 +257,7 @@ mds:Resolution a owl:Class ;
         " " ;
     skos:broader mds:Recipe,
         cco:ont00000581 ;
-    skos:definition "The ability of the spectrometer to distinguish between closely spaced spectral features i.e smallest difference in wavenumbers.",
-        "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en,
-        "An information content entity specifying the spatial resolution of an analysis dataset."@en ;
+    skos:definition "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en ;
     mds:hasStudyStage "DataProcessing",
         "Result",
         "Tool" ;
@@ -288,8 +283,7 @@ mds:SampleSize a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:broader mds:Sample ;
-    skos:definition "Size of samples that are within working range of a profilometer",
-        "Size of samples that are within working range of an AFM instrument" ;
+    skos:definition "Size of samples that are within working range of a profilometer" ;
     mds:hasStudyStage "Sample" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -319,8 +313,7 @@ mds:ScanParameters a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:broader mds:Recipe ;
-    skos:definition "Size of the AFM scan along one side of the square.",
-        "Size of the profilometer scan along one side of the square." ;
+    skos:definition "Size of the AFM scan along one side of the square." ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -334,12 +327,10 @@ mds:ScanSpeed a owl:Class ;
         mds:ProcessingParameter ;
     skos:altLabel "",
         " ",
-        "Beam Velocity",
-        "Travel Speed" ;
+        "BeamVelocity",
+        "TravelSpeed" ;
     skos:broader mds:Recipe ;
-    skos:definition "The speed range in which the probe moves across a sample",
-        "An imaging parameter describing the rate at which the electron beam scans across a sample surface during image acquisition."@en,
-        "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
+    skos:definition "The velocity at which the energy beam or tool moves across the material surface during processing."@en ;
     mds:hasStudyStage "Process",
         "Recipe",
         "Tool" ;
@@ -409,8 +400,7 @@ mds:TipMaterial a owl:Class ;
     rdfs:subClassOf obo:BFO_0000001 ;
     skos:altLabel " " ;
     skos:broader cco:ont00000581 ;
-    skos:definition "The material of the AFM tip",
-        "The material of the instrument tip" ;
+    skos:definition "The material of the instrument tip" ;
     mds:hasStudyStage " General" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -419,8 +409,7 @@ mds:TipRadius a owl:Class ;
     rdfs:label "TipRadius" ;
     rdfs:subClassOf cco:ont00000581 ;
     skos:altLabel " " ;
-    skos:definition "The radius of the AFM tip",
-        "The radius of the instrument tip" ;
+    skos:definition "The radius of the instrument tip" ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -429,8 +418,7 @@ mds:XRange a owl:Class ;
     rdfs:label "XRange" ;
     rdfs:subClassOf obo:BFO_0000019 ;
     skos:altLabel " " ;
-    skos:definition "Range in the X direction of probe",
-        "Range of motion along the X-axis" ;
+    skos:definition "Range of motion along the X-axis" ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -439,8 +427,7 @@ mds:YRange a owl:Class ;
     rdfs:label "YRange" ;
     rdfs:subClassOf obo:BFO_0000019 ;
     skos:altLabel " " ;
-    skos:definition "Range in the Y direction of the probe",
-        "Range of motion along the Y-axis" ;
+    skos:definition "Range of motion along the Y-axis" ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:AFM,
         mdsdom:Profilometry .
@@ -480,8 +467,7 @@ mds:ScanRate a owl:Class ;
         cco:ProcessProfile ;
     skos:altLabel " " ;
     skos:broader mds:Recipe ;
-    skos:definition "Controls the rate at which the cantilever scans the sample area.",
-        "Rate at which an instrument or sensor samples or sweeps across a range of values ." ;
+    skos:definition "Rate at which an instrument or sensor samples or sweeps across a range of values ." ;
     skos:exactMatch mds:ScanRate ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:AFM,

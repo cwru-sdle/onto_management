@@ -70,8 +70,7 @@ mds:Instrument a owl:Class ;
     rdfs:label "Instrument" ;
     rdfs:subClassOf cco:ont00000581 ;
     skos:altLabel " " ;
-    skos:definition "A NicoletFTIR-OpticalSpectroscopy for chemical analysis",
-        "An AgilentFTIR-OpticalSpectroscopy for chemical analysis" ;
+    skos:definition "A NicoletFTIR-OpticalSpectroscopy for chemical analysis" ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:FTIR .
 
@@ -110,7 +109,7 @@ mds:NumberofScan a owl:Class ;
     rdfs:label "NumberofScan" ;
     rdfs:subClassOf mds:AnalyticalResult,
         mds:Recipe ;
-    skos:altLabel "Number of Scans" ;
+    skos:altLabel "NumberOfScans" ;
     skos:definition "Number of scans for each run" ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:FTIR,
@@ -139,8 +138,7 @@ mds:PeakIntensity a owl:Class ;
     skos:altLabel "",
         "MaxIntensity",
         "MaximumIntensity" ;
-    skos:definition "Maximum peak intensity of a spectral peak at a given wavelength/wavenumber",
-        "The measured intensity of an X-ray peak within an EDS spectrum"@en ;
+    skos:definition "Maximum peak intensity of a spectral peak at a given wavelength/wavenumber" ;
     mds:hasStudyStage "Result" ;
     mds:inDomain mdsdom:EDS,
         mdsdom:FTIR .
@@ -164,7 +162,7 @@ mds:PeakWavenumber a owl:Class ;
 mds:ReadingMode a owl:Class ;
     rdfs:label "ReadingMode" ;
     rdfs:subClassOf cco:ont00000965 ;
-    skos:altLabel "Reading Mode" ;
+    skos:altLabel "ReadingMode" ;
     skos:definition "The specific method or setting used by the spectrometer to acquire spectral data from the sample." ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:FTIR,
@@ -196,9 +194,7 @@ mds:Resolution a owl:Class ;
         " " ;
     skos:broader mds:Recipe,
         cco:ont00000581 ;
-    skos:definition "The ability of the spectrometer to distinguish between closely spaced spectral features i.e smallest difference in wavenumbers.",
-        "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en,
-        "An information content entity specifying the spatial resolution of an analysis dataset."@en ;
+    skos:definition "An imaging parameter describing the ability of an imaging system to distinguish between closely spaced features."@en ;
     mds:hasStudyStage "DataProcessing",
         "Result",
         "Tool" ;
@@ -225,8 +221,7 @@ mds:SpectralRange a owl:Class ;
     rdfs:subClassOf mds:Recipe,
         cco:ont00000965 ;
     skos:altLabel " " ;
-    skos:definition "Spectral Range",
-        "The range of wavelengths the instrument measured" ;
+    skos:definition "The range of wavelengths the instrument measured" ;
     mds:hasStudyStage "Recipe" ;
     mds:inDomain mdsdom:FTIR,
         mdsdom:UV-Vis .
@@ -255,8 +250,7 @@ mds:Correction a owl:Class ;
     rdfs:label "Correction" ;
     rdfs:subClassOf cco:ont00001158 ;
     skos:altLabel " " ;
-    skos:definition "The process of adjusting the spectral data to account for any instrumental factor like baseline correction.",
-        "The process of adjusting the spectral data to account for any instrumental factor like baseline correction."@en ;
+    skos:definition "The process of adjusting the spectral data to account for any instrumental factor like baseline correction." ;
     skos:exactMatch mds:Correction ;
     mds:hasStudyStage "Analysis",
         "DataProcessing" ;
@@ -269,9 +263,7 @@ mds:Detector a owl:Class ;
     rdfs:subClassOf cco:ont00000581,
         cco:ont00000995 ;
     skos:altLabel " " ;
-    skos:definition "A sensitive component that converts electromagnetic radiation from the sample into an electrical signal for spectral analysis.",
-        "Physical Entity  designed to sense, measure, or record a physical property or signal, often as a component of a larger Instrument.",
-        "Sofwtare used in the instrument" ;
+    skos:definition "Physical Entity  designed to sense, measure, or record a physical property or signal, often as a component of a larger Instrument." ;
     skos:exactMatch mds:Detector ;
     mds:hasStudyStage "Tool" ;
     mds:inDomain mdsdom:FTIR,
@@ -288,10 +280,7 @@ mds:WavelengthRange a owl:Class ;
         "SpectralRange",
         "WavebandRange" ;
     skos:broader mds:Recipe ;
-    skos:definition "The span of electromagnetic wavelengths that the instrument can measure.",
-        "The span of infrared wavelengths that the instrument can measure.",
-        "The spectral range captured by the band,",
-        "The wavelength range the particular beamline can cover." ;
+    skos:definition "The span of electromagnetic wavelengths that the instrument can measure." ;
     skos:exactMatch mds:WavelengthRange ;
     mds:hasStudyStage " General",
         "Recipe" ;
@@ -299,6 +288,22 @@ mds:WavelengthRange a owl:Class ;
         mdsdom:Pyrometry,
         mdsdom:Raster,
         mdsdom:UV-Vis .
+
+cco:ont00000313 a owl:Class ;
+    rdfs:label "Wavelength"@en ;
+    qudt:applicableUnit unit:NanoM ;
+    rdfs:comment "Assuming a non-dispersive media, the Wavelength will be the inverse of the Frequency."@en ;
+    rdfs:subClassOf mds:ProcessingParameter,
+        cco:ont00000752 ;
+    skos:altLabel "LaserWavelength",
+        "RadiationWavelength" ;
+    skos:definition "A Wave Process Profile that is the distance the Wave Process traverses during one Wave Cycle. The wavelength of electromagnetic radiation (laser, UV, or other light source) used in a processing operation."@en ;
+    mds:hasStudyStage " General",
+        "Process",
+        "Recipe" ;
+    mds:inDomain mdsdom:FTIR,
+        mdsdom:MaterialsProcessing ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
 
 cco:ont00000324 a owl:Class ;
     rdfs:label "Width"@en ;
@@ -342,33 +347,9 @@ mds:PeakArea a owl:Class ;
         cco:ont00000958,
         cco:ont00001065 ;
     skos:altLabel "" ;
-    skos:definition "Area under a peak of a spectrum over specified wavelength/wavenumbers",
-        "The integrated area beneath an X-ray peak used to estimate elemental abundance."@en ;
+    skos:definition "Area under a peak of a spectrum over specified wavelength/wavenumbers" ;
     mds:hasStudyStage "DataProcessing",
         "Result" ;
     mds:inDomain mdsdom:EDS,
         mdsdom:FTIR .
-
-cco:ont00000313 a owl:Class ;
-    rdfs:label "Wavelength"@en ;
-    qudt:applicableUnit unit:NanoM ;
-    rdfs:comment "Assuming a non-dispersive media, the Wavelength will be the inverse of the Frequency."@en ;
-    rdfs:subClassOf mds:ProcessingParameter,
-        cco:ont00000752 ;
-    skos:altLabel "Laser Wavelength",
-        "Radiation Wavelength" ;
-    skos:definition "A Wave Process Profile that is the distance the Wave Process traverses during one Wave Cycle. The wavelength of electromagnetic radiation (laser, UV, or other light source) used in a processing operation."@en ;
-    skos:exactMatch cco:ont00000313 ;
-    mds:hasStudyStage " General",
-        "Process",
-        "Recipe" ;
-    mds:inDomain mdsdom:FTIR,
-        mdsdom:MaterialsProcessing,
-        mdsdom:PlaceHolder,
-        mdsdom:Profilometry,
-        mdsdom:UV-Vis,
-        mdsdom:XRD ;
-    mds:unit qudt:ANGSTROM ;
-    mds:value xsd:float ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
 
