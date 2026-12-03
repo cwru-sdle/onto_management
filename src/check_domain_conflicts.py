@@ -216,6 +216,72 @@ class OntologyConflictAuditor:
 
         return definition_conflicts, superclass_conflicts, label_conflicts
 
+            # Only check terms present in multiple domains (or with multiple distinct definitions)
+            #def_to_domains = defaultdict(list)
+            #for dom, defs in data["definitions"].items():
+            #    for d in defs:
+            #        if d:
+            #            def_to_domains[clean_text(d)].append(dom)
+            #if len(def_to_domains) > 1:
+            #    distinct_defs = list(def_to_domains.keys())
+            #    has_severe = False
+            #    pairwise_sims = []
+
+                # Compute pairwise similarities to determine the highest
+            #    for i in range(len(distinct_defs)):
+            #        for j in range(i + 1, len(distinct_defs)):
+            #            sim = similarity_ratio(distinct_defs[i], distinct_defs[j])
+            #            pairwise_sims.append(sim)
+            #            if sim < 0.40: 
+            #                has_severe = True
+                
+                # check if any pairwise similarity falls below the flag
+            #    min_sim = min(pairwise_sims) if pairwise_sims else 1.0
+            #    if min_sim < self.similarity_threshold:
+            #        definition_conflicts.append({
+            #            "term_id": short_id,
+            #            "uri": str(term_uri),
+            #            "definitions": [
+            #                {"text": def_text, "domains": sorted(doms)}
+            #                for def_text, doms in def_to_domains.items()
+            #            ],
+            #            "min_similarity": round(min_sim, 3),
+            #            "conflict_level": "SEVERE" if has_severe else "MODERATE"
+            #        })
+            
+            # 2. Check for differing parent superclasses across domains
+            #all_parents_by_domain = defaultdict(set)
+            #for dom, parents in data["parents"].items():
+            #    all_parents_by_domain[dom].update(parents)
+
+            #distinct_parent_sets = set(frozenset(p) for p in all_parents_by_domain.values() if p)
+            #if len(distinct_parent_sets) > 1:
+            #    superclass_conflicts.append({
+            #        "term_id": short_id,
+            #        "uri": str(term_uri),
+            #        "hierarchies": {d: sorted(list(p)) for d, p in all_parents_by_domain.items() if p}
+            #    })
+
+            # 3. Check for differing human labels
+            #label_to_domains = defaultdict(list)
+            #for dom, lbls in data["labels"].items():
+            #    for lbl in lbls:
+            #        if lbl:
+            #            label_to_domains[clean_text(lbl)].append(dom)
+            
+            #if len(label_to_domains) > 1:
+            #    label_conflicts.append({
+            #        "term_id": short_id,
+            #        "uri": str(term_uri),
+            #        "labels": [
+            #            {"text": lbl_text, "domains": sorted(doms)}
+            #            for lbl_text, doms in label_to_domains.items()
+            #        ],
+            #        "all_domains": domains
+            #    })
+
+        #return definition_conflicts, superclass_conflicts, label_conflicts
+
     def generate_report(self, def_conflicts, super_conflicts, lbl_conflicts, export_json=None):
         """Prints a human-readable CLI report and optionally exports JSON."""
         print("=================================================================")
@@ -231,7 +297,7 @@ class OntologyConflictAuditor:
         # Section 1: Definition Conflicts
         if def_conflicts:
             print("-----------------------------------------------------------------")
-            print("🚨 1. DEFINITION CONFLICTS ACROSS DOMAINS")
+            print("🚨 1. DEFINITION CONFLICTS ACROSS DOMAINS (CONSOLIDATED)")
             print("-----------------------------------------------------------------")
             for idx, c in enumerate(def_conflicts, 1):
                 level_badge = "🔴 SEVERE" if c["conflict_level"] == "SEVERE" else "🟡 MODERATE"
@@ -240,6 +306,15 @@ class OntologyConflictAuditor:
                 print(f"      \"{c['definition_a']}\"")
                 print(f"    • Domain [{c['domain_b']}]:")
                 print(f"      \"{c['definition_b']}\"\n")
+            #for idx, c in enumerate(def_conflicts, 1):
+            #    level_badge = "🔴 SEVERE" if c["conflict_level"] == "SEVERE" else "🟡 MODERATE"
+            #    print(f"[{idx}] Term: {c['term_id']} ({level_badge} | Min Similarity: {int(c['min_similarity']*100)}%)")
+            #    print(f"    URI: {c['uri']}")
+            #    for d_entry in c["definitions"]:
+            #        domains_str = ", ".join(d_entry["domains"])
+            #        print(f"    • in [{domains_str}]:")
+            #        print(f"      \"{d_entry['text']}\"")
+            #    print()
         else:
             print("✅ No conflicting definitions detected across domains!\n")
 
@@ -252,6 +327,11 @@ class OntologyConflictAuditor:
                 print(f"[{idx}] Term: {s['term_id']}")
                 for dom, parents in s["hierarchies"].items():
                     print(f"    • in [{dom}]: subClassOf -> {', '.join(parents)}")
+            #for idx, s in enumerate(super_conflicts, 1):
+            #    print(f"[{idx}] Term: {s['term_id']}")
+            #    print(f"    URI: {s['uri']}")
+            #    for dom, parents in s["hierarchies"].items():
+            #        print(f"    • in [{dom}]: subClassOf -> {', '.join(parents)}")
                 print()
         else:
             print("✅ All shared terms maintain consistent superclass hierarchies!\n")
@@ -259,11 +339,19 @@ class OntologyConflictAuditor:
         # Section 3: Label Conflicts
         if lbl_conflicts:
             print("-----------------------------------------------------------------")
-            print("ℹ️ 3. LABEL DISCREPANCIES")
+            print("ℹ️ 3. LABEL DISCREPANCIES (CONSOLIDATED)")
             print("-----------------------------------------------------------------")
+            #for idx, l in enumerate(lbl_conflicts, 1):
             for idx, l in enumerate(lbl_conflicts, 1):
                 print(f"[{idx}] Term: {l['term_id']} -> Alternate Labels: {l['labels']} (in {l['domains']})")
-            print()
+            #    print(f"[{idx}] Term: {l['term_id']}")
+            #    print(f"    URI: {l['uri']}")
+            #    for l_entry in l["labels"]:
+            #        domains_str = ", ".join(l_entry["domains"])
+            #        print(f"    • Label: \"{l_entry['text']}\" (used in [{domains_str}])")
+                print()
+        else:
+            print("✅ All shared terms maintain consistent human labels!\n")
 
         # Export if requested
         if export_json:

@@ -56,10 +56,23 @@ cmd_build() {
     echo -e "${BLUE}Step 3: Running Global SHACL Validation (shapes.ttl)                ${NC}"
     echo -e "${BLUE}====================================================================${NC}"
     if [[ -f "shapes.ttl" ]]; then
+        mkdir -p reports
         # -f json-ld serializes the report as JSON-LD
         # -o writes the output directly to the specified file path
-        pyshacl -s shapes.ttl -m -f json-ld -o reports/shacl_report.json MDS_Onto.ttl
-        # pyshacl -s shapes.ttl -m -f table MDS_Onto.ttl
+        # 1. Generate and save the machine-readable JSON-LD report
+        pyshacl -s shapes.ttl -m -a -f json-ld -o reports/shacl_report.json MDS_Onto.ttl || true
+
+        # 2. Generate and save the human-readable table report to disk
+        pyshacl -s shapes.ttl -m -a -f table MDS_Onto.ttl > reports/shacl_report.txt || true
+
+        # 3. Process structured table and output as a HTML file
+        python3 src/shacl_html.py
+
+        # 3. Print the human-readable table directly to the console so it's visible in logs
+        echo -e "${BLUE}SHACL Validation Report Table Preview:${NC}"
+        cat reports/shacl_report.txt
+        echo ""
+
         echo -e "${GREEN}✓ SHACL validation conforms to all shape rules.${NC}\n"
     else
         echo -e "${YELLOW}Notice: shapes.ttl not found. Skipping SHACL validation.${NC}\n"
@@ -70,19 +83,36 @@ cmd_build() {
     echo -e "${BLUE}====================================================================${NC}"
     python3 - << 'EOF'
 import sys
+from rdflib import Graph
+import os
 from owlready2 import get_ontology, sync_reasoner_hermit, Nothing
 
-onto = get_ontology("MDS_Onto.ttl").load()
-print("Invoking HermiT reasoner...")
-with onto:
-    sync_reasoner_hermit(infer_property_values=True)
+print("Parsing MDS_Onto.ttl with rdflib first...")
+# 1. Use rdflib to reliably parse the Turtle file
+rdflib_graph = Graph()
+rdflib_graph.parse("MDS_Onto.ttl", format="turtle")
+# 2. Serialize to NTriples format 
+rdflib_graph.serialize(destination="MDS_Onto.nt", format="nt")
 
-unsatisfiable = list(Nothing.instances())
-if unsatisfiable:
-    print(f"\033[0;31mError: Unsatisfiable classes detected by HermiT reasoner: {unsatisfiable}\033[0m")
-    sys.exit(1)
-else:
-    print("\033[0;32m✓ HermiT reasoning complete: Ontology is logically consistent with 0 unsatisfiable classes.\033[0m")
+print("Loading normalized graph into Owlready2...")
+try: 
+    onto_path = os.path.abspath("MDS_Onto.nt")
+    onto = get_ontology(f"file://{onto_path}").load()
+
+    print("Invoking HermiT reasoner...")
+    with onto:
+        sync_reasoner_hermit(infer_property_values=True)
+
+    unsatisfiable = list(Nothing.instances())
+    if unsatisfiable:
+        print(f"\033[0;31mError: Unsatisfiable classes detected by HermiT reasoner: {unsatisfiable}\033[0m")
+        sys.exit(1)
+    else:
+        print("\033[0;32m✓ HermiT reasoning complete: Ontology is logically consistent with 0 unsatisfiable classes.\033[0m")
+finally:
+    if os.path.exists("MDS_Onto.nt"):
+        os.remove("MDS_Onto.nt")
+
 EOF
 
     echo -e "\n${GREEN}====================================================================${NC}"

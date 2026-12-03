@@ -7,7 +7,7 @@ Supports mds:inDomain routing, PascalCase discovery, and multi-domain updates.
 import os
 import subprocess
 from pathlib import Path
-from flask import Flask, request, render_template_string, redirect, url_for, flash
+from flask import Flask, request, render_template_string, redirect, url_for, flash, send_from_directory
 from rdflib import Graph, Namespace, URIRef, Literal, RDF, RDFS, OWL
 from rdflib.namespace import SKOS
 import pyshacl
@@ -17,10 +17,15 @@ from bulk_ingest import analyze_bulk_file, commit_bulk_terms, to_pascal_case, re
 app = Flask(__name__)
 app.secret_key = "mds_onto_secret_dev_key"
 
-DOMAINS_DIR = Path("domains")
-SHAPES_FILE = Path("shapes.ttl")
-UPLOAD_FOLDER = Path("uploads")
+# Anchor all paths relative to onto_management root directory:
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+DOMAINS_DIR = BASE_DIR / "domains"
+SHAPES_FILE = BASE_DIR / "shapes.ttl"
+UPLOAD_FOLDER = BASE_DIR/ "uploads"
 UPLOAD_FOLDER.mkdir(exist_ok=True)
+REPORTS_DIR = BASE_DIR / "reports"
+REPORTS_DIR.mkdir(exist_ok=True)
 
 MDS = Namespace("https://cwrusdle.bitbucket.io/files/MDS_Onto/index-en.html#")
 MDSDOM = Namespace("https://cwrusdle.bitbucket.io/mdsdom/")
@@ -76,6 +81,9 @@ HTML_TEMPLATE = """
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link {% if report %}active{% endif %}" id="pills-bulk-tab" data-bs-toggle="pill" data-bs-target="#pills-bulk" type="button">Bulk Turtle Submission</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-shacl-tab" data-bs-toggle="pill" data-bs-target="#pills-shacl" type="button">SHACL Report</button>
         </li>
     </ul>
 
@@ -237,6 +245,21 @@ HTML_TEMPLATE = """
             </div>
             {% endif %}
         </div>
+
+        <!-- SHACL REPORT EMBEDDED TAB -->
+        <div class="tab-pane fade" id="pills-shacl" role="tabpanel">
+            <div class="card p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="fw-bold mb-0">Live SHACL Structural Audit</h5>
+                    <a href="reports/shacl" target="_blank" class="btn btn-sm btn-outline-secondary">
+                        Open in Fullscreen ↗
+                    </a>
+                </div>
+                <div class="ratio ratio-16x9" style="min-height: 650px;">
+                    <iframe src="reports/shacl" style="border: none; border-radius: 8px;"></iframe>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -359,6 +382,21 @@ def commit_bulk():
         flash(f"Commit failed: {str(e)}", "danger")
 
     return redirect(url_for("index"))
+
+@app.route("/reports/shacl")
+def view_shacl_report():
+    """Serves the generated SHACL HTML validation report."""
+    report_file = REPORTS_DIR / "shacl_report.html"
+    if not report_file.exists():
+        return """
+        <div style="font-family: sans-serif; text-align: center; padding: 50px;">
+            <h3 style="color: #6c757d;">No SHACL Report Found</h3>
+            <p>Please run <code>./run_pipeline.sh build</code> from the terminal to generate the report.</p>
+        </div>
+        """, 404
+        #flash("No SHACL report found. Please run './run_pipeline.sh build' to generate the report first.", "warning")
+        #return redirect(url_for("index"))
+    return send_from_directory(str(REPORTS_DIR), "shacl_report.html")
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)

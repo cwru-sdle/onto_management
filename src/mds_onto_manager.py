@@ -1,8 +1,15 @@
+"""
+src/mds_onto_manager.py
+MDS-Onto Manager
+
+"""
+
 import os
 import re
 from collections import defaultdict
 from pathlib import Path
 from rdflib import Dataset, Graph, Namespace, URIRef, BNode, RDF, RDFS, OWL
+from FAIRLinked.InterfaceMDS.load_mds_ontology import load_mds_ontology_graph
 
 # Standard and project namespaces
 # 1. Authoritative MDS_Onto namespaces only (no rdflib built-in clutter)
@@ -116,8 +123,8 @@ class MDSOntologyManager:
 
     def split_into_named_graphs(self):
         """Parses MDS_Onto.ttl and exports hierarchical domain files."""
-        master_graph = Graph()
-        master_graph.parse(self.master_ttl_path, format="turtle")
+        master_graph = load_mds_ontology_graph()
+        #master_graph.parse(self.master_ttl_path, format="turtle")
 
         # Absorb any additional prefixes found in the master file
         # When parsing namespaces from files:
@@ -317,7 +324,7 @@ class MDSOntologyManager:
         with open(output_master_path, "w", encoding="utf-8") as f:
             f.write(full_content)
 
-        print(f"✅ Rebuilt grouped master ontology at '{output_master_path}' with clean, active prefixes.")
+        print(f"✅ Rebuilt grouped master ontology at '{output_master_path}' successfully.")
 
     def reload_from_subdomain_files_and_rebuild(self, output_master_path: str):
         """Reloads all sub-domain .ttl files from disk and recompiles the master."""
